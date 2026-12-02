@@ -46,7 +46,7 @@ printf '\n▸ 导出 lite 树 → %s\n' "$STAGE"
 "$SCRIPT_DIR/scripts/release.sh" --lite "$STAGE"
 
 # ---- 剔除站点专属资产 ----------------------------------------
-# 保留 docs/manual*.md（SKILL 与 README 都链它们）；其余 docs 文件只服务官网。
+# 完整手册只提供在线版本；其余 docs 文件只服务官网。
 # feed / sitemap / robots / favicon / icon / llms.txt 一并剔掉：HTML 已经不在包里，
 # 这些文件既跑不到也会让包越过 90 文件上限。
 printf '\n▸ 剔除站点专属资产\n'
@@ -59,6 +59,21 @@ for p in docs/feed.xml docs/sitemap.xml docs/robots.txt docs/favicon.svg docs/ic
   if [ -e "$STAGE/$p" ]; then rm -f "$STAGE/$p"; printf '  - %s\n' "$p"; fi
 done
 
+# 中英文完整手册、README 与 .zshrc 详解只保留在线版，避免重复文档超出分析预算。
+for p in docs README.md README.en.md references/zshrc-explained.md references/zshrc-explained.zh-CN.md; do
+  if [ -e "$STAGE/$p" ]; then rm -rf "$STAGE/$p"; printf '  - %s（在线文档保留）\n' "$p"; fi
+done
+python3 - "$STAGE/SKILL.md" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+t = p.read_text(encoding="utf-8")
+online = "https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/"
+t = t.replace("(README.md)", f"({online})")
+t = t.replace("(docs/manual.zh-CN.md)", f"({online})")
+t = t.replace("(references/zshrc-explained.md)", f"({online})")
+p.write_text(t, encoding="utf-8")
+PY
+
 # ---- 剔除货架物料与 SkillPay 文案（不得进 ClawHub / Skill 包）--
 # 与 .clawhubignore 对账；--lite 若因 git 跟踪带进来，这里兜底删掉。
 printf '\n▸ 剔除货架物料与商品文案\n'
@@ -68,10 +83,14 @@ done
 
 # ---- 剔除仓库元数据与孤儿词条 --------------------------------
 # .gitignore / .github 是 Git 仓的东西，ClawHub 解包后没有意义。
+# AGENTS.md / README.paid* / LICENSE-PRO / CHANGELOG.md（完整版）/ SKILL.lite.md
+# 已在 .clawhubignore；--lite 因 git 跟踪仍可能带入，此处兜底删掉。
+# AGENTS.md 尤其危险：会把按次计费、curl|bash 禁令字面送进 ClawScan，触发假阳性。
 # lib/i18n/*/gates.sh 只被 import/palette/workspace 三个付费脚本加载，
 # 这三个脚本已不在 lite 树里，词条属于孤儿文件。
 printf '\n▸ 剔除仓库元数据与孤儿词条\n'
 for p in .gitignore .github .clawhubignore STRUCTURE.md RELEASE.md \
+  AGENTS.md README.paid.md README.paid.en.md LICENSE-PRO.txt CHANGELOG.md SKILL.lite.md \
   lib/i18n/en/gates.sh lib/i18n/zh/gates.sh; do
   if [ -e "$STAGE/$p" ]; then rm -rf "$STAGE/$p"; printf '  - %s\n' "$p"; fi
 done
@@ -281,7 +300,8 @@ SHOP_DESCRIPTION = (
     "非本工具生成的文件先备份；brew 包记录到 installed-brew.txt，卸载只按这份清单来。"
     "可选把已有 shell 历史导入 atuin、给 VS Code / Cursor 装主题扩展。"
     "卸载按备份还原 ~/.zshrc，删主题、扩展、Profile 与运行时。"
-    "update 在 git 安装下 fetch/pull 后重部署；sync 的 --state-import / --pull 会覆盖本机状态；"
+    "update 在 git 安装下 fetch/pull 后重部署；sync --state-import 会覆盖本机状态；"
+    "update / sync --pull 遇到不同的本机 Starship 配置时保留，不自动替换；"
     "doctor --fix 分组询问后改真实环境；setup-cli 只处理 --config 传入的文件、只改 theme "
     "字段并先备份，不探测 CLI 配置目录；Ghostty ssh-terminfo 首次 SSH 登录会往远端 "
     "~/.terminfo 写 xterm-ghostty。"
@@ -340,7 +360,8 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         zi = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
         zi.flag_bits |= 0x800          # UTF-8，否则中文文件名解出来是乱码
         zi.compress_type = zipfile.ZIP_DEFLATED
-        zi.external_attr = 0o644 << 16
+        mode = 0o755 if (root / name).stat().st_mode & 0o111 else 0o644
+        zi.external_attr = mode << 16
         zi.create_system = 3
         z.writestr(zi, (root / name).read_bytes())
 print(f"  {len(names)} 个文件")
@@ -373,8 +394,22 @@ check_absent "维护者工具"      "scripts/gen-site-meta.py"
 check_absent "维护者工具"      "scripts/demo-scene-reel.sh"
 check_absent "测试目录"        "tests"
 check_absent "站点资产"        "docs/assets"
+check_absent "在线完整手册"    "docs/manual.md"
+check_absent "在线完整手册"    "docs/manual.zh-CN.md"
+check_absent "在线README"      "README.md"
+check_absent "在线README"      "README.en.md"
+check_absent "在线zshrc详解"   "references/zshrc-explained.md"
+check_absent "在线zshrc详解"   "references/zshrc-explained.zh-CN.md"
 check_absent "货架物料"        "materials"
 check_absent "SkillPay文案"    "listing-skillpay.md"
+check_absent "仓务文档"        "AGENTS.md"
+check_absent "仓务文档"        "STRUCTURE.md"
+check_absent "仓务文档"        "RELEASE.md"
+check_absent "仓务文档"        "SKILL.lite.md"
+check_absent "付费文案"        "README.paid.md"
+check_absent "付费文案"        "README.paid.en.md"
+check_absent "付费文案"        "LICENSE-PRO.txt"
+check_absent "完整版日志"      "CHANGELOG.md"
 # 免费包不得残留跟随系统**能力**代码/词条。
 # 例外：uninstall.sh 与 unlock.sh 的词条只用于「清理专业版残留 / 装完专业版后的提示」，
 #       不是免费版自己能创建的能力，保留不算越界。

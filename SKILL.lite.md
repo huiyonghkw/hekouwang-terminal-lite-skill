@@ -8,7 +8,7 @@ allowed-tools:
   - Glob
   - Grep
 metadata:
-  version: 3.0.8
+  version: 3.0.18
   displayName: 会勇禾口王·终端工作台（免费版）
   openclaw:
     requires:
@@ -30,7 +30,7 @@ metadata:
 
 ## Agent 协议
 
-1. 先 `./scripts/doctor.sh --status`（只读）；已有自定义 `.zshrc` 先 `./scripts/migrate.sh`，禁止直接 `./scripts/install.sh`。全量 doctor 为测启动耗时会多次以交互式 zsh 加载 `~/.zshrc`；`--profile` 用临时 `ZDOTDIR` 做 zprof 取样。
+1. 先 `./scripts/doctor.sh --status`（只读）；已有自定义 `.zshrc` 先 `./scripts/migrate.sh`，禁止直接 `./scripts/install.sh`。默认 doctor 不执行 shell 启动配置；`--profile` 也只做 `zsh -n` 静态语法检查，不执行配置。
 2. **推荐**换肤先 `./scripts/theme.sh --plan <name>`、安装/卸载先 `--dry-run`；用户明确要求执行时，命令本身可直接写盘（不必先跑过 plan）。
 3. 改色板只改源再生成；禁手改生成物。
 4. Node 管理器只留一个（`node-mgr.sh` 会改 shell 片段）。
@@ -50,8 +50,8 @@ metadata:
 - **`unlock.sh`**：可选把专业版 overlay zip 解压覆盖进本树；本包不附带专业版能力文件。
 - **`uninstall.sh`**：交互模式逐项确认；`--yes` 只走默认档（不卸 brew 包、不删 `~/.oh-my-zsh`）。按备份还原 `~/.zshrc` 与 starship / Ghostty 配置，删主题、编辑器扩展、终端 Profile 和运行时。
 - **`update.sh`**：git 安装下 fetch/pull（本地改动先 stash）并重跑生成器与 `theme.sh`；非 git 安装跳过。无单独的 `--dry-run` / `--plan` 开关。
-- **`sync.sh`**：`--export` 打整仓包；`--state-export` / `--state-import` 导出或还原本机钉住状态；`--pull` 按仓库重新部署。`--state-import` / `--pull` 会覆盖本机当前状态。
-- **`doctor.sh --fix`**：按组逐项询问后执行修复，会改真实环境；不带 `--fix` 时一个字节都不写（`--profile` 会用临时目录取样）。
+- **`sync.sh`**：`--export` 打整仓包；`--state-export` / `--state-import` 导出或还原本机钉住状态；`--pull` 按仓库重新部署，但不同的本机 Starship 配置会保留。`--state-import` 会覆盖本机当前状态。
+- **`doctor.sh --fix`**：按组逐项询问后执行修复，会改真实环境；不带 `--fix` 时默认只读，`--profile` 也只做静态语法检查。
 - **`setup-cli.sh`**：见协议第 7 条；只有 `--config` 指定的文件会被读写。
 - **`theme.sh`**：用户给出主题名并执行时直接部署 iTerm2 Profile；`--plan` / `--preview` / `--rollback` 为推荐/辅助路径，不是每次写入的硬前置。
 
@@ -99,7 +99,7 @@ metadata:
 | AI CLI 的 diff 配色 | [references/cli-themes.md](references/cli-themes.md) |
 | CLI 中英文词条 | [references/i18n.md](references/i18n.md) |
 
-安装包只带上面这 7 份。主仓 `references/` 里的光学校准、场景、色板推导、多终端等文档属于专业版或跨档背景，本包不作为能力承诺。
+ClawHub 包不重复携带完整手册、README 与 `.zshrc` 详解；这些文档提供在线版本，其余操作参考随包。主仓 `references/` 里的光学校准、场景、色板推导、多终端等文档属于专业版或跨档背景，本包不作为能力承诺。
 
 ## 语言与文档层
 

@@ -98,10 +98,9 @@ defaults write -g ApplePressAndHoldEnabled -bool false
 ### 4.1 Shell Integration（官方增强）
 
 ```bash
-# 官方脚本，执行前可先审阅
-curl -L -o /tmp/iterm2-shell-integration.sh https://iterm2.com/shell_integration/install_shell_integration_and_utilities.sh
-# 已保存到：/tmp/iterm2-shell-integration.sh
-bash /tmp/iterm2-shell-integration.sh
+# 安装器从官方地址下载并打印 SHA-256
+# 只有这个显式开关才允许执行下载的脚本
+HKW_ASSUME_YES=1 ./scripts/install.sh
 ```
 
 | 能力 | 用法 |

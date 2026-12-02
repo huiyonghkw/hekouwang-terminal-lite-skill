@@ -27,7 +27,7 @@ mkdir -p "$GHOSTTY_THEMES"
 printf 'theme = hekouwang-ember\nfont-family = Maple Mono NF CN\n' > "$GHOSTTY_CFG"
 
 run_theme() {
-  HOME="$TMP" PATH="$TMP/bin:$PATH" "$ROOT/scripts/theme.sh" "$@" >/dev/null 2>&1 \
+  HOME="$TMP" XDG_CONFIG_HOME="$TMP/.config" PATH="$TMP/bin:$PATH" "$ROOT/scripts/theme.sh" "$@" >/dev/null 2>&1 \
     || fail "theme.sh $* 执行失败（见上方被抑制的输出，可单独重跑排查）"
 }
 

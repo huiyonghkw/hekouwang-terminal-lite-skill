@@ -25,16 +25,14 @@ reload     装了 Ghostty，当前没在跑
 
 是 7 到 8 行，不是 6 行：`visual` 只在 `config/themes/_audit.py` 存在时才出现。值全部读自磁盘，出现 `—（尚未部署）` 的那一行才需要动手。
 
-坑：`--status` 打完仪表盘就退出，`--status --profile` 会静默跳过耗时排行。
+坑：`--status` 打完仪表盘就退出，`--status --profile` 会静默跳过语法检查。
 
-## `--profile` 点名 top 8 启动耗时
+## `--profile` 只做语法检查，不执行配置
 
-启动变慢时跑 `./scripts/doctor.sh --profile`。它建一个临时 `ZDOTDIR`，在 `zprof` 下 source 真实的 `~/.zshrc`，打印 8 行（名次 / 调用次数 / 总毫秒 / 占比），然后删掉临时目录。
-
-坑：它真的会执行 `~/.zshrc`，里面的交互式或有副作用的行也会跑。想单段禁用又不动主配置，把文件复制进临时 `ZDOTDIR`，在副本里删掉 `# ---- N.` 那一段再测。
+跑 `./scripts/doctor.sh --profile` 会对 `~/.zshrc` 做静态 `zsh -n` 语法检查。它不 source 文件、不运行插件、不测运行时，也不执行有副作用的行。
 
 ## 三条验收命令
 
 - `./scripts/doctor.sh --status` —— 不再有 `—（尚未部署）` 的行。
-- `./scripts/doctor.sh --profile` —— 启动低于 300 ms，第一行是你认识的东西。
+- `./scripts/doctor.sh --profile` —— 语法检查通过，且没有执行配置。
 - `./scripts/theme.sh --preview ember` —— 能渲染出整块假终端。坑：主题名必须是 `--list` 里的 slug，预览不会真正切换主题。

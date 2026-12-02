@@ -67,7 +67,11 @@ for a in "$@"; do
 done
 
 if [ "$ROLLBACK" = "1" ]; then
-  if TX="$(python3 "$SCRIPT_DIR/lib/transaction.py" rollback latest-paid-update 2>/dev/null)"; then
+  if [ "$DRY" = "1" ]; then
+    printf "${y}%s${o}\n" "$(t M_UL_DRY_ROLLBACK)"
+    exit 0
+  fi
+  if TX="$(python3 "$SCRIPT_DIR/lib/transaction.py" rollback latest-paid-update --product-root "$SCRIPT_DIR" 2>/dev/null)"; then
     ok M_UL_ROLLBACK_OK "$(basename "$TX")"
     exit 0
   fi
@@ -178,7 +182,7 @@ zip_names "$ZIP" | while IFS= read -r rel; do
     *) printf '%s/%s\n' "$SCRIPT_DIR" "$rel" ;;
   esac
 done >> "$UPDATE_PATHS"
-UPDATE_TX="$(python3 "$SCRIPT_DIR/lib/transaction.py" snapshot --label "paid-update:$LOCAL_VER->$ZIP_VER" --paths "$UPDATE_PATHS")" || {
+UPDATE_TX="$(python3 "$SCRIPT_DIR/lib/transaction.py" snapshot --label "paid-update:$LOCAL_VER->$ZIP_VER" --paths "$UPDATE_PATHS" --product-root "$SCRIPT_DIR")" || {
   rm -f "$UPDATE_PATHS"
   bad M_UL_SNAPSHOT_FAIL
   exit 1
@@ -189,7 +193,7 @@ ok M_UL_SNAPSHOT_OK "$(basename "$UPDATE_TX")"
 rollback_failed_update() {
   rc=$?
   if [ "$UPDATE_ACTIVE" = "1" ] && [ "$rc" != "0" ]; then
-    if python3 "$SCRIPT_DIR/lib/transaction.py" rollback "$UPDATE_TX" >/dev/null 2>&1; then
+    if python3 "$SCRIPT_DIR/lib/transaction.py" rollback "$UPDATE_TX" --product-root "$SCRIPT_DIR" >/dev/null 2>&1; then
       printf "  ${y}!${o} %s\n" "$(t M_UL_AUTO_ROLLBACK)"
     else
       printf "  ${r}✗${o} %s\n" "$(t M_UL_AUTO_ROLLBACK_FAIL "$UPDATE_TX")"

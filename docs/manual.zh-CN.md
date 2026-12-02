@@ -107,7 +107,7 @@
 1. **一份色板，管到终端矩阵**〔专业〕。别家换主题只换一个终端的底色。这里 `./scripts/theme.sh` 一条命令按矩阵同步：iTerm2 / Ghostty / Terminal.app 全量 7 套，Warp / Tabby 5/7，cmux 仅侧栏；并带上 `cat`（bat）、`Ctrl+T`（fzf）、`ls`（eza）、`git diff`（delta）、tmux、VS Code——因为它们的配色是**同一份色板生成的**，不是各写一遍。手写多套色板一定会漂，这点我用实测数据交过学费：曾经手工维护的 Warp 主题，注释写着「与 iTerm2 完全一致」，实际 16 个色槽错了 8 个。
 2. **为 AI 工作流准备的那几处细节**〔Lite 版就有〕。 `Shift+Enter` 换行不提交（写多行 prompt）；`ERROR/WARN/SUCCESS` 在输出里自动标色；**Cmd-click** `path:line` / Git SHA / `localhost:port`；`Password:` 提示自动弹密码管理器；跟随系统深浅色自动换肤〔付费〕。
 3. **敢装，也敢卸**〔Lite 版就有〕。 `install.sh --dry-run` 先告诉你要改哪些文件、写哪些系统设置、什么绝对不碰；已经有自己的 `.zshrc`？`migrate.sh` 把你的 alias/PATH 搬进 `~/.zshrc.local` 再套模板，而不是盖掉；后悔了 `uninstall.sh` 从备份还原、把 GUI 设置恢复出厂默认。
-4. **体检能自己修**〔Lite 版就有〕。 `doctor.sh --status` 一眼看钉住状态；`--fix` 逐项确认后自动修，`--profile` 直接点名是哪个插件让你的终端开得慢（我自己机器上揪出来的是 `compinit`，258ms）。
+4. **体检能自己修**〔Lite 版就有〕。 `doctor.sh --status` 一眼看钉住状态；`--fix` 逐项确认后自动修，`--profile` 只做 shell 语法检查，不执行你的配置。
 5. **它是一个 Claude Code Skill**。Lite 版带一个基础 Skill，覆盖免费工作流；专业版带完整版。把付费 Skill 装进 `~/.claude/skills/` 之后，你说「白天投屏看不清，换个亮色」「这终端怎么开这么慢」，AI 自己去挑脚本、配参数、跑完、把结果解释给你听——**你描述要什么结果，不用记它怎么做到**。
 
 装完你会得到：
@@ -252,7 +252,7 @@ cd hekouwang-terminal-lite-skill && ./scripts/install.sh
 
 ### 四、国内网络：命令前加 `CN=1`
 
-国内又没开科学上网的话，直接装大概率卡在下载（报 `portable-ruby`、`SSL_ERROR_SYSCALL` 之类）。**把启动命令换成这句**，自动切国内镜像（清华 TUNA + gitee）：
+国内又没开科学上网的话，直接装大概率卡在下载（报 `portable-ruby`、`SSL_ERROR_SYSCALL` 之类）。**把启动命令换成这句**：Homebrew 走清华 TUNA，oh-my-zsh 仓库走 Gitee；安装脚本本身仍从官方上游获取，不经过第三方代理：
 
 ```bash
 CN=1 ./scripts/install.sh
@@ -437,10 +437,10 @@ P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
 ./scripts/doctor.sh              # 纯只读；第 0 节＝状态机仪表盘
 ./scripts/doctor.sh --status     # 只看仪表盘：主题 / 跟随 / Node / 语义 / Ghostty 重载
 ./scripts/doctor.sh --fix        # 逐项问你要不要修（每项先说清楚要跑什么命令）
-./scripts/doctor.sh --profile    # 终端开得慢？直接点名是哪个插件占的时间
+./scripts/doctor.sh --profile    # 只做 shell 语法检查，不执行配置
 ```
 
-体检覆盖：CLI 工具是否齐、字体**是否真的能被解析到**（写错名字时 iTerm2 会静默回退，肉眼看不出来）、Dynamic Profile 是否合法与 Guid 是否冲突、GUI 设置、**全生态配色是否真的一致**、`.zshrc` 加载顺序、Node 管理器冲突、**shell 启动耗时**（7 次取中位数）。
+体检覆盖：CLI 工具是否齐、字体**是否真的能被解析到**（写错名字时 iTerm2 会静默回退，肉眼看不出来）、Dynamic Profile 是否合法与 Guid 是否冲突、GUI 设置、**全生态配色是否真的一致**、`.zshrc` 加载顺序、Node 管理器冲突。`--profile` 只运行 `zsh -n` 做静态语法检查；默认体检和 profiling 都不执行 shell 启动配置。
 
 ---
 
@@ -455,7 +455,7 @@ P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
 
 ```bash
 ./scripts/sync.sh             # 这台机器的配置和仓库还一致吗（只读）
-./scripts/sync.sh --pull      # 把漂掉的对回来
+./scripts/sync.sh --pull      # 重新部署生成文件；保留自定义 starship.toml
 ./scripts/sync.sh --export    # 打个包带去第二台机器
 ```
 

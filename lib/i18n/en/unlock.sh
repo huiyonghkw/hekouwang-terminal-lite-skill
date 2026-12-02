@@ -9,10 +9,12 @@ hekouwang-terminal-skill — install the paid pack in one command
   ./scripts/unlock.sh <zip> --dry-run     say what it would do, touch nothing
   ./scripts/unlock.sh <zip> --no-apply    unpack and regenerate, but do not redeploy the theme
   ./scripts/unlock.sh --rollback          restore the latest pre-update snapshot
+  ./scripts/unlock.sh --rollback --dry-run  preview the rollback without changing files
   ./scripts/unlock.sh <zip> --allow-downgrade  explicitly install an older build
   ./scripts/unlock.sh <zip> --lang zh     run in Chinese
 EOF
 }
+M_UL_DRY_ROLLBACK="DRY-RUN: would restore the latest pre-update snapshot; no files changed"
 M_UL_ROLLBACK_OK="Restored paid update snapshot %s"
 M_UL_ROLLBACK_NONE="No paid update snapshot found"
 M_UL_DOWNGRADE_BLOCKED="Refusing downgrade: installed %s, package %s"

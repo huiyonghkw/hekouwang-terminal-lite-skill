@@ -111,10 +111,9 @@ defaults write -g ApplePressAndHoldEnabled -bool false
 ### 4.1 Shell Integration (official add-on)
 
 ```bash
-# Official script; review it before running.
-curl -L -o /tmp/iterm2-shell-integration.sh https://iterm2.com/shell_integration/install_shell_integration_and_utilities.sh
-# Saved to: /tmp/iterm2-shell-integration.sh
-bash /tmp/iterm2-shell-integration.sh
+# The installer downloads the official script and prints its SHA-256.
+# Only this explicit opt-in allows the downloaded script to execute.
+HKW_ASSUME_YES=1 ./scripts/install.sh
 ```
 
 | Capability | How |

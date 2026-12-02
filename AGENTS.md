@@ -73,7 +73,7 @@
 3. `generators.load_pro()` 尝试加载可选 `generators/pro.py`；不存在时返回 `None`，Lite 继续运行，不留下多终端半成品。
 4. `scripts/theme.sh` 将选中的 Profile 部署为 iTerm2 的 `hekouwang-active-theme.json`。Pro 存在时还把工具链配置部署到 `~/.config/hekouwang-terminal/current/`。
 5. 安装后的 Zsh 模板固定读取 `current/`，所以换肤不需要重写 `.zshrc`。starship 使用 ANSI 色名，故意不生成固定 hex 主题。
-6. 换肤写操作经 `lib/transaction.sh` 和 `lib/transaction.py` 做白名单快照；保留 5 份事务，可 `--plan` 预演、`--rollback` 回滚。白名单是安全边界，不能为了通用备份而任意扩大。
+6. 换肤写操作经 `lib/transaction.sh` 和 `lib/transaction.py` 做白名单快照；事务快照全部保留、不自动删除，可 `--plan` 预演、`--rollback` 回滚。白名单是安全边界，不能为了通用备份而任意扩大。
 
 主要运行状态在 `~/.config/hekouwang-terminal/`；备份在 `~/.hekouwang-terminal-backups/`。个人 alias / PATH 应放 `~/.zshrc.local`，不要放进会被模板覆盖的段落。
 
@@ -113,7 +113,7 @@ python3 config/themes/_audit.py --gate
 ./scripts/release.sh --check
 ```
 
-完整 `doctor.sh` 为测启动耗时会多次用交互式 Zsh 加载真实 `~/.zshrc`；`--profile` 还会做 zprof 取样。只读巡检优先用 `--status`。`doctor.sh --fix` 会执行修复，不属于只读命令。`update.sh` 会 fetch / pull、stash 本地改动并重新部署主题；只读更新检查用 `update.sh --check`。
+默认 `doctor.sh` 不执行 shell 启动配置；`--profile` 也只做 `zsh -n` 静态语法检查。只读巡检优先用 `--status`。`doctor.sh --fix` 会执行修复，不属于只读命令。`update.sh` 会 fetch / pull、stash 本地改动并重新部署主题；只读更新检查用 `update.sh --check`。
 
 ### 静态站点
 
@@ -204,7 +204,7 @@ tests/test-transaction.sh  # 文件与目录快照回滚
 # Pro overlay：从 edition/ 按 PAID_PATHS 白名单打包并验包
 ./scripts/release.sh --pack
 
-# Lite ClawHub 瘦身包：剔除站点、维护工具和 Pro 能力，并生成确定性 zip
+# Lite ClawHub 瘦身包：剔除站点、维护工具、Pro 能力与重复手册（在线文档保留），并生成确定性 zip
 ./scripts/pack-skill-zip.sh dist/clawhub/hekouwang-terminal-lite-skill-<版本>.zip
 ```
 

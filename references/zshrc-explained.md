@@ -39,19 +39,17 @@ source $ZSH/oh-my-zsh.sh
 | Plugin philosophy | Keeping `plugins=()` lean is right — every omz plugin costs startup time. Worth considering: `sudo` (double-tap Esc to prefix sudo), `extract` (`x <archive>` unpacks anything), `z` (unnecessary once you use zoxide) |
 | Worth it | ★★★★ The framework is still the least fussy base for the completion ecosystem; if you want maximum startup speed, swap it for pure plugin management with zinit/znap |
 
-## Block 3 · The Znap plugin manager + zsh-autocomplete
+## Block 3 · Optional zsh-autocomplete (local installs only)
 
 ```bash
-zstyle ':znap:*' repos-dir ~/.zsh-plugins
-[[ -r ~/.zsh-plugins/znap/znap.zsh ]] ||
-    git clone --depth 1 -- https://github.com/marlonrichert/zsh-snap.git ~/.zsh-plugins/znap
-source ~/.zsh-plugins/znap/znap.zsh
-znap source marlonrichert/zsh-autocomplete
+if [[ -r ~/.zsh-plugins/marlonrichert/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]]; then
+  source ~/.zsh-plugins/marlonrichert/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+fi
 ```
 
 | Item | Notes |
 |---|---|
-| znap | A minimal zsh plugin manager that bootstraps itself ("git clone it if missing"), so a new machine sets itself up on the first shell |
+| Loading rule | The template only sources zsh-autocomplete when it is already installed locally; opening a shell never downloads plugins |
 | zsh-autocomplete | A **live completion menu**: candidates (commands / paths / history / man flags) pop up as you type, Tab enters the menu, arrows select. It is a "heavy" plugin, and the experience is close to an IDE |
 | Trade-off | It overlaps zsh-autosuggestions (block 4) but plays a different role: autocomplete pops a menu, autosuggestions shows inline grey ghost text. They coexist fine (this config runs both), but running both costs performance — which is exactly why block 1 raises ulimit. If it feels busy, keep autosuggestions only |
 | Worth it | ★★★★ A gift for heavy keyboard users; skip this block if you want it light |
@@ -154,28 +152,13 @@ alias gr="git merge "
 | ⚠️ Collision | In the omz git plugin, `gr` is `git remote` and `gco` is `git checkout` — these custom aliases are declared after omz, so they win. Worth knowing; not a bug |
 | Worth it | ★★★★ Tailor them to your own flow; growing your own beats copying someone else's |
 
-## Block 8 · Homebrew mirrors + less frequent auto-update
+## Block 8 · Homebrew auto-update frequency
 
 ```bash
-export HOMEBREW_BOTTLE_DOMAIN=https://mirrors.ustc.edu.cn/homebrew-bottles
-export HOMEBREW_API_DOMAIN=https://mirrors.ustc.edu.cn/homebrew-bottles/api
-export HOMEBREW_PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
 export HOMEBREW_AUTO_UPDATE_SECS=3600   # auto-update at most hourly (default: before every install)
 ```
 
-| Worth it | ★★★★★ Necessary on a Chinese network; outside China, delete the first three lines |
-
-> ⚠️ **Do not point the first two at the Aliyun homebrew mirror.** It stopped being updated
-> (its API still lists uv at 0.7.6 while the real version is far ahead, and new bottles are
-> simply missing), and Homebrew 6.x then behaves confusingly: the mirror 404s, it falls back
-> to the official ghcr.io and **downloads fine**, but the cache filename hash is computed
-> from the **mirror** URL, so pouring looks for a file that is not there and fails hard with
-> `No such file or directory ... bottle.tar.gz`. Retrying always stops at the same place.
-> To check whether a mirror has gone stale:
-> `curl -s "$HOMEBREW_API_DOMAIN/formula/uv.json" -o /tmp/uv.json` (official API; review before running)
-> `python3 -c "import json;print(json.load(open('/tmp/uv.json'))['versions']['stable'])"` (reads the saved file)
-> — if it disagrees with `brew info uv`, it is lagging. To work around it without changing
-> config: `env -u HOMEBREW_BOTTLE_DOMAIN -u HOMEBREW_API_DOMAIN brew upgrade`.
+| Mirrors | Use `CN=1 ./scripts/install.sh` when needed. Mirror variables apply only to that install process and are never written into persistent shell configuration |
 
 ## Block 9 · Starship prompt
 
@@ -349,4 +332,4 @@ into the local clipboard. Installation is in section 4.1 of the GUI doc. ★★�
 | zoxide | CLI | cd that learns from frequency | ✅ |
 | atuin | CLI | Command history database (Ctrl+R) | ✅ |
 | fnm | CLI | Node version management (replaces nvm) | ✅ |
-| znap | plugin manager | A self-bootstrapping zsh plugin manager | optional |
+| znap | plugin manager | Optional manager for manual plugin installs; not bootstrapped by this template | optional |

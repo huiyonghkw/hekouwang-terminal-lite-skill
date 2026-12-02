@@ -37,19 +37,17 @@ source $ZSH/oh-my-zsh.sh
 | 插件哲学 | `plugins=()` 保持精简是对的——omz 插件每多一个启动就慢一点。值得考虑加的：`sudo`（双击 Esc 加 sudo）、`extract`（`x 压缩包` 万能解压）、`z`（已被 zoxide 替代则不需要） |
 | 推荐度 | ★★★★ 框架仍是补全生态最省心的底座；追求极致启动速度可换 zinit/znap 纯插件管理 |
 
-## 块 3 · Znap 插件管理器 + zsh-autocomplete
+## 块 3 · 可选 zsh-autocomplete（只加载本机已有安装）
 
 ```bash
-zstyle ':znap:*' repos-dir ~/.zsh-plugins
-[[ -r ~/.zsh-plugins/znap/znap.zsh ]] ||
-    git clone --depth 1 -- https://github.com/marlonrichert/zsh-snap.git ~/.zsh-plugins/znap
-source ~/.zsh-plugins/znap/znap.zsh
-znap source marlonrichert/zsh-autocomplete
+if [[ -r ~/.zsh-plugins/marlonrichert/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]]; then
+  source ~/.zsh-plugins/marlonrichert/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+fi
 ```
 
 | 项 | 说明 |
 |---|---|
-| znap | 极简 zsh 插件管理器，自带「不存在就 git clone」的自举逻辑——新机器开 shell 自动装好 |
+| 加载规则 | 只在本机已安装时 source zsh-autocomplete；打开 shell 不会下载插件 |
 | zsh-autocomplete | **实时补全菜单**：边打字边弹出候选（命令/路径/历史/man 参数），Tab 进菜单方向键选。是「重型」插件，体验接近 IDE |
 | 取舍 | 与 zsh-autosuggestions（块 4）功能有重叠但定位不同：autocomplete 是弹菜单，autosuggestions 是行内灰色幽灵字。两者可共存（本配置就是），但都开会吃性能——这正是块 1 要提 ulimit 的原因。嫌闹可只留 autosuggestions |
 | 推荐度 | ★★★★ 重度键盘党神器；轻量党可跳过此块 |
@@ -151,26 +149,13 @@ alias gr="git merge "
 | ⚠️ 冲突 | omz git 插件里 `gr` 默认是 `git remote`、`gco` 是 `git checkout`——自定义 alias 在 omz 之后声明所以会覆盖，行为以这里为准。知道即可，不算 bug |
 | 推荐度 | ★★★★ 按自己工作流定制，照抄不如自己长出来 |
 
-## 块 8 · Homebrew 国内镜像 + 降频
+## 块 8 · Homebrew 自动更新降频
 
 ```bash
-export HOMEBREW_BOTTLE_DOMAIN=https://mirrors.ustc.edu.cn/homebrew-bottles
-export HOMEBREW_API_DOMAIN=https://mirrors.ustc.edu.cn/homebrew-bottles/api
-export HOMEBREW_PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple/
 export HOMEBREW_AUTO_UPDATE_SECS=3600   # brew 自动更新最多每小时一次（默认每次 install 前都检查）
 ```
 
-| 推荐度 | ★★★★★ 国内网络必备；海外机器删掉前三行即可 |
-
-> ⚠️ **前两行别再指阿里云**。那个 homebrew 镜像已基本停更（API 里 uv 还停在 0.7.6，
-> 新版 bottle 全缺），而 Homebrew 6.x 的表现会把人绕进去：镜像 404 → 回退官方 ghcr.io
-> **下载成功** → 但缓存文件名哈希是按**镜像 URL** 算的 → pour 时按镜像哈希找文件 →
-> 找不到 → 硬失败报 `No such file or directory ... bottle.tar.gz`，重试多少次都卡同一处。
-> 判镜像有没有停更：
-> `curl -s "$HOMEBREW_API_DOMAIN/formula/uv.json" -o /tmp/uv.json`（官方 API，执行前可先审阅）
-> `python3 -c "import json;print(json.load(open('/tmp/uv.json'))['versions']['stable'])"`（读取已保存的文件）
-> —— 跟 `brew info uv` 对不上就是滞后。不动配置的应急绕开：
-> `env -u HOMEBREW_BOTTLE_DOMAIN -u HOMEBREW_API_DOMAIN brew upgrade`。
+| 镜像 | 需要时使用 `CN=1 ./scripts/install.sh`。镜像变量只作用于当次安装进程，不写入持久 shell 配置 |
 
 ## 块 9 · Starship Prompt
 
@@ -332,4 +317,4 @@ iTerm2 官方增强：命令块导航（`Cmd+Shift+↑/↓`）、失败命令红
 | zoxide | CLI | 频率学习版 cd | ✅ |
 | atuin | CLI | 命令历史数据库(Ctrl+R) | ✅ |
 | fnm | CLI | Node 版本管理（替代 nvm） | ✅ |
-| znap | 插件管理 | 自举式 zsh 插件管理器 | 可选 |
+| znap | 插件管理 | 可用于手动安装插件；模板不会自动引导安装 | 可选 |

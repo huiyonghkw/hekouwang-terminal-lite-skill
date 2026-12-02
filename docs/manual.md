@@ -101,7 +101,7 @@ This setup exists for exactly those. **Anything AI can do, I run for real first 
 1. **One palette, terminal matrix** 〔paid〕. Other setups reskin one terminal's background. Here `./scripts/theme.sh` is one command, and iTerm2, Ghostty, Warp, **cmux**, **Tabby** and **the built-in macOS Terminal** change together, along with `cat` (bat), `Ctrl+T` (fzf), `ls` (eza), `git diff` (delta), tmux and VS Code — because their colors are **generated from one palette** rather than written out several times. Hand-maintaining several palettes always drifts, and I paid that tuition with measurements: a Warp theme I maintained by hand carried a comment saying "identical to the iTerm2 one" while 8 of its 16 slots were actually wrong.
 2. **The details built for AI workflows** 〔in the free build〕. `Shift+Enter` inserts a newline instead of submitting (multi-line prompts); `ERROR/WARN/SUCCESS` get colored automatically; **Cmd-click** opens `path:line` / Git SHA / `localhost:port`; a `Password:` prompt pops your password manager; the theme follows the system light/dark switch 〔paid〕.
 3. **Safe to install, safe to remove** 〔free build〕. `install.sh --dry-run` tells you which files it will touch, which system settings it will write, and what it will never go near. Already have your own `.zshrc`? `migrate.sh` moves your aliases and PATH into `~/.zshrc.local` and then lays down the template, instead of overwriting you. Changed your mind? `uninstall.sh` restores from the backup and resets the GUI settings to factory defaults.
-4. **A checkup that can fix itself** 〔free build〕. `doctor.sh --status` shows the pinned state dashboard; `--fix` fixes each item after you confirm it, and `--profile` names the plugin making your terminal slow to open (on my own machine it caught `compinit`, 258ms).
+4. **A checkup that can fix itself** 〔free build〕. `doctor.sh --status` shows the pinned state dashboard; `--fix` fixes each item after you confirm it, and `--profile` validates shell syntax without executing your configuration.
 5. **It is a Claude Code Skill**. The lite build ships a basic Skill for the free workflows; the Pro build ships the full one. With the paid Skill in `~/.claude/skills/`, you say "I am presenting in daylight, give me a light theme" or "why is this terminal so slow to open" — the agent picks the script, sets the flags, runs it and explains the result. **You describe the outcome; you do not memorise how it gets there.**
 
 When it is done you get:
@@ -237,7 +237,7 @@ The first interactive run also asks once whether you want English or Chinese and
 
 ### 4.4 On a Chinese network: prefix with `CN=1`
 
-Inside China without a VPN, installing usually stalls on downloads (`portable-ruby`, `SSL_ERROR_SYSCALL` and friends). **Use this instead** and it switches to domestic mirrors (Tsinghua TUNA + gitee):
+Inside China without a VPN, installing usually stalls on downloads (`portable-ruby`, `SSL_ERROR_SYSCALL` and friends). **Use this instead**: Homebrew uses Tsinghua TUNA and the oh-my-zsh repository uses Gitee. Installer scripts themselves still come directly from their official upstream URLs, never a third-party proxy:
 
 ```bash
 CN=1 ./scripts/install.sh
@@ -418,10 +418,10 @@ The result is a `palettes/<name>.py`; re-run the generator and you get the full 
 ./scripts/doctor.sh              # read-only; section 0 = state dashboard
 ./scripts/doctor.sh --status     # dashboard only: theme / auto / node / semantic / Ghostty reload
 ./scripts/doctor.sh --fix        # asks about each fix (telling you the exact command first)
-./scripts/doctor.sh --profile    # terminal slow to open? names the plugin eating the time
+./scripts/doctor.sh --profile    # validate shell syntax without executing configuration
 ```
 
-It covers: whether the CLI tools are present, whether the font **actually resolves** (a wrong name makes iTerm2 fall back silently, invisible to the eye), whether the Dynamic Profile is valid (Triggers + semantic rules), the GUI settings (including Cmd-click), whether **the whole ecosystem really matches**, the `.zshrc` load order, Node manager conflicts, and **shell startup time** (median of 7 runs).
+It covers: whether the CLI tools are present, whether the font **actually resolves** (a wrong name makes iTerm2 fall back silently, invisible to the eye), whether the Dynamic Profile is valid (Triggers + semantic rules), the GUI settings (including Cmd-click), whether **the whole ecosystem really matches**, the `.zshrc` load order, and Node manager conflicts. `--profile` only runs `zsh -n` for a static syntax check; neither the default check nor profiling executes shell startup configuration.
 
 ---
 
@@ -436,7 +436,7 @@ It covers: whether the CLI tools are present, whether the font **actually resolv
 
 ```bash
 ./scripts/sync.sh             # is this machine still identical to the repo (read-only)
-./scripts/sync.sh --pull      # pull the drifted files back into line
+./scripts/sync.sh --pull      # redeploy generated files; keep a customized starship.toml
 ./scripts/sync.sh --export    # build a package for a second machine
 ```
 

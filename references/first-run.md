@@ -25,16 +25,14 @@ reload     Ghostty installed, no running process
 
 Seven or eight lines, not six: `visual` appears only when `config/themes/_audit.py` exists. Values are read from disk; `— (not deployed)` is the line to act on.
 
-Pitfall: `--status` exits after the dashboard, so `--status --profile` silently skips the profile.
+Pitfall: `--status` exits after the dashboard, so `--status --profile` silently skips the syntax check.
 
-## `--profile` names the top 8 startup costs
+## `--profile` checks shell syntax without execution
 
-When startup feels slow, run `./scripts/doctor.sh --profile`. It sets a throwaway `ZDOTDIR`, sources the real `~/.zshrc` under `zprof`, prints 8 rows (rank / calls / total ms / share), then deletes it.
-
-Pitfall: it really sources `~/.zshrc`, so interactive or side-effecting lines run too. To disable one block without touching the main config, copy the file to a temp `ZDOTDIR` and delete the `# ---- N.` section there.
+Run `./scripts/doctor.sh --profile` for a static `zsh -n` syntax check of `~/.zshrc`. It does not source the file, run plugins, measure runtime, or execute side-effecting lines.
 
 ## Acceptance in three commands
 
 - `./scripts/doctor.sh --status` — no `— (not deployed)` left.
-- `./scripts/doctor.sh --profile` — startup under 300 ms; the top row is something you recognise.
+- `./scripts/doctor.sh --profile` — shell syntax passes without executing the configuration.
 - `./scripts/theme.sh --preview ember` — a full fake terminal renders. Pitfall: the name must be a `--list` slug, and preview never switches the theme.

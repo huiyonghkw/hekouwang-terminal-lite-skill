@@ -9,10 +9,12 @@ hekouwang-terminal-skill — 一条命令装上付费包
   ./scripts/unlock.sh <zip> --dry-run     只说要做什么，不动任何文件
   ./scripts/unlock.sh <zip> --no-apply    解压并重新生成，但不重新部署主题
   ./scripts/unlock.sh --rollback          恢复最近一次付费更新前快照
+  ./scripts/unlock.sh --rollback --dry-run  只预演回滚，不改文件
   ./scripts/unlock.sh <zip> --allow-downgrade  明确安装旧版本
   ./scripts/unlock.sh <zip> --lang en     切回英文
 EOF
 }
+M_UL_DRY_ROLLBACK="DRY-RUN：将恢复最近一次付费更新前快照；本次未改任何文件"
 M_UL_ROLLBACK_OK="已恢复付费更新快照 %s"
 M_UL_ROLLBACK_NONE="没有找到付费更新快照"
 M_UL_DOWNGRADE_BLOCKED="已阻止降级：当前 %s，升级包 %s"
