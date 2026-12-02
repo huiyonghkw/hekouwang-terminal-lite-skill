@@ -9,6 +9,17 @@
 
 ---
 
+## [3.0.7] · Skill 协议分层（2026-12-02）
+
+### 变更
+
+- Lite `SKILL.md` / `SKILL.lite.md`：`description` 收成触发句（做什么、何时用、Lite/Pro 边界）；安装/卸/同步等副作用改写入正文「写操作与外部影响」
+- 补 Agent 硬规矩：`setup-cli` 必须 `--config`、只改 `theme`、禁止扫描 CLI 配置目录；装完以 doctor / preview 验收（中英「未部署」文案都认）
+- 正文增加「需要细节时读哪里」路由表（安装包内 7 份 references）
+- ClawHub `_meta.json`：货架摘要与 Skill 触发描述分开写——商店审核看完整写盘范围，模型只看短触发
+
+---
+
 ## [3.0.6] · 审核披露对齐（2026-11-19）
 
 ### 变更

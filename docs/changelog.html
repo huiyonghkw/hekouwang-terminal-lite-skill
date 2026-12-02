@@ -99,10 +99,18 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 
 <p class="muted"><span class="en">Public changelog highlights. Full history lives in the repo CHANGELOG.</span><span class="zh">公开版要点。完整历史见仓库 CHANGELOG。</span></p>
 <!-- BEGIN:GENERATED:CHANGELOG -->
+<h2>3.0.7 · Skill 协议分层（2026-12-02）</h2>
+<ul>
+<li>Lite <code>SKILL.md</code> / <code>SKILL.lite.md</code>：<code>description</code> 收成触发句（做什么、何时用、Lite/Pro 边界）；安装/卸/同步等副作用改写入正文「写操作与外部影响」</li>
+<li>补 Agent 硬规矩：<code>setup-cli</code> 必须 <code>--config</code>、只改 <code>theme</code>、禁止扫描 CLI 配置目录；装完以 doctor / preview 验收（中英「未部署」文案都认）</li>
+<li>正文增加「需要细节时读哪里」路由表（安装包内 7 份 references）</li>
+<li>ClawHub <code>_meta.json</code>：货架摘要与 Skill 触发描述分开写——商店审核看完整写盘范围，模型只看短触发</li>
+</ul>
+
 <h2>3.0.6 · 审核披露对齐（2026-11-19）</h2>
 <ul>
 <li>description：写明全量 doctor 为测启动耗时会多次以交互式 zsh 加载 <code>~/.zshrc</code>；<code>--status</code> 跳过该段；<code>--profile</code> 改为「临时 ZDOTDIR 的交互式 zsh + zprof」，不再写「登录 shell」</li>
-<li>渠道（2026-11-20）：腾讯 SkillHub 按次客户端 <b>0.1.0</b> 已审核通过并上线；购买入口直连 <a href="https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid" target="_blank" rel="noopener noreferrer">商品页</a></li>
+<li>腾讯 SkillHub 按次客户端 **0.1.0** 已审核通过并上线；官网 / README 购买入口改为商品深链 https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid（免费版 / 专业版版本号不变）</li>
 </ul>
 
 <h2>3.0.5 · 审核安全项收尾（2026-11-18）</h2>
@@ -415,7 +423,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.6</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.7</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>
