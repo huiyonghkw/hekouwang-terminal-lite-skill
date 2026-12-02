@@ -25,7 +25,7 @@
 |---|---|---|
 | 专业版 | `hekouwang-terminal-skill` | overlay zip / SkillPay |
 | 免费版 | `hekouwang-terminal-lite-skill` | GitHub + Pages + ClawHub |
-| 按次生成 | `hekouwang-terminal-generate-paid` | SkillHub Pay Skill（独立版本线；0.1.0 已上线） |
+| 按次生成 | `hekouwang-terminal-generate-paid` | SkillHub Pay Skill（独立版本线；**0.1.3** 已上线） |
 
 根 `SKILL.md` = Lite 入口；`SKILL.lite.md` = Lite 构建母版（`--lite` 时改名为 `SKILL.md`，本仓特例，勿删）；`edition/SKILL.md` + `SKILL.paid-section.md` = Pro（`--pack` 拼接）。
 
