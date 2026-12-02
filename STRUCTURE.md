@@ -45,7 +45,7 @@ hekouwang-terminal-skill/     # = 公开 Lite 仓本体（origin）
 ├── edition/                  # 本地仓：Pro 增量（无公开远程）
 ├── roadmap/                    # 本地仓：升级与作战地图
 ├── services/terminal-402/    # 私有按次服务
-└── dist/skillpay/               # 不版控；Pro zip（ClawHub 走 dist/clawhub/）
+└── dist/<channel>/              # 不版控；skillpay / clawhub / skillhub / opencoder
 ```
 
 ```text
@@ -80,6 +80,7 @@ hekouwang-terminal-skill/     # = 公开 Lite 仓本体（origin）
 | `./scripts/release.sh --lite <目录>` | 导出 Lite 快照（可选；公开面已可直接推主仓） |
 | `./scripts/release.sh --pack` | 从 edition 打 Pro overlay → `dist/skillpay/…-paid.zip` |
 | `./scripts/pack-skill-zip.sh …` | ClawHub 瘦身包 |
+| `python3 scripts/pack-opencoder-zip.py` | OpenCoder 净化 Lite（自 ClawHub zip；不改主仓源码） |
 | `./scripts/dev-overlay-from-edition.sh` | 本机叠 Pro |
 | `./scripts/release.sh --check` | 自检 |
 

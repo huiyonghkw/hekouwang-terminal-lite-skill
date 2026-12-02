@@ -707,8 +707,8 @@ verify_tree() {  # verify_tree <lite|pro> <目录> → 不通过返回 1
     # ⚠️ 三条免疫：
     #   1. release.sh 自己 —— 它随开源版分发，而 PAID_PATHS 里**本来就写着** SKILL.md
     #      （分档逻辑摆在明面上是卖点）。不排就是自指误报，天天红、最后没人看。
-    #   2. pack-skill-zip.sh —— 打包器只把 SKILL.md 当**待验收的产物**读（核对包根入口），
-    #      不靠它取版本号；它跟 release.sh 同属维护者工具。
+    #   2. pack-skill-zip.sh / pack-opencoder-zip.py —— 打包器只把 SKILL.md 当**待验收的产物**读
+    #      （核对包根入口），不靠它取版本号；同属维护者工具。
     #   3. 注释行 —— 判据是「有没有真去读它」，不是「有没有提到这个名字」。
     #      update.sh 里那句「⛔ 别改回读 SKILL.md」正是防复发的提醒，把它判红
     #      等于逼人删掉提醒。⚠️ 这跟密钥扫描**不许**豁免注释是相反的两件事：
@@ -718,7 +718,7 @@ verify_tree() {  # verify_tree <lite|pro> <目录> → 不通过返回 1
       [ -n "$vf" ] || continue
       if sed 's/#.*//' "$vf" | grep -q 'SKILL\.md'; then vsrc="$vsrc $vf"; fi
     done <<EOF_VSRC
-$(find "$V_DEST" -name .git -prune -o \( -name '*.sh' -o -name '*.py' \) -print 2>/dev/null | grep -vE '/(release|pack-skill-zip|dev-overlay-from-edition)\.sh$')
+$(find "$V_DEST" -name .git -prune -o \( -name '*.sh' -o -name '*.py' \) -print 2>/dev/null | grep -vE '/(release\.sh|pack-skill-zip\.sh|pack-opencoder-zip\.py|dev-overlay-from-edition\.sh)$')
 EOF_VSRC
     if [ -n "$vsrc" ]; then
       printf "  ${r}✗ 开源树里还有脚本在读 SKILL.md，而那个文件不在这一档${o}\n"

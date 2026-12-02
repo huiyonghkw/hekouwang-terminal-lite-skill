@@ -79,7 +79,7 @@ done
 # ---- 剔除维护者工具（ClawHub 运行时不需要）------------------
 printf '\n▸ 剔除维护者工具\n'
 for p in \
-  scripts/release.sh scripts/pack-skill-zip.sh \
+  scripts/release.sh scripts/pack-skill-zip.sh scripts/pack-opencoder-zip.py \
   scripts/gen-site-changelog.py scripts/gen-site-meta.py scripts/gen-site-themes.py \
   scripts/demo-scene-reel.sh scripts/apply-appendix-c.sh \
   scripts/capture-compare.sh scripts/capture-font-check.sh \
@@ -272,10 +272,12 @@ ver = sys.argv[2]
 # 受众不同，不是同一字段的双写。
 SHOP_DESCRIPTION = (
     "免费版 macOS 终端工作台：3 套社区主题的 iTerm2（毛玻璃、Triggers、语义 Cmd-click、"
-    "Shift+Enter），加安装、迁移、换肤、体检、卸载脚本。安装会联网：Homebrew / oh-my-zsh / "
-    "iTerm2 Shell Integration 官方脚本先下载到临时文件并打印 SHA-256，仅 HKW_ASSUME_YES=1 "
-    "时执行；Homebrew / oh-my-zsh 失败会中止，Shell Integration 未执行时保留文件并继续。"
-    "会写系统 defaults、iTerm2 偏好、Ghostty 与 starship 配置、~/.gitconfig 的 include.path，"
+    "Shift+Enter），加安装、迁移、换肤、体检、卸载；含 node-mgr、setup-cli（须 --config）、"
+    "unlock（可选叠加专业版 zip）。安装会联网：Homebrew / oh-my-zsh / iTerm2 Shell "
+    "Integration 官方脚本先下载到临时文件并打印 SHA-256，仅 HKW_ASSUME_YES=1 时执行；"
+    "CN=1 走清华/Gitee 镜像；Homebrew / oh-my-zsh 失败会中止，Shell Integration 未执行时"
+    "保留文件并继续。Agent 推荐写操作先 --dry-run/--plan；用户明确执行命令时可直接写盘。"
+    "会写系统 defaults、iTerm2 偏好、Ghostty 基础配置、starship、~/.gitconfig 的 include.path，"
     "非本工具生成的文件先备份；brew 包记录到 installed-brew.txt，卸载只按这份清单来。"
     "可选把已有 shell 历史导入 atuin、给 VS Code / Cursor 装主题扩展。"
     "卸载按备份还原 ~/.zshrc，删主题、扩展、Profile 与运行时。"
@@ -283,12 +285,10 @@ SHOP_DESCRIPTION = (
     "doctor --fix 分组询问后改真实环境；setup-cli 只处理 --config 传入的文件、只改 theme "
     "字段并先备份，不探测 CLI 配置目录；Ghostty ssh-terminfo 首次 SSH 登录会往远端 "
     "~/.terminfo 写 xterm-ghostty。"
-    "命令：install / migrate / uninstall（先 --dry-run）；theme.sh（--plan/--rollback）；"
-    "doctor.sh（--status/--parity/--profile/--fix）；"
-    "sync.sh（--export/--state-export/--state-import/--pull）；update / node-mgr / "
-    "setup-cli（--config）/ unlock。"
-    "多终端、光学校准、场景、工作区、色板推导在专业版 hekouwang-terminal-skill。"
-    "不用于与终端配色无关的普通编码。"
+    "命令：install / migrate / uninstall / theme.sh / doctor.sh / sync.sh / update / "
+    "node-mgr / setup-cli（--config）/ unlock。"
+    "多终端批量同色、光学校准、场景、工作区、色板推导、跟随系统在专业版 "
+    "hekouwang-terminal-skill。不用于与终端配色无关的普通编码。"
 )
 
 scripts = sorted(
@@ -307,7 +307,7 @@ meta = {
     "description": SHOP_DESCRIPTION,
     "author": "会勇禾口王",
     "license": "MIT",
-    "category": "developer-tools",
+    "category": "productivity",
     "tags": [
         "终端配色", "iTerm2", "主题", "zsh",
         "开发环境", "macOS", "Nerd Font", "终端体检",
@@ -368,6 +368,7 @@ check_absent "付费金标"        "tests/golden"
 check_absent "付费速查卡"      "docs/速查卡.pdf"
 check_absent "维护者工具"      "scripts/release.sh"
 check_absent "维护者工具"      "scripts/pack-skill-zip.sh"
+check_absent "维护者工具"      "scripts/pack-opencoder-zip.py"
 check_absent "维护者工具"      "scripts/gen-site-meta.py"
 check_absent "维护者工具"      "scripts/demo-scene-reel.sh"
 check_absent "测试目录"        "tests"

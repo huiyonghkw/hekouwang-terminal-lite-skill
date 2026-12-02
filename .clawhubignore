@@ -34,6 +34,7 @@ tests/
 tailwind.config.js
 scripts/release.sh
 scripts/pack-skill-zip.sh
+scripts/pack-opencoder-zip.py
 scripts/gen-site-changelog.py
 scripts/gen-site-meta.py
 scripts/gen-site-themes.py

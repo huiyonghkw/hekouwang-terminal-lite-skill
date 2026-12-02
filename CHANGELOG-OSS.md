@@ -9,6 +9,14 @@
 
 ---
 
+## [3.0.8] · ClawHub 披露对齐（2026-12-02）
+
+### 变更
+
+- Lite `description` / 正文补齐与行为一致的披露：`--dry-run/--plan` 为推荐路径、用户明确执行可直接写盘；Ghostty 基础配置、node-mgr、VS Code/Cursor 扩展、`unlock`、`CN=1` 镜像
+- 明确「多终端批量同色」属专业版，Lite 仍可部署 Ghostty 基础配置
+- ClawHub `_meta.json` 货架摘要同步上述范围；`category` 改为平台可用的 `productivity`
+
 ## [3.0.7] · Skill 协议分层（2026-12-02）
 
 ### 变更
