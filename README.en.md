@@ -1,10 +1,10 @@
 <h1 align="center">Hekouwang Terminal</h1>
-<p align="center"><sub>会勇禾口王·终端工作台 · conversion page · deep guide <a href="docs/manual.md">docs/manual.md</a> · Agent <code>SKILL.md</code></sub></p>
+<p align="center"><sub>会勇禾口王·终端工作台 · product guide · deep manual <a href="docs/manual.md">docs/manual.md</a> · optional AI entry <code>SKILL.md</code></sub></p>
 
 <p align="center">
-  <b>One palette, carried through the terminal and the whole command-line tool chain.</b><br>
-  A macOS terminal workbench: 7 factory themes (3 community free, 4 brand in the paid tier), plus a 463-scheme importer from Ghostty.<br>
-  Preview before it writes, roll back a restyle, uninstall cleanly.
+  <b>One palette for multiple terminals and the whole command-line tool chain.</b><br>
+  <b>Hekouwang Terminal</b> is a macOS terminal theme generator and configuration manager: 7 factory themes (3 community themes in Lite, 4 more brand themes in Pro), plus a 463-scheme importer from Ghostty.<br>
+  Run <code>./bin/hkw</code> directly — no Agent required. Visual audits, font calibration, previews and rollback keep changes safe.
 </p>
 
 <p align="center">
@@ -22,8 +22,10 @@
 ```bash
 git clone https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
 cd hekouwang-terminal-lite-skill
-./scripts/install.sh --dry-run   # preview files and settings; drop --dry-run to apply
+./bin/hkw install --dry-run   # preview files and settings; drop --dry-run to apply
 ```
+
+The local repository entry point is `./bin/hkw`. You may put `bin/hkw` on your `PATH` yourself and then use `hkw`; the project does not provide a Homebrew formula or install a global command automatically.
 
 <p align="center">
   <img src="docs/images/cmp-iterm2-free.png" width="49%" alt="Free tier: eza, bat and git diff each speak their own color language, none matching the background">
@@ -59,11 +61,11 @@ Triggers ships with the profile as four rules: `ERROR` / `WARN` / `SUCCESS` each
 
 ## 2. Not another dotfiles repo
 
-1. **Measured, not eyeballed** — contrast, diff lightness separation and color-blind separation are constraints at generation time, not adjustments after the fact. `./scripts/theme.sh --audit` re-runs them any time.
-2. **A restyle you can roll back** — `--plan` lists every managed file and writes nothing; a failed write restores automatically; 5 snapshots are kept, and `--rollback` returns to the previous state.
+1. **Measured, not eyeballed** — contrast, diff lightness separation and color-blind separation are constraints at generation time, not adjustments after the fact. The visual audit can be re-run at any time.
+2. **A restyle you can roll back** — `./bin/hkw theme plan <theme>` lists every managed file and writes nothing; a failed write restores automatically; all snapshots are kept, and `./bin/hkw theme rollback` returns to the previous state.
 3. **One palette, fanned out** — switching themes never touches `.zshrc`: every tool reads a fixed `current/` directory, so a switch only replaces its contents.
-4. **Optical font calibration** 〔paid〕 — reads the font's metrics table to compute glyph-box drift and checks that a CJK character (U+4E00) is exactly two cells wide. "Install a Nerd Font" is not the same thing.
-5. **It is an Agent Skill** — say "switch to a light theme" or "why is startup slow", and the agent picks the script, runs it, and explains the result. The free build ships a basic Skill; the Pro build ships the full one.
+4. **Optical font calibration** 〔Pro〕 — reads the font's metrics table to compute glyph-box drift and checks that a CJK character (U+4E00) is exactly two cells wide. "Install a Nerd Font" is not the same thing.
+5. **AI is an optional amplifier** — everyday work runs directly through `./bin/hkw`. If you install the Agent Skill, you can also say "switch to a light theme" or "why is startup slow" and let the agent drive the same capabilities and explain the result.
 
 One palette going out looks like this (iTerm2 is the only free target — the rest is paid):
 
@@ -107,7 +109,7 @@ The free build covers iTerm2 with the 3 community themes only; every other combi
 
 ### Audit thresholds
 
-`./scripts/theme.sh --audit` runs constraints baked into the generator, not a human squinting at a screenshot:
+The visual audit runs constraints baked into the generator, not a human squinting at a screenshot:
 
 | Check | Threshold |
 |---|---|
@@ -122,11 +124,11 @@ The free build covers iTerm2 with the 3 community themes only; every other combi
   <img src="docs/images/doctor-status.webp" width="82%" alt="doctor.sh --status: theme / auto / node / optical / scene / semantic">
 </p>
 
-> `./scripts/doctor.sh --status` shows what is pinned. Full checkup is `./scripts/doctor.sh`. On Lite, missing paid pieces are labeled Pro — that is not a broken install.
+> `./bin/hkw doctor --status` shows what is pinned. Full checkup is `./bin/hkw doctor`. On Lite, unavailable Pro capabilities are labeled Pro — that is not a broken install.
 
-## 4. What the free tier gives you
+## 4. What Lite gives you
 
-The free build is not a demo: what is missing is theme count and reach, not scripts.
+Lite is not a demo: it is a complete local iTerm2 configuration edition. The differences are theme count, terminal and tool-chain coverage, and enhancements such as scenes.
 
 - **3 community themes**: Catppuccin Mocha / Tokyo Night / Gruvbox Dark
 - **Minimal chrome**: no title bar, border or scrollbar, plus blur — written by the installer via `defaults write`
@@ -134,9 +136,9 @@ The free build is not a demo: what is missing is theme count and reach, not scri
 - **Semantic Cmd-click**: `path:line`, Git SHA and `localhost:port` open on click
 - **Shift+Enter inserts a newline** instead of submitting — built for multi-line prompts
 - **Modern CLI set**: eza / bat / delta / fzf / zoxide / atuin / starship
-- **A checkup that repairs itself**: `doctor.sh --status` / `--fix` / `--profile`
-- **Safe install and removal**: `install.sh --dry-run`, `migrate.sh` for an existing setup, `uninstall.sh` to restore from backup
-- **A basic Skill**: install / theme / doctor / sync / uninstall, driven by the agent
+- **A checkup that repairs itself**: `./bin/hkw doctor --status` / `--fix` / `--profile`
+- **Safe install and removal**: `./bin/hkw install --dry-run`, `./bin/hkw migrate` for an existing setup, `./bin/hkw uninstall` to restore from backup
+- **Optional Agent Skill**: an agent can also drive install / theme / doctor / sync / uninstall; none of the features above require the Skill
 
 ## 5. Installation
 
@@ -144,34 +146,34 @@ Prerequisites: a Mac (Apple silicon or Intel), network access, and the ability t
 
 | Your situation | Use |
 |---|---|
-| New Mac, or no custom `~/.zshrc` | `HKW_ASSUME_YES=1 ./scripts/install.sh` |
-| **Already have your own `.zshrc`** | `./scripts/migrate.sh` first |
+| New Mac, or no custom `~/.zshrc` | `HKW_ASSUME_YES=1 ./bin/hkw install` |
+| **Already have your own `.zshrc`** | `./bin/hkw migrate` first |
 
-`install.sh` overwrites `~/.zshrc` (after backing it up). Years of aliases belong in migration: they move into `~/.zshrc.local`, then the template loads them.
+Installation overwrites `~/.zshrc` (after backing it up). Years of aliases belong in migration: they move into `~/.zshrc.local`, then the template loads them.
 
-When Homebrew / oh-my-zsh are missing, the script downloads their official installers to a temp file and prints the SHA-256. **It does not run them by default**; add `HKW_ASSUME_YES=1` once you are fine with that.
+When Homebrew / oh-my-zsh are missing, the installer downloads their official installers to a temp file and prints the SHA-256. **It does not run them by default**; add `HKW_ASSUME_YES=1` once you are fine with that. These are installation dependencies, not a Hekouwang Terminal Homebrew package.
 
 ```bash
 git clone https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
 cd hekouwang-terminal-lite-skill
 
-./scripts/migrate.sh             # report only
-./scripts/migrate.sh --apply     # apply after you confirm
+./bin/hkw migrate             # report only
+./bin/hkw migrate --apply     # apply after you confirm
 
-./scripts/install.sh --dry-run   # preview files, settings, and the hard no-touch list
-HKW_ASSUME_YES=1 ./scripts/install.sh
+./bin/hkw install --dry-run   # preview files, settings, and the hard no-touch list
+HKW_ASSUME_YES=1 ./bin/hkw install
 ```
 
 Mainland China network stuck at `portable-ruby` / `SSL_ERROR_SYSCALL`:
 
 ```bash
-CN=1 HKW_ASSUME_YES=1 ./scripts/install.sh
+CN=1 HKW_ASSUME_YES=1 ./bin/hkw install
 ```
 
-Roughly: Homebrew → iTerm2 + fonts → CLI → oh-my-zsh → theme (ecosystem match is paid) → `.zshrc` → three GUI settings → checkup.
-The scripts are idempotent, so re-runs are safe. At the end it prints a completion line and runs `doctor.sh` automatically.
+Roughly: Homebrew → iTerm2 + fonts → CLI → oh-my-zsh → theme (ecosystem match is Pro) → `.zshrc` → three GUI settings → checkup.
+Installation is idempotent, so re-runs are safe. At the end it prints a completion line and runs doctor automatically.
 
-**Rollback**: `~/.zshrc` is backed up under `~/.hekouwang-terminal-backups/`. Run `./scripts/uninstall.sh --dry-run` to see what would be restored, then `./scripts/uninstall.sh`.
+**Rollback**: `~/.zshrc` is backed up under `~/.hekouwang-terminal-backups/`. Run `./bin/hkw uninstall --dry-run` to see what would be restored, then `./bin/hkw uninstall`.
 
 ## 6. The commands you use daily
 
@@ -189,11 +191,26 @@ One more for AI: **`Shift + Enter` inserts a newline without submitting**.
 
 Semantic layer: `Cmd-click` a `path:line` to open the editor, a Git SHA to run `git show`, a `localhost:3000` to open the browser.
 
+Everyday product management also goes through the CLI:
+
+```bash
+./bin/hkw --version
+./bin/hkw capabilities          # inspect Lite / Pro capabilities; add --json for machine-readable output
+./bin/hkw theme list
+./bin/hkw theme preview ember
+./bin/hkw theme plan ember
+./bin/hkw theme apply ember
+./bin/hkw theme rollback
+./bin/hkw doctor --status       # add --json for machine-readable output
+```
+
 All shortcuts → [`references/shortcuts.md`](references/shortcuts.md)
 
-## 7. What the paid tier adds
+## 7. Pro locally and cloud generation per call
 
-| | Free (MIT) | Paid |
+Lite and Pro are two local editions of the same Hekouwang Terminal, not a “basic Skill” and a “full Skill” as separate products.
+
+| | Lite (MIT) | Pro |
 |---|---|---|
 | Themes | 3 community | + 4 brand (2 light) + importer (Ghostty's 463) |
 | Terminals | iTerm2 | iTerm2 / Ghostty / Terminal.app at 7/7; Warp / Tabby at 5/7; cmux sidebar |
@@ -201,27 +218,37 @@ All shortcuts → [`references/shortcuts.md`](references/shortcuts.md)
 | Optical calibration | — | glyph-box drift + CJK two-cell width, three density steps |
 | Scenes | — | daily / focus / present / record / remote |
 | Workspaces | — | `cd` into a project, the tab recolors and prints its name |
-| Follow system light/dark | — | Paid tier |
-| Skill | basic | full |
+| Follow system light/dark | — | Pro |
+| Optional Agent Skill | Lite protocol | Pro protocol and paid-capability guidance |
 | Updates and support | GitHub Issues | one year of updates + group Q&A |
 
-**Pro 3.0.6**: Alipay [SkillPay](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=en) quarterly subscription (¥14.9/quarter, no auto-renew, ≈¥59.6/year) · Tencent [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) per call (¥2.99/call, v0.1.0 live). Buy only through the platforms — see [product home](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=en).
+After buying Pro, install the ZIP from the Lite repository directory — no manual overlay or generator run:
+
+```bash
+./bin/hkw pro install <pro.zip>
+./bin/hkw theme apply ember
+# To roll back a Pro upgrade: ./bin/hkw pro rollback
+```
+
+**Pro**: Alipay [SkillPay](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=en) quarterly subscription (¥14.9/quarter, no auto-renew, ≈¥59.6/year). If you only need occasional theme generation or optical prescriptions, Tencent [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) offers **cloud generation per call** for the same product (¥2.99/call, v0.1.3 live). It is not the full local Pro edition or a third user-facing brand. Buy only through the platforms — see [product home](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=en).
 
 ## 8. Maintenance
 
 ```bash
-./scripts/doctor.sh            # checkup (section 0 is the state dashboard)
-./scripts/doctor.sh --status   # dashboard only: theme / auto / node / optical / scene / semantic / visual / Ghostty reload
-./scripts/doctor.sh --parity   # source-palette consistency report (read-only)
-./scripts/doctor.sh --fix      # repair item by item after you confirm
-./scripts/doctor.sh --profile  # slow startup? names the plugin
+./bin/hkw doctor            # checkup (section 0 is the state dashboard)
+./bin/hkw doctor --status   # dashboard only: theme / auto / node / optical / scene / semantic / visual / Ghostty reload
+./bin/hkw doctor --parity   # source-palette consistency report (read-only)
+./bin/hkw doctor --fix      # repair item by item after you confirm
+./bin/hkw doctor --profile  # statically validate shell syntax without executing configuration
 
-./scripts/update.sh            # update (git install)
-./scripts/sync.sh              # machine migration
+./bin/hkw update            # update (git install)
+./bin/hkw sync              # machine migration
 
-./scripts/uninstall.sh         # restore from backup + GUI factory reset
-./scripts/uninstall.sh --dry-run
+./bin/hkw uninstall         # restore from backup + GUI factory reset
+./bin/hkw uninstall --dry-run
 ```
+
+Scenes, fonts and sync use `./bin/hkw scene`, `./bin/hkw font` and `./bin/hkw sync`. `setup-cli` is not part of the `hkw` contract; to change an explicitly selected AI CLI config, still use `scripts/setup-cli.sh --config <file>`.
 
 Put personal aliases and `PATH` entries in `~/.zshrc.local` (the template loads it). Do not edit template sections that get overwritten.
 

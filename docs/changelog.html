@@ -99,6 +99,18 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 
 <p class="muted"><span class="en">Public changelog highlights. Full history lives in the repo CHANGELOG.</span><span class="zh">公开版要点。完整历史见仓库 CHANGELOG。</span></p>
 <!-- BEGIN:GENERATED:CHANGELOG -->
+<h2>3.1.0 · 统一终端工具与 hkw CLI（2026-12-04）</h2>
+<ul>
+<li>新增 <code>./bin/hkw</code> 统一入口：主题、场景、字体、工作区、安装、同步、更新与卸载都从同一个 CLI 进入，无需 Agent</li>
+<li><code>capabilities --json</code> 与 <code>doctor --json</code> 提供机器可读的产品能力、主题、模块和只读体检结果，方便脚本及 AI 工具集成</li>
+<li>Pro 支持 <code>./bin/hkw pro install &lt;zip&gt;</code> 一键叠加安装、自动验收与失败恢复，并可用 <code>./bin/hkw pro rollback</code> 显式回滚</li>
+<li>产品定位统一为 macOS 终端主题生成与配置管理工具：Lite / Pro 是本地版本，按次生成是云端使用方式，Agent Skill 改为可选入口</li>
+<li>Lite 与 Pro 文档全面改用同一 CLI 口径，保留预演、明确写授权、备份、同步与安全卸载边界</li>
+<li>首页主题预览改为七套主题循环巡展与横向色板擦除动画，支持手动选色、暂停、键盘操作和减少动态效果模式</li>
+<li>安装、迁移、换机同步与卸载补齐备份、路径校验和个人配置保留，修复 dry-run 写盘、同名备份覆盖及递归 shell 引用等问题</li>
+<li>默认体检不再执行真实 <code>~/.zshrc</code>；事务快照全部保留，生成清理与卸载只处理明确识别的产品文件</li>
+</ul>
+
 <h2>3.0.8 · ClawHub 披露对齐（2026-12-02）</h2>
 <ul>
 <li>Lite <code>description</code> / 正文补齐与行为一致的披露：<code>--dry-run/--plan</code> 为推荐路径、用户明确执行可直接写盘；Ghostty 基础配置、node-mgr、VS Code/Cursor 扩展、<code>unlock</code>、<code>CN=1</code> 镜像</li>
@@ -430,7 +442,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

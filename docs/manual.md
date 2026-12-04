@@ -1,5 +1,5 @@
 <h1 align="center">Hekouwang Terminal</h1>
-<p align="center"><sub>会勇禾口王·终端工作台 · human deep guide · conversion <a href="../README.en.md">README.en.md</a> · Agent <code>SKILL.md</code></sub></p>
+<p align="center"><sub>会勇禾口王·终端工作台 · human deep guide · product overview <a href="../README.en.md">README.en.md</a> · optional Agent entry <code>SKILL.md</code></sub></p>
 
 <p align="center">
   <b>The terminal deserves one more round of setup in the AI era.</b><br>
@@ -23,6 +23,11 @@
 
 > Everything you run — installer, theme switcher, doctor, uninstaller — speaks English by
 > default; `--lang zh` switches it (and everything after) to Chinese.
+>
+> Use the repository-local `./bin/hkw` for all core workflows; no Agent is required. If you put
+> `bin/hkw` on your `PATH` yourself, you can type `hkw` instead. There is no Homebrew formula
+> or automatic global installation. `setup-cli` is not part of this CLI contract and remains
+> available as `scripts/setup-cli.sh`.
 
 ---
 
@@ -59,7 +64,7 @@ Let me be straight about this first: **Ghostty ships 463 themes of its own** (ca
 
 What is being sold is what those 463 cannot do: **they only cover Ghostty**. Ghostty has no idea which theme your iTerm2 uses, and cares even less about `cat`, `ls`, `git diff` or `tmux`. Change your scheme and you go change each of them by hand.
 
-`./scripts/theme.sh ember`, one command: **six terminals plus the whole tool chain, one palette, all at once.** The pair below is Ghostty, running the same three commands:
+`./bin/hkw theme apply ember`, one command: **the supported terminal matrix plus the whole tool chain, one palette, all at once.** The pair below is Ghostty, running the same three commands:
 
 <table>
 <tr>
@@ -98,11 +103,11 @@ This setup exists for exactly those. **Anything AI can do, I run for real first 
 
 ## 2. How this differs from the dotfiles repos out there
 
-1. **One palette, terminal matrix** 〔paid〕. Other setups reskin one terminal's background. Here `./scripts/theme.sh` is one command, and iTerm2, Ghostty, Warp, **cmux**, **Tabby** and **the built-in macOS Terminal** change together, along with `cat` (bat), `Ctrl+T` (fzf), `ls` (eza), `git diff` (delta), tmux and VS Code — because their colors are **generated from one palette** rather than written out several times. Hand-maintaining several palettes always drifts, and I paid that tuition with measurements: a Warp theme I maintained by hand carried a comment saying "identical to the iTerm2 one" while 8 of its 16 slots were actually wrong.
+1. **One palette, terminal matrix** 〔paid〕. Other setups reskin one terminal's background. Here `./bin/hkw theme apply <theme>` is one command, and iTerm2, Ghostty, Warp, **cmux**, **Tabby** and **the built-in macOS Terminal** change together, along with `cat` (bat), `Ctrl+T` (fzf), `ls` (eza), `git diff` (delta), tmux and VS Code — because their colors are **generated from one palette** rather than written out several times. Hand-maintaining several palettes always drifts, and I paid that tuition with measurements: a Warp theme I maintained by hand carried a comment saying "identical to the iTerm2 one" while 8 of its 16 slots were actually wrong.
 2. **The details built for AI workflows** 〔in the free build〕. `Shift+Enter` inserts a newline instead of submitting (multi-line prompts); `ERROR/WARN/SUCCESS` get colored automatically; **Cmd-click** opens `path:line` / Git SHA / `localhost:port`; a `Password:` prompt pops your password manager; the theme follows the system light/dark switch 〔paid〕.
-3. **Safe to install, safe to remove** 〔free build〕. `install.sh --dry-run` tells you which files it will touch, which system settings it will write, and what it will never go near. Already have your own `.zshrc`? `migrate.sh` moves your aliases and PATH into `~/.zshrc.local` and then lays down the template, instead of overwriting you. Changed your mind? `uninstall.sh` restores from the backup and resets the GUI settings to factory defaults.
-4. **A checkup that can fix itself** 〔free build〕. `doctor.sh --status` shows the pinned state dashboard; `--fix` fixes each item after you confirm it, and `--profile` validates shell syntax without executing your configuration.
-5. **It is a Claude Code Skill**. The lite build ships a basic Skill for the free workflows; the Pro build ships the full one. With the paid Skill in `~/.claude/skills/`, you say "I am presenting in daylight, give me a light theme" or "why is this terminal so slow to open" — the agent picks the script, sets the flags, runs it and explains the result. **You describe the outcome; you do not memorise how it gets there.**
+3. **Safe to install, safe to remove** 〔free build〕. `hkw install --dry-run` tells you which files it will touch, which system settings it will write, and what it will never go near. Already have your own `.zshrc`? `hkw migrate` moves your aliases and PATH into `~/.zshrc.local` and then lays down the template, instead of overwriting you. Changed your mind? `hkw uninstall` restores from the backup and resets the GUI settings to factory defaults.
+4. **A checkup that can fix itself** 〔free build〕. `hkw doctor --status` shows the pinned state dashboard; `--fix` fixes each item after you confirm it, and `--profile` validates shell syntax without executing your configuration.
+5. **AI is optional, not a prerequisite**. Everyday installation, theme switching, diagnostics and rollback run directly through `./bin/hkw`. If you also install the Agent Skill, you can say "I am presenting in daylight, give me a light theme" or "why is this terminal so slow to open" — the agent drives the same product capabilities and explains the result.
 
 When it is done you get:
 
@@ -116,16 +121,11 @@ When it is done you get:
 
 ## 3. Free build / Pro build
 
-Two axes:
+Lite and Pro are two local editions of one product. The main difference is **how far the palette travels**: Lite configures iTerm2; Pro extends the same palette to the supported terminal matrix, `cat`, `git diff`, tmux and VS Code, then adds optical calibration, scenes and workspaces.
 
-1. **How far the palette travels** — the free build makes your iTerm2 look right; the Pro build makes that
-   palette **walk out of iTerm2**: Ghostty, Warp, the built-in Terminal, `cat`, `git diff`, tmux and VS Code all follow.
-2. **Who is driving** — in the free build you type `./scripts/theme.sh parchment` and `./scripts/doctor.sh --fix` yourself;
-   in the Pro build you drop the directory into `~/.claude/skills/` and say "switch me to a light theme",
-   "why does my terminal take so long to open" — **the agent picks the script, sets the flags, runs it and reads the result back to you**.
+Both editions use the same local CLI: `./bin/hkw theme apply <theme>`, `./bin/hkw doctor --fix`, and the other commands in this manual. No Agent is required. The optional Skill can drive either edition through natural language; it is an amplifier, not the product boundary.
 
-The lite build is not a demo: 3 color schemes, blur, automatic log coloring, `Shift+Enter`, the modern CLI set, a checkup that can fix things, and an uninstaller that lets you change your mind — all in.
-**Every script is there and every flag is unchanged** — what the second axis buys is not a feature, it is not having to remember the commands.
+Lite is not a demo: 3 color schemes, blur, automatic log coloring, `Shift+Enter`, the modern CLI set, a checkup that can fix things, and an uninstaller that lets you change your mind — all in.
 
 | | Lite (MIT · free) | Pro (platforms) |
 |---|---|---|
@@ -138,7 +138,7 @@ The lite build is not a demo: 3 color schemes, blur, automatic log coloring, `Sh
 | **`Shift+Enter` newline** (multi-line prompts for AI CLIs) | ✅ | ✅ |
 | Modern CLI set · doctor `--status`/`--fix`/`--profile` · `.zshrc` migration · one-command uninstall | ✅ | ✅ |
 | Theme generator (write a palette, get a complete iTerm2 theme) | ✅ | ✅ |
-| **Claude Code Skill**: lite ships a basic Skill for the free workflows; paid ships the full one, and an agent drives the whole skill — "switch me to a light theme", "why does my terminal take so long to open" | basic | full |
+| **Optional Agent Skill**: natural-language access to the same local product capabilities; never required for CLI use | Lite protocol | Pro protocol + paid-capability guidance |
 | **Brand themes** | — | Ember · Voltage · **Parchment** · **Ledger** |
 | **Light themes** (daylight / presenting / recording / outdoors) | — | ✅ two of them |
 | **Multi-terminal sync**: Ghostty · Warp · cmux · Tabby · the built-in Terminal | — | ✅ one command, six terminals |
@@ -151,9 +151,9 @@ The lite build is not a demo: 3 color schemes, blur, automatic log coloring, `Sh
 | **Printable A4 cheat sheet** (PDF) | — | ✅ |
 | Updates and support | GitHub Issues | ✅ a year of updates + group support |
 
-**Why the line sits there**: the 3 community schemes are other people's open-source work, so charging for them would not stand up; blur and Triggers are what make a terminal worth screenshotting, and hiding them would stop the free build from doing its job as an advertisement. **What is sold is the three things I made myself** — four themes derived from brand tokens, the generator behind "one palette drives the whole tool chain", and **the full Skill that teaches an agent to use all of it** (every workflow, every pitfall, every judgement call written out, so it knows which script to run with which flags and how to read the output without you explaining). Colors can be swapped and code can be rewritten; all three of those were paid for in time.
+**Why the line sits there**: the 3 community schemes are other people's open-source work, while Pro adds four themes derived from brand tokens, the generator behind "one palette drives the whole tool chain", optical calibration, scenes and workspaces. The optional Pro Skill documents those additional capabilities for an agent, but the local CLI remains the primary interface in both editions.
 
-**To buy** → **[product home / pricing](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/pricing.html)** — SkillPay **¥14.9/quarter** (≈¥59.6/year, no auto-renew) · [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) **¥2.99/call** (v0.1.0 live); trial 0. Platforms only — WeChat zip is not the 3.0 main path.
+**To buy** → **[product home / pricing](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/pricing.html)** — SkillPay **¥14.9/quarter** (≈¥59.6/year, no auto-renew) for the local Pro edition · [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) **¥2.99/call** (v0.1.0 live) for the same product's cloud theme generation / optical prescriptions, not the full local Pro edition; trial 0. Platforms only — WeChat zip is not the 3.0 main path.
 
 **How the split is done technically** (out in the open, no unlock codes):
 
@@ -177,12 +177,13 @@ The four brand themes are not a few colors somebody liked. They are derived from
 
 ```bash
 cd ~/hekouwang-terminal-lite-skill
-./scripts/unlock.sh ~/Downloads/hekouwang-terminal-skill-paid-*.zip
+./bin/hkw pro install ~/Downloads/hekouwang-terminal-skill-paid-*.zip
+./bin/hkw theme apply ember
+# To undo the Pro upgrade:
+./bin/hkw pro rollback
 ```
 
-One command: verify integrity → unpack → regenerate every theme → redeploy (building the bat cache on the way). To see what it would do first, add `--dry-run`. To install without switching theme, add `--no-apply`.
-
-The zip is the primary delivery, unpacked over the lite tree. Users with private-repo access can update via git pull (regenerate + redeploy afterwards), see README.paid.md.
+`pro install` verifies the package, installs the Pro overlay and regenerates the themes; you do not unpack over Lite or run the generator manually. The ZIP remains the primary SkillPay delivery. Users with private-repository access follow the separate maintainer instructions in README.paid.md.
 
 > The first switch to a given theme pauses a few seconds to build the bat cache. That is normal and cannot be skipped: when bat cannot find a theme it does not error, it silently uses its own default colors (which shows up as "only `cat` has the wrong colors").
 </details>
@@ -205,58 +206,56 @@ The zip is the primary delivery, unpacked over the lite tree. Users with private
 
 | Your situation | Use |
 |---|---|
-| New Mac, or you never configured `~/.zshrc` | `./scripts/install.sh` |
-| **Already using your own `.zshrc`** (accumulated aliases / PATH / work env vars) | `./scripts/migrate.sh` first |
+| New Mac, or you never configured `~/.zshrc` | `./bin/hkw install` |
+| **Already using your own `.zshrc`** (accumulated aliases / PATH / work env vars) | `./bin/hkw migrate` first |
 
-`install.sh` **replaces** `~/.zshrc` with the template (after backing it up). If you have used yours for years, replacing it loses everything at once — recoverable from the `.bak`, but only line by line, by hand. That is what `migrate.sh` is for: it picks out what is yours, moves it into `~/.zshrc.local` (which the template loads automatically), and then lays down the template.
+`hkw install` **replaces** `~/.zshrc` with the template (after backing it up). If you have used yours for years, replacing it loses everything at once — recoverable from the `.bak`, but only line by line, by hand. That is what `hkw migrate` is for: it picks out what is yours, moves it into `~/.zshrc.local` (which the template loads automatically), and then lays down the template.
 
 ```bash
-./scripts/migrate.sh            # the report first: what moves, what gets dropped, and why
-./scripts/migrate.sh --apply    # once it looks right
+./bin/hkw migrate            # the report first: what moves, what gets dropped, and why
+./bin/hkw migrate --apply    # once it looks right
 ```
 
 ### 4.3 Install
 
 ```bash
-# Case A: you have a zip
-unzip hekouwang-terminal-skill-paid-*.zip -d ~/hekouwang-terminal-lite-skill
-cd ~/hekouwang-terminal-lite-skill && ./scripts/install.sh
-
-# Case B: from GitHub
 git clone https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
-cd hekouwang-terminal-lite-skill && ./scripts/install.sh
+cd hekouwang-terminal-lite-skill
+./bin/hkw install
 ```
+
+If you bought Pro, install its ZIP afterwards with `./bin/hkw pro install <pro.zip>` as shown above.
 
 **Not sure yet? Dry-run it.** It lists what it would install, which files it would write, which system settings it would change and what it never touches — without moving a single byte:
 
 ```bash
-./scripts/install.sh --dry-run
+./bin/hkw install --dry-run
 ```
 
-The first interactive run also asks once whether you want English or Chinese and remembers the answer. You can change it any time with `./scripts/install.sh --lang zh`, or per command with `HKW_LANG=zh ./scripts/theme.sh`.
+The first interactive run also asks once whether you want English or Chinese and remembers the answer. You can change it any time with `./bin/hkw install --lang zh`, or per command with `HKW_LANG=zh ./bin/hkw theme list`.
 
 ### 4.4 On a Chinese network: prefix with `CN=1`
 
 Inside China without a VPN, installing usually stalls on downloads (`portable-ruby`, `SSL_ERROR_SYSCALL` and friends). **Use this instead**: Homebrew uses Tsinghua TUNA and the oh-my-zsh repository uses Gitee. Installer scripts themselves still come directly from their official upstream URLs, never a third-party proxy:
 
 ```bash
-CN=1 ./scripts/install.sh
+CN=1 ./bin/hkw install
 ```
 
 ### 4.5 What is it doing while it runs?
 
 > Homebrew → iTerm2 + fonts → CLI tools → oh-my-zsh → theme and colors (**whole-ecosystem color is paid-tier**) → bat themes → wire into git/tmux → editor theme → `.zshrc` → Shell Integration → system settings → import history → **write the three GUI settings** → checkup report
 
-When you see `✅ All done!` it worked. It finishes by running `doctor.sh`, and **all green means you are installed**:
+When you see `✅ All done!` it worked. It finishes by running `hkw doctor`, and **all green means you are installed**:
 
 <p align="center">
-  <img src="images/doctor-status.webp" width="62%" alt="doctor.sh --status dashboard">
+  <img src="images/doctor-status.webp" width="62%" alt="hkw doctor --status dashboard">
 </p>
 
 > ⚠️ This shot was taken on a **paid-tier** machine, which is why the eight lines under
 > section 5 ("whole ecosystem in one color") are green. **On the lite build that
 > section will not be all green, and nothing is broken** — multi-terminal and whole-ecosystem
-> color belong to the paid pack, and `doctor.sh` deliberately does not treat them as faults.
+> color belong to the paid pack, and `hkw doctor` deliberately does not treat them as faults.
 > For the lite build, sections 1–4 and 6–8 green is what "installed" looks like.
 
 **Close the built-in Terminal and open iTerm2** to see the new setup.
@@ -272,7 +271,7 @@ When you see `✅ All done!` it worked. It finishes by running `doctor.sh`, and 
 1. **Theme = Minimal**: no title bar, no border, no scrollbar; the window is one clean canvas with a touch of blur.
 2. **Colors**: not a community theme copied in — hue comes from the brand palette and lightness is solved backwards from WCAG contrast (5.5:1 body, 9:1 emphasis), so it stays restrained and still reads clearly.
 3. **Font = Maple Mono NF CN** (recommended default): monospaced, **with Nerd Font icons and monospaced CJK built in**, so one font replaces the old "main font + icon font" pair and `ls` icons never turn into `?` boxes.
-   > Licensing: Maple Mono is SIL OFL-1.1, **free to use commercially and to redistribute**. Older versions bundled Operator Mono (an H&Co commercial font, redistributed by a third-party repo); that was removed in 2.0 — **this skill distributes no font files at all**.
+   > Licensing: Maple Mono is SIL OFL-1.1, **free to use commercially and to redistribute**. Older versions bundled Operator Mono (an H&Co commercial font, redistributed by a third-party repo); that was removed in 2.0 — **Hekouwang Terminal distributes no font files at all**.
    > The Pro build adds a [font priority table](#fonts-uses-what-you-have-installs-nothing) that picks up commercial fonts you already installed, such as Operator Mono. The lite build always uses the recommended default.
 
 ---
@@ -295,19 +294,21 @@ Plus one for the AI: **`Shift + Enter` inserts a newline instead of submitting**
 
 ---
 
-## 7. Switching themes: one command, six terminals plus the tool chain
+## 7. Switching themes: one command across the supported terminal matrix and tool chain
 
 ```bash
-./scripts/theme.sh                      # gallery: one row per theme, true-color swatches, current one marked
-./scripts/theme.sh tokyo-night          # switch
-./scripts/theme.sh --preview ember   # do not switch, just look at it (a whole fake terminal)
-./scripts/theme.sh --gallery            # render every installed theme in turn
-./scripts/theme.sh --audit              # contrast floors / bright split / dim slot, every theme
+./bin/hkw theme list                 # gallery: installed themes and the current one
+./bin/hkw theme preview ember        # look without switching (a whole fake terminal)
+./bin/hkw theme plan ember           # inspect managed changes without writing
+./bin/hkw theme apply ember          # switch
+./bin/hkw theme rollback             # restore the previous snapshot
 ```
 
-`--preview` renders a full block: prompt, `eza` listing, `git diff`, syntax highlighting and ERROR/WARN coloring in a single image. It paints in 24-bit true color, **independent of the theme your terminal is currently using** — so picking a theme does not mean switching first, and taking screenshots does not mean reskinning each time.
+For advanced gallery rendering and generation-time audit flags outside the core `hkw theme` contract, maintainers can use `./scripts/theme.sh --help`.
 
-`--audit` checks what the eye cannot: body slots against 4.5:1, emphasis slots against 6:1, the dim slot (prompt right column, autosuggestions) against 3:1, and whether `normal` and `bright` are actually different. Community palettes are normalized at generation time — lightness only, hue untouched.
+`theme preview` renders a full block: prompt, `eza` listing, `git diff`, syntax highlighting and ERROR/WARN coloring in a single image. It paints in 24-bit true color, **independent of the theme your terminal is currently using** — so picking a theme does not mean switching first, and taking screenshots does not mean reskinning each time.
+
+The advanced audit checks what the eye cannot: body slots against 4.5:1, emphasis slots against 6:1, the dim slot (prompt right column, autosuggestions) against 3:1, and whether `normal` and `bright` are actually different. Community palettes are normalized at generation time — lightness only, hue untouched.
 
 Switch once and all of the following become the same palette **at the same time**:
 
@@ -315,7 +316,7 @@ Switch once and all of the following become the same palette **at the same time*
 |---|---|
 | **iTerm2** | Dynamic Profile (live on save, no restart) + font |
 | **Ghostty** | theme file + the `theme=` line + font (including `font-style`) |
-| **Warp** | Same theme, same colors, switched by `./scripts/theme.sh` itself (it edits `~/.warp/settings.toml`; restart Warp if you see no change) |
+| **Warp** | Same theme, same colors, switched by `./bin/hkw theme apply <theme>` itself (it edits `~/.warp/settings.toml`; restart Warp if you see no change) |
 | **The built-in macOS Terminal** | A generated profile written into `com.apple.Terminal` and set as default, with 16 colors + font + transparency |
 | **bat** | `cat` syntax highlighting |
 | **fzf** | `Ctrl+T` popup colors |
@@ -338,14 +339,14 @@ MapleMono-NF-CN-Regular|Maple Mono NF CN||SIL OFL-1.1, free for commercial use, 
 JetBrainsMono-Regular|JetBrains Mono||Apache-2.0, fallback
 ```
 
-**This skill distributes no font files.** If you bought a commercial font like Operator Mono (about $199) and installed it, it gets used automatically; if you did not, it falls back to Maple Mono NF CN. To use a different font, add a line at the top of the table and re-run `./scripts/theme.sh`.
+**Hekouwang Terminal distributes no font files.** If you bought a commercial font like Operator Mono (about $199) and installed it, it gets used automatically; if you did not, it falls back to Maple Mono NF CN. To use a different font, add a line at the top of the table and re-run `./bin/hkw theme apply <theme>`.
 
-> Why detect instead of hard-coding a name: when the font name is wrong, both iTerm2 and Ghostty **silently fall back to a system font** without an error. Section 2 of `./scripts/doctor.sh` tells you which font actually ends up in use and whether the name written in the profile resolves at all.
+> Why detect instead of hard-coding a name: when the font name is wrong, both iTerm2 and Ghostty **silently fall back to a system font** without an error. Section 2 of `./bin/hkw doctor` tells you which font actually ends up in use and whether the name written in the profile resolves at all.
 > Also: the two apps name things differently — iTerm2 wants the PostScript name (`OperatorMono-Book`), Ghostty wants the family name (`Operator Mono`) plus `font-style`. The table keeps both columns; do not copy one into the other.
 
 ### Following the system light/dark switch <sub>(Pro build only)</sub>
 
-Following the system is **off by default and only available in the Pro build**; the Lite build has no such command. A manual `./scripts/theme.sh <theme>` pins that theme; if following was on, it turns following off so a dark pick is not overwritten by a light system appearance. See the Pro SKILL and `./scripts/theme.sh --help` for turning it on and choosing a pair.
+Following the system is **off by default and only available in the Pro build**; Lite does not provide this capability. Use `./bin/hkw theme auto` for the default pair, `./bin/hkw theme auto DARK LIGHT` for a custom pair, and `./bin/hkw theme auto off` to stop. A manual `./bin/hkw theme apply <theme>` pins that theme and turns following off, so a dark pick is not overwritten by a light system appearance.
 
 ### Adding your own theme
 
@@ -371,8 +372,8 @@ PALETTES = {
 `--audit` now also checks: diff lightness (added vs removed), red–green color blindness, syntax roles, semantic surfaces, the neutral ramp, the signature accent, and Cursor Guide.
 
 ```bash
-./scripts/theme.sh ember --p3     # switch to Display P3
-./scripts/theme.sh ember          # back to sRGB
+./bin/hkw theme apply ember --p3  # switch to Display P3
+./bin/hkw theme apply ember       # back to sRGB
 ```
 
 P3 covers **iTerm2 + Ghostty**. Warp / VS Code / Terminal.app stay sRGB.
@@ -386,22 +387,22 @@ All three come from the same scene: **four tabs running four agents at once**.
 ### Project workspaces: tell at a glance which tab runs what
 
 ```bash
-./scripts/workspace.sh add ~/code/my-project    # register
-./scripts/workspace.sh                          # list what is registered
-./scripts/workspace.sh remove my-project        # unregister
+./bin/hkw workspace add ~/code/my-project    # register
+./bin/hkw workspace list                     # list what is registered
+./bin/hkw workspace rm my-project            # unregister
 ```
 
 Once registered, `cd` into that directory and **the tab recolors itself**, with the project name printed in the top right of the window.
 
 The colors are not arbitrary — they rotate through the bright row of the current palette, so they always stay in the same family, and a theme switch regenerates the variants without re-registering anything. Each variant overrides only 3 identity keys and inherits everything else from the theme.
 
-> It is built on iTerm2's Automatic Profile Switching. ⚠️ Two prerequisites: (1) Shell Integration is installed (`install.sh` does that; APS reports the path through it); (2) iTerm2's automatic-switching master switch is on — `./scripts/workspace.sh` checks both for you and prints the command to enable it.
+> It is built on iTerm2's Automatic Profile Switching. ⚠️ Two prerequisites: (1) Shell Integration is installed (`hkw install` does that; APS reports the path through it); (2) iTerm2's automatic-switching master switch is on — `./bin/hkw workspace` checks both for you and prints the command to enable it.
 
 ### Palette deriver: give it one color, get a whole theme
 
 ```bash
-./scripts/palette.sh --from "#e08a5f" --name mytheme --preset editorial
-./scripts/palette.sh --from "#1a73e8" --name finance-light --light --preset data
+./bin/hkw palette --from "#e08a5f" --name mytheme --preset editorial
+./bin/hkw palette --from "#1a73e8" --name finance-light --light --preset data
 ```
 
 It is not a color picker; it is **the method behind the four brand themes**, turned into code: hue from your brand color, lightness solved **backwards** from WCAG contrast (normal 5.5:1 / bright 9:1), saturation set by character, neutral greys locked to one hue.
@@ -415,10 +416,10 @@ The result is a `palettes/<name>.py`; re-run the generator and you get the full 
 ### Checkup and self-repair
 
 ```bash
-./scripts/doctor.sh              # read-only; section 0 = state dashboard
-./scripts/doctor.sh --status     # dashboard only: theme / auto / node / semantic / Ghostty reload
-./scripts/doctor.sh --fix        # asks about each fix (telling you the exact command first)
-./scripts/doctor.sh --profile    # validate shell syntax without executing configuration
+./bin/hkw doctor              # read-only; section 0 = state dashboard
+./bin/hkw doctor --status     # dashboard only: theme / auto / node / semantic / Ghostty reload
+./bin/hkw doctor --fix        # asks about each fix (telling you the exact command first)
+./bin/hkw doctor --profile    # validate shell syntax without executing configuration
 ```
 
 It covers: whether the CLI tools are present, whether the font **actually resolves** (a wrong name makes iTerm2 fall back silently, invisible to the eye), whether the Dynamic Profile is valid (Triggers + semantic rules), the GUI settings (including Cmd-click), whether **the whole ecosystem really matches**, the `.zshrc` load order, and Node manager conflicts. `--profile` only runs `zsh -n` for a static syntax check; neither the default check nor profiling executes shell startup configuration.
@@ -428,28 +429,28 @@ It covers: whether the CLI tools are present, whether the font **actually resolv
 ### Updating
 
 ```bash
-./scripts/update.sh --check   # is there a new version, and what changed? (touches nothing)
-./scripts/update.sh           # pull → regenerate themes → redeploy the current theme
+./bin/hkw update --check   # is there a new version, and what changed? (touches nothing)
+./bin/hkw update           # pull → regenerate themes → redeploy the current theme
 ```
 
 ### Machine migration
 
 ```bash
-./scripts/sync.sh             # is this machine still identical to the repo (read-only)
-./scripts/sync.sh --pull      # redeploy generated files; keep a customized starship.toml
-./scripts/sync.sh --export    # build a package for a second machine
+./bin/hkw sync             # is this machine still identical to the repo (read-only)
+./bin/hkw sync --pull      # redeploy generated files; keep a customized starship.toml
+./bin/hkw sync --export    # build a package for a second machine
 ```
 
 ### Uninstalling
 
 ```bash
-./scripts/uninstall.sh --dry-run   # see what it plans to remove
-./scripts/uninstall.sh             # restore, confirming item by item
+./bin/hkw uninstall --dry-run   # see what it plans to remove
+./bin/hkw uninstall             # restore, confirming item by item
 ```
 
-**The four rules of `uninstall.sh`** (it and `install.sh` are a pair):
+**The four rules of `hkw uninstall`** (it and `hkw install` are a pair):
 
-1. It only removes what this skill installed. Homebrew itself, oh-my-zsh, your `~/.zshrc.local` and your own git/ssh config are never touched unless you explicitly say so.
+1. It only removes what Hekouwang Terminal installed. Homebrew itself, oh-my-zsh, your `~/.zshrc.local` and your own git/ssh config are never touched unless you explicitly say so.
 2. `~/.zshrc` is **restored** from the backup rather than deleted; if no backup exists it says so instead of pretending it worked.
 3. iTerm2's GUI settings go back to **factory defaults** via `defaults delete`, not to "the default we think is right" — that would just be meddling in another direction.
 4. It prints the list before removing anything, and `--dry-run` prints exactly the same list.
@@ -490,9 +491,9 @@ Triggers answer “will you look?”; the semantic layer answers “fewer steps�
 Quad-click selects the whole span via Smart Selection. Semantic History is set to `best editor`.
 
 ```bash
-./scripts/theme.sh <current-theme>   # redeploy after upgrade
+./bin/hkw theme apply <current-theme>   # redeploy after upgrade
 # then Cmd+T — Smart Selection only applies to new sessions
-./scripts/doctor.sh --status         # semantic line should show product rules + SH=best editor
+./bin/hkw doctor --status         # semantic line should show product rules + SH=best editor
 ```
 
 Shareable docs page: [Semantic layer](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/semantic.html)
@@ -505,7 +506,7 @@ Shareable docs page: [Semantic layer](https://huiyonghkw.github.io/hekouwang-ter
 
 ### How Ghostty / Warp / cmux / Tabby / Terminal.app differ
 
-Above are iTerm2 and Ghostty on the same machine, after the same `./scripts/theme.sh`. Colors, font, blur and cursor shape line up item by item — the only difference is the title bar, which belongs to each app's own shell.
+Above are iTerm2 and Ghostty on the same machine, after the same `./bin/hkw theme apply <theme>`. Colors, font, blur and cursor shape line up item by item — the only difference is the title bar, which belongs to each app's own shell.
 
 Three structural differences worth remembering (the full set of pitfalls is in `references/terminals.md` 〔paid〕):
 
@@ -533,7 +534,7 @@ open -e ~/.zshrc.local
 
 **Cause**: the download sources on GitHub are unreachable from your network; nothing to do with this setup. Three options, try them top down:
 
-1. **Re-run with `CN=1`** (recommended): `CN=1 ./scripts/install.sh`
+1. **Re-run with `CN=1`** (recommended): `CN=1 ./bin/hkw install`
 2. **Just fix Homebrew by hand**:
    ```bash
    export HOMEBREW_API_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
@@ -548,8 +549,8 @@ open -e ~/.zshrc.local
 <details>
 <summary><b><code>ls</code> icons show as <code>?</code> boxes / the font is wrong</b></summary>
 
-The icon font did not install, which is common on a restricted network. Re-run `CN=1 ./scripts/install.sh` and it gets added.
-Section 2 of `./scripts/doctor.sh` tells you whether the font name written in the profile resolves — **installed is not the same as on screen**, and iTerm2 falls back silently when the name is wrong.
+The icon font did not install, which is common on a restricted network. Re-run `CN=1 ./bin/hkw install` and it gets added.
+Section 2 of `./bin/hkw doctor` tells you whether the font name written in the profile resolves — **installed is not the same as on screen**, and iTerm2 falls back silently when the name is wrong.
 </details>
 
 <details>
@@ -558,11 +559,11 @@ Section 2 of `./scripts/doctor.sh` tells you whether the font name written in th
 The semantic layer ships with the profile, but four common misses:
 
 1. **No new tab after a theme switch** — Smart Selection only applies to new sessions; press `Cmd+T`
-2. **Upgraded without redeploying** — `./scripts/theme.sh <current-theme>`, then a new tab
-3. **Cmd-click turned off** — `./scripts/doctor.sh` checks `CommandSelection`; or run `./scripts/setup-gui.sh` (outside iTerm2)
+2. **Upgraded without redeploying** — `./bin/hkw theme apply <current-theme>`, then a new tab
+3. **Cmd-click turned off** — `./bin/hkw doctor` checks `CommandSelection`; or run `./scripts/setup-gui.sh` (outside iTerm2)
 4. **No editor installed** — Semantic History is `best editor`; install VS Code or Cursor
 
-Start with `./scripts/doctor.sh --status` and the `semantic` line. Full page: [Semantic layer](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/semantic.html)
+Start with `./bin/hkw doctor --status` and the `semantic` line. Full page: [Semantic layer](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/semantic.html)
 </details>
 
 <details>
@@ -595,7 +596,7 @@ This one is worth money: I tested my own work with `cat file | head` and wasted 
 In a Ghostty window press   Cmd + Shift + ,
 ```
 
-Still unchanged? `Cmd + Q` Ghostty completely and reopen it. `./scripts/theme.sh` prints this reminder after a switch too.
+Still unchanged? `Cmd + Q` Ghostty completely and reopen it. `./bin/hkw theme apply <theme>` prints this reminder after a switch too.
 </details>
 
 <details>
@@ -607,8 +608,8 @@ The script installs them one at a time and a single failure does not abort the r
 <details>
 <summary><b>Will I lose my existing terminal config</b></summary>
 
-No. `install.sh` backs `~/.zshrc` up under `~/.hekouwang-terminal-backups/` before replacing it.
-The better path, though, is to run `./scripts/migrate.sh` first — it moves your aliases / PATH / env vars into `~/.zshrc.local` rather than overwriting them.
+No. `hkw install` backs `~/.zshrc` up under `~/.hekouwang-terminal-backups/` before replacing it.
+The better path, though, is to run `./bin/hkw migrate` first — it moves your aliases / PATH / env vars into `~/.zshrc.local` rather than overwriting them.
 </details>
 
 <details>
@@ -617,9 +618,9 @@ The better path, though, is to run `./scripts/migrate.sh` first — it moves you
 Everything defaults to English. Priority is `--lang zh` > `HKW_LANG=zh` > `~/.config/hekouwang-terminal/lang` > English.
 
 ```bash
-./scripts/install.sh --lang zh      # switch and remember the choice
-HKW_LANG=zh ./scripts/theme.sh      # just this one command
-./scripts/doctor.sh --lang en       # back to English
+./bin/hkw install --lang zh      # switch and remember the choice
+HKW_LANG=zh ./bin/hkw theme list      # just this one command
+./bin/hkw doctor --lang en       # back to English
 ```
 
 The `.zshrc` template comes in both languages too (`config/zshrc.template` / `.zh`), so the comments that end up in your home directory are in the language you chose.
@@ -629,9 +630,9 @@ The `.zshrc` template comes in both languages too (`config/zshrc.template` / `.z
 
 ## 13. Reference
 
-### Using it as a Claude Code Skill
+### Optional: using the Claude Code Skill
 
-The Pro pack ships `SKILL.md` (Chinese Agent protocol; `--pack` appends `edition/SKILL.paid-section.md`), which turns this directory into a Claude Code Skill:
+You can skip this section and keep using `./bin/hkw` directly. The Pro pack also ships `SKILL.md` (Chinese Agent protocol; `--pack` appends `edition/SKILL.paid-section.md`), which turns this directory into a Claude Code Skill:
 
 ```bash
 cp -r hekouwang-terminal-skill ~/.claude/skills/hekouwang-terminal-skill
@@ -678,7 +679,7 @@ The paid pack also ships `references/optical-calibration.md`, `scenes.md`, `ecos
 Updates are published in the group; if installation gives you trouble, post the error screenshot there.
 
 Third-party components keep their own licenses: Maple Mono (SIL OFL-1.1), Symbols Nerd Font (MIT/OFL), oh-my-zsh (MIT), starship (ISC), and the Catppuccin / Tokyo Night / Gruvbox schemes under their upstream licenses.
-**This skill distributes no commercial font files**; Operator Mono and the like must be bought separately, and are detected and used automatically once installed on your machine.
+**Hekouwang Terminal distributes no commercial font files**; Operator Mono and the like must be bought separately, and are detected and used automatically once installed on your machine.
 
 ---
 

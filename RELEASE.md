@@ -7,21 +7,25 @@
 > 本仓特例见 [`STRUCTURE.md`](STRUCTURE.md)。公开面 = **策略 A（Lite 引流）**。  
 > 双产物版本：根 `VERSION` = `edition/VERSION`（`release.sh --check`）。  
 > 按次产物真源：`services/terminal-402/dist/<version>/`；渠道镜像可放 `dist/skillhub/`（须同哈希）。  
-> 最后更新：2026-12-02（含 OpenCoder 净化首包）
+> 最后更新：2026-12-04（统一 hkw CLI、Agent 适配器与 Pro 一键安装）
 
-## 一、三个产品
+## 一、一个产品、两个本地版本与云端使用方式
 
-| # | 产品 | slug | 许可 |
-|---|---|---|---|
-| 1 | 免费版 | `hekouwang-terminal-lite-skill` | MIT |
-| 2 | 专业版 | `hekouwang-terminal-skill` | Proprietary（overlay zip） |
-| 3 | 按次生成 | `hekouwang-terminal-generate-paid` | Proprietary（独立版本线） |
+对外产品是 **Hekouwang Terminal（会勇禾口王·终端工作台）**。Lite 和 Pro 是两种本地版本；按次生成是同一产品的云端使用方式，不是第三个用户品牌，也不是 Pro 本地全集。Agent Skill 是可选 AI 入口，ClawHub / OpenCoder / SkillPay / SkillHub 是交付渠道。以下技术 slug、包边界、许可和独立版本线保持不变。
+
+| 本地版本 / 使用方式 | slug | 许可 |
+|---|---|---|
+| Lite 本地免费版 | `hekouwang-terminal-lite-skill` | MIT |
+| Pro 本地专业版 | `hekouwang-terminal-skill` | Proprietary（overlay zip） |
+| 云端按次生成 | `hekouwang-terminal-generate-paid` | Proprietary（独立版本线） |
+
+本地用户入口统一为 `./bin/hkw`（用户自行放入 `PATH` 后可用 `hkw`），契约覆盖 `--version`、`capabilities [--json]`、`doctor [--json]` 及原参数、`theme list/preview/plan/apply/rollback/auto`、`scene/font/workspace/palette/import/sync/install/migrate/update/uninstall`、`pro install ZIP` 与 `pro rollback`。`scripts/setup-cli.sh` 不在 CLI 契约中。CLI 与 Pro 安装回归测试分别为 `tests/test-cli.sh`、`tests/test-pro-install.sh`；这不改变以下版本真源和渠道发布方式。
 
 ## 二、版本线
 
 | 线 | 真源 | 渠道 |
 |---|---|---|
-| 技能双产物 | 根 / `edition/VERSION` = **3.0.18**（修复候选） | ClawHub、SkillPay、OpenCoder；**Pages 公开角标暂留 3.0.8**（见下） |
+| 本地产品双产物 | 根 / `edition/VERSION` = **3.1.0**（统一 CLI） | 当前源码版本；ClawHub、SkillPay、OpenCoder、Pages 各渠道状态见下 |
 | 按次 | `services/terminal-402/` = **0.1.3**（服务镜像 **0.2.1**） | SkillHub |
 
 ## 三、渠道矩阵
@@ -32,24 +36,26 @@
 | ClawHub | 免费版 | `pack-skill-zip.sh` + `.clawhubignore` | 免费，MIT | `dist/clawhub/…-lite-skill-3.0.18.zip` | **3.0.8–3.0.17** 需复核；**3.0.18** A.I.G 0 findings，具体安全问题已修，余 SkillSpector 解析限制，待平台人工复核 |
 | OpenCoder | 免费版净化 | `pack-opencoder-zip.py`（自 ClawHub zip） | 免费，MIT | `dist/opencoder/…-3.0.8-opencoder.zip` + 材料 | **本地候选**；未提交审核 |
 | SkillHub | 按次 | `services/terminal-402/client/` → `pack-client-zip.sh` | ¥2.99 / 次 | 真源 `services/terminal-402/dist/0.1.3/…`；渠道 `dist/skillhub/…-0.1.3.zip` + `skillhub.md`（哈希一致） | **0.1.3 已上线** https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid |
-| GitHub / Pages | 免费版 | 主仓 `main`；Pages = `docs/` | 免费 | 不经 zip | **公开角标 / CHANGELOG-OSS 暂留 3.0.8**；待 ClawHub **无 Needs review** 再升网页 |
+| GitHub / Pages | 免费版 | 主仓 `main`；Pages = `docs/` | 免费 | 不经 zip | **3.1.0 公开发布**；CHANGELOG-OSS、feed、版本角标同步 |
 
 **专业版不在 ClawHub / OpenCoder。免费版不在支付宝。SkillHub 上的不是专业版完整脚本包。**  
 **OpenCoder 包禁止站外分发与购买引导；不得用其他渠道线上状态代替本渠道回读。**
 
-## 四、现况（2026-12-02）
+## 四、现况（2026-12-04）
 
 | 项 | 状态 |
 |---|---|
-| 主仓 / Pro | Skill **3.0.18**（剔 `AGENTS.md` 假阳性）；**官网暂不展示 3.0.18** |
+| 主仓 / Pro | 本地产品 **3.1.0**（统一 `hkw` CLI、Agent 适配器与 Pro 一键安装） |
 | OpenCoder | 净化 Lite 随 ClawHub 同号重打（本机候选） |
 | 按次客户端 | **0.1.3 已上线**（保留 `/terminal-402-service` path） |
 | 按次服务 | 现网 `0.2.1`，`MOCK_BILLING=0`，真人付通 |
-| Pages 闸门 | 仅当 ClawHub 审核 **Pass / 无 Needs review** 后，才把 `CHANGELOG-OSS` + `docs/` 角标升到 3.0.18 并推 Pages |
+| Pages | **3.1.0 公开发布**；ClawHub 人工复核状态独立追踪 |
 | 成熟度 | L2+（冲 L3 运营面） |
 
-### 待公开的 3.0.18 变更（暂不进 CHANGELOG-OSS / 官网）
+### 3.0.18 变更（已并入 3.1.0）
 
+- 新增统一 `./bin/hkw` CLI、机器可读 capabilities / doctor；Agent Skill 改为同一 CLI 的可选适配器，保留 Pro 工作区、导入、色板推导和跟随系统入口
+- 对外统一为一个产品、Lite / Pro 两个本地版本与云端按次使用方式；Pro 安装收口为 `hkw pro install`，自动验收并提供 `hkw pro rollback`
 - ClawHub 瘦身包强制剔除 `AGENTS.md` 等仓务/付费文案（打包兜底删除并自检缺席），避免按次计费说明与 `curl|bash` 禁令字面触发假阳性
 - 修复卸载 dry-run 写备份、同名备份覆盖、迁移漏保留个人 `source/export`、共享 Ghostty 配置删除
 - 安装脚本只从官方上游获取，不再经第三方代理；shell 启动不再自动下载插件；默认 doctor 不执行 `~/.zshrc`

@@ -122,18 +122,18 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <h1 class="font-display text-3xl font-bold tracking-tight text-ash-100 md:text-4xl"><span class="en">Install</span><span class="zh">安装</span></h1>
 <p class="lead mt-3 text-lg text-ash-300"><span class="en">Clone, dry-run, install — or migrate an existing .zshrc.</span><span class="zh">克隆、预演、安装 —— 或迁移已有 .zshrc。</span></p>
 
-<div class="h2sub mt-2 font-mono text-xs tracking-wide text-ash-500">./scripts/install.sh · ./scripts/migrate.sh · CN=1</div>
+<div class="h2sub mt-2 font-mono text-xs tracking-wide text-ash-500">./bin/hkw install · ./bin/hkw migrate · CN=1</div>
 <h2><span class="en">Quick start</span><span class="zh">快速上手</span></h2>
 <div class="term term-chrome my-5 overflow-hidden rounded-sm"><div class="dots flex items-center gap-1.5 border-b border-ash-100/5 px-4 py-2.5"><i></i><i></i><i></i><span>install</span></div>
 <pre class="sc"><span class="p">$</span> <span class="o">git clone</span> https://github.com/huiyonghkw/hekouwang-terminal-lite-skill
 <span class="p">$</span> <span class="o">cd</span> hekouwang-terminal-lite-skill
-<span class="p">$</span> <span class="o">./scripts/install.sh</span> --dry-run
-<span class="p">$</span> <span class="o">./scripts/install.sh</span>
-<span class="cm"># <span class="en">China network:</span><span class="zh">国内网络：</span> CN=1 ./scripts/install.sh</span></pre></div>
+<span class="p">$</span> <span class="o">./bin/hkw install</span> --dry-run
+<span class="p">$</span> <span class="o">./bin/hkw install</span>
+<span class="cm"># <span class="en">China network:</span><span class="zh">国内网络：</span> CN=1 ./bin/hkw install</span></pre></div>
 <ul>
 <li><span class="en"><code>--dry-run</code> lists every file and defaults it would touch — nothing written yet.</span><span class="zh"><code>--dry-run</code> 先列出要动的文件与系统设置，此时一个字节都没改。</span></li>
-<li><span class="en">Already have a carefully built <code>~/.zshrc</code>? Run <code>./scripts/migrate.sh</code> first (then <code>--apply</code>). It moves your aliases into <code>~/.zshrc.local</code> instead of overwriting.</span><span class="zh">已有多年攒的 <code>~/.zshrc</code>？先跑 <code>./scripts/migrate.sh</code>（再 <code>--apply</code>）。它把别名搬进 <code>~/.zshrc.local</code>，不是覆盖。</span></li>
-<li><span class="en">Node manager: interactive pick, or <code>./scripts/install.sh --node fnm|nvm|brew|vfox</code> (remembered).</span><span class="zh">Node 管理器：交互选择，或 <code>./scripts/install.sh --node fnm|nvm|brew|vfox</code>（会记住）。</span></li>
+<li><span class="en">Already have a carefully built <code>~/.zshrc</code>? Run <code>./bin/hkw migrate</code> first (then <code>--apply</code>). It moves your aliases into <code>~/.zshrc.local</code> instead of overwriting.</span><span class="zh">已有多年攒的 <code>~/.zshrc</code>？先跑 <code>./bin/hkw migrate</code>（再 <code>--apply</code>）。它把别名搬进 <code>~/.zshrc.local</code>，不是覆盖。</span></li>
+<li><span class="en">Node manager: interactive pick, or <code>./bin/hkw install --node fnm|nvm|brew|vfox</code> (remembered).</span><span class="zh">Node 管理器：交互选择，或 <code>./bin/hkw install --node fnm|nvm|brew|vfox</code>（会记住）。</span></li>
 <li><span class="en">Language: <code>--lang zh</code> or answer once; stored under <code>~/.config/hekouwang-terminal/lang</code>.</span><span class="zh">语言：<code>--lang zh</code> 或首次问答；记在 <code>~/.config/hekouwang-terminal/lang</code>。</span></li>
 </ul>
 <div class="ask"><span class="lb">backups</span>
@@ -147,23 +147,26 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <p><span class="en"><code>--dry-run</code> runs before the language and Node prompts and writes nothing. It lists the packages it would install, every file it would write, the <code>defaults</code> keys it would change, and what it never touches.</span><span class="zh"><code>--dry-run</code> 在语言与 Node 提问之前就退出，一个字节都不写。它会列出要装的包、要写的每个文件、要改的 <code>defaults</code> 键，以及绝不碰的东西。</span></p>
 <div class="term term-chrome my-5 overflow-hidden rounded-sm"><div class="dots flex items-center gap-1.5 border-b border-ash-100/5 px-4 py-2.5"><i></i><i></i><i></i><span>dry-run &amp; undo</span></div>
 <pre class="sc"><span class="cm"># <span class="en">1) See the whole install plan</span><span class="zh">1) 看清整份安装计划</span></span>
-<span class="p">$</span> <span class="o">./scripts/install.sh</span> --dry-run
+<span class="p">$</span> <span class="o">./bin/hkw install</span> --dry-run
 
 <span class="cm"># <span class="en">2) Install for real</span><span class="zh">2) 真装</span></span>
-<span class="p">$</span> <span class="o">./scripts/install.sh</span>
+<span class="p">$</span> <span class="o">./bin/hkw install</span>
 
 <span class="cm"># <span class="en">3) Undo the install: same list first, then restore</span><span class="zh">3) 撤销安装：先看同一份清单，再执行</span></span>
-<span class="p">$</span> <span class="o">./scripts/uninstall.sh</span> --dry-run
-<span class="p">$</span> <span class="o">./scripts/uninstall.sh</span>
+<span class="p">$</span> <span class="o">./bin/hkw uninstall</span> --dry-run
+<span class="p">$</span> <span class="o">./bin/hkw uninstall</span>
 
-<span class="cm"># <span class="en">4) Undo a theme switch (latest snapshot)</span><span class="zh">4) 撤销换肤（最近一份快照）</span></span>
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --history
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --rollback
+<span class="cm"># <span class="en">4) Preview, apply, or undo a theme switch</span><span class="zh">4) 预演、应用或撤销换肤</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw theme plan</span> ember
+<span class="p">$</span> <span class="o">./bin/hkw theme apply</span> ember
+<span class="p">$</span> <span class="o">./bin/hkw theme rollback</span>
 
-<span class="cm"># <span class="en">5) Undo a paid zip update (Pro build only)</span><span class="zh">5) 撤销付费 zip 更新（仅专业档）</span></span>
-<span class="p">$</span> <span class="o">./scripts/unlock.sh</span> --rollback</pre></div>
-<p><span class="en"><code>install.sh</code> itself has no <code>--rollback</code> flag — its real undo path is <code>uninstall.sh</code>, which restores <code>~/.zshrc</code> from the latest backup under <code>~/.hekouwang-terminal-backups/</code> and resets the GUI keys with <code>defaults delete</code>. The default tier keeps Homebrew packages and oh-my-zsh.</span><span class="zh"><code>install.sh</code> 本身没有 <code>--rollback</code> 参数 —— 真正的撤销路径是 <code>uninstall.sh</code>：从 <code>~/.hekouwang-terminal-backups/</code> 最新备份还原 <code>~/.zshrc</code>，并用 <code>defaults delete</code> 还原 GUI 键。默认档保留 Homebrew 包与 oh-my-zsh。</span></p>
-<p><span class="en">Theme switches are transactional: <code>--history</code> lists the five retained snapshots, <code>--rollback</code> restores the latest (or a named one). Preview a switch without writing with <code>./scripts/theme.sh --plan &lt;theme&gt;</code>.</span><span class="zh">换肤按事务执行：<code>--history</code> 列出保留的五份快照，<code>--rollback</code> 恢复最近一份（也可指定名字）。只想看会改哪些文件、不落盘，用 <code>./scripts/theme.sh --plan &lt;主题&gt;</code>。</span></p>
+<span class="cm"># <span class="en">5) Install or undo a Pro ZIP (Pro build only)</span><span class="zh">5) 安装或撤销 Pro ZIP（仅专业版）</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw pro install</span> ~/Downloads/hekouwang-terminal-skill-paid-*.zip
+<span class="p">$</span> <span class="o">./bin/hkw pro rollback</span></pre></div>
+<p><span class="en">The undo path for installation is <code>./bin/hkw uninstall</code>: it restores <code>~/.zshrc</code> from the latest backup under <code>~/.hekouwang-terminal-backups/</code> and resets the GUI keys with <code>defaults delete</code>. The default tier keeps Homebrew packages and oh-my-zsh.</span><span class="zh">安装的撤销路径是 <code>./bin/hkw uninstall</code>：从 <code>~/.hekouwang-terminal-backups/</code> 最新备份还原 <code>~/.zshrc</code>，并用 <code>defaults delete</code> 还原 GUI 键。默认档保留 Homebrew 包与 oh-my-zsh。</span></p>
+<p><span class="en">Theme switches are transactional and snapshots are retained. Preview a switch without writing with <code>./bin/hkw theme plan &lt;theme&gt;</code>, then use <code>theme apply</code> or <code>theme rollback</code>. Pro installation regenerates the paid themes for you; no manual overlay or generator run is needed.</span><span class="zh">换肤按事务执行并保留快照。先用 <code>./bin/hkw theme plan &lt;主题&gt;</code> 看不落盘的改动计划，再执行 <code>theme apply</code> 或 <code>theme rollback</code>。Pro 安装会重新生成付费主题，无需手工 overlay 或运行生成器。</span></p>
+<p><span class="en">The examples use the repository-local <code>./bin/hkw</code>. If you put <code>bin/hkw</code> on your <code>PATH</code> yourself, you can use <code>hkw</code> instead. There is no Homebrew formula or automatic global installation.</span><span class="zh">示例使用仓库内的 <code>./bin/hkw</code>。如果你自行把 <code>bin/hkw</code> 放入 <code>PATH</code>，也可以直接写 <code>hkw</code>；项目没有 Homebrew 包，也不会自动全局安装。</span></p>
 
 <div class="pager mt-12 flex justify-between border-t border-ash-100/10 pt-6 text-sm text-ash-400"><a href="../guide/index.html">← <span class="en">Intro</span><span class="zh">简介</span></a><a href="../guide/theme.html"><span class="en">Themes</span><span class="zh">换肤</span> →</a></div>
 </article>
@@ -182,7 +185,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

@@ -305,8 +305,8 @@ SHOP_DESCRIPTION = (
     "doctor --fix 分组询问后改真实环境；setup-cli 只处理 --config 传入的文件、只改 theme "
     "字段并先备份，不探测 CLI 配置目录；Ghostty ssh-terminfo 首次 SSH 登录会往远端 "
     "~/.terminfo 写 xterm-ghostty。"
-    "命令：install / migrate / uninstall / theme.sh / doctor.sh / sync.sh / update / "
-    "node-mgr / setup-cli（--config）/ unlock。"
+    "统一入口 bin/hkw：install / migrate / uninstall / theme / doctor / sync / update / "
+    "pro install；node-mgr / setup-cli（--config）保留显式脚本入口。"
     "多终端批量同色、光学校准、场景、工作区、色板推导、跟随系统在专业版 "
     "hekouwang-terminal-skill。不用于与终端配色无关的普通编码。"
 )
@@ -411,10 +411,11 @@ check_absent "付费文案"        "README.paid.en.md"
 check_absent "付费文案"        "LICENSE-PRO.txt"
 check_absent "完整版日志"      "CHANGELOG.md"
 # 免费包不得残留跟随系统**能力**代码/词条。
-# 例外：uninstall.sh 与 unlock.sh 的词条只用于「清理专业版残留 / 装完专业版后的提示」，
-#       不是免费版自己能创建的能力，保留不算越界。
+# 例外：uninstall.sh 与 unlock.sh 的词条只用于「清理专业版残留 / 装完专业版后的提示」；
+#       unlock.sh 只在 Pro 升级事务中备份已有设置，cli_info.py 只探测本机状态，
+#       二者都不能创建跟随代理，保留不算 Lite 越界。真正的 --auto 执行代码仍在上面裁掉。
 _auto_hits="$(grep -rEl -- '--auto|autotheme' "$STAGE/scripts" "$STAGE/lib" 2>/dev/null \
-  | grep -vE "/i18n/(zh|en)/unlock\.sh$" || true)"
+  | grep -vE "/i18n/(zh|en)/unlock\.sh$|/scripts/unlock\.sh$|/lib/cli_info\.py$" || true)"
 if [ -n "$_auto_hits" ]; then
   printf '  ✗ 免费包仍残留跟随系统引用：\n'
   printf '%s\n' "$_auto_hits" | sed 's/^/    /'
@@ -441,6 +442,31 @@ if [ ! -f "$STAGE/_meta.json" ]; then
   printf '  ✗ 包根缺 _meta.json\n'; BAD=1
 else
   printf '  ✓ 包根 _meta.json\n'
+fi
+for _required in bin/hkw lib/cli_info.py lib/i18n/en/hkw.sh lib/i18n/zh/hkw.sh; do
+  if [ ! -f "$STAGE/$_required" ]; then
+    printf '  ✗ 统一 CLI 文件缺失：%s\n' "$_required"; BAD=1
+  fi
+done
+if [ -f "$STAGE/bin/hkw" ] && [ -f "$STAGE/lib/cli_info.py" ]; then
+  _cli_check="$(mktemp -d "${TMPDIR:-/tmp}/hkw-lite-cli-check.XXXXXX")"
+  if HOME="$_cli_check/home" HKW_LANG=en bash "$STAGE/bin/hkw" capabilities --json > "$_cli_check/capabilities.json" \
+    && python3 - "$_cli_check/capabilities.json" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="utf-8") as f:
+    d = json.load(f)
+assert d["edition"] == "lite"
+assert d["capabilities"]["multi_terminal"] is False
+assert d["capabilities"]["follow_system"] is False
+for command in ("scene", "font", "workspace", "palette", "import"):
+    assert d["commands"][command] is False, command
+PY
+  then
+    printf '  ✓ 包内 hkw 可运行，且只报告 Lite 能力\n'
+  else
+    printf '  ✗ 包内 hkw / Lite 能力验收失败\n'; BAD=1
+  fi
+  rm -rf "$_cli_check"
 fi
 
 if [ "$BAD" -ne 0 ]; then

@@ -133,7 +133,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 
 <span class="cm"># <span class="en">2) Same value, formatted; no file means not chosen yet</span><span class="zh">2) 同一个值，格式化输出；文件不存在＝还没选过</span></span>
 <span class="p">$</span> <span class="o">./scripts/node-mgr.sh</span> --status
-<span class="p">$</span> <span class="o">./scripts/doctor.sh</span> --status      <span class="cm"># <span class="en">dashboard `node` row</span><span class="zh">仪表盘的 node 行</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw doctor</span> --status      <span class="cm"># <span class="en">dashboard `node` row</span><span class="zh">仪表盘的 node 行</span></span>
 
 <span class="cm"># <span class="en">3) What this shell really sees</span><span class="zh">3) 当前 shell 真正看到的东西</span></span>
 <span class="p">$</span> <span class="o">command -v</span> node &amp;&amp; node -v
@@ -183,12 +183,12 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <span class="p">$</span> <span class="o">exec</span> zsh
 <span class="p">$</span> <span class="o">command -v</span> node &amp;&amp; node -v
 <span class="p">$</span> <span class="o">cat</span> ~/.config/hekouwang-terminal/node-manager</pre></div>
-<p><span class="en">At install time use <code>./scripts/install.sh --node fnm|nvm|brew|vfox</code>; it is remembered. If <code>~/.zshrc</code> does not source the snippet, <code>node-mgr.sh</code> prints a hint — re-run install or add the one source line.</span><span class="zh">安装时也能钉：<code>./scripts/install.sh --node fnm|nvm|brew|vfox</code>，会记住。若 <code>~/.zshrc</code> 没有 source 那份片段，<code>node-mgr.sh</code> 会提示 —— 重跑安装或补那一行 source。</span></p>
+<p><span class="en">At install time use <code>./bin/hkw install --node fnm|nvm|brew|vfox</code>; it is remembered. If <code>~/.zshrc</code> does not source the snippet, <code>node-mgr.sh</code> prints a hint — re-run install or add the one source line.</span><span class="zh">安装时也能钉：<code>./bin/hkw install --node fnm|nvm|brew|vfox</code>，会记住。若 <code>~/.zshrc</code> 没有 source 那份片段，<code>node-mgr.sh</code> 会提示 —— 重跑安装或补那一行 source。</span></p>
 
 <h2><span class="en">When two managers conflict</span><span class="zh">两套管理器打架时</span></h2>
-<p><span class="en"><code>./scripts/doctor.sh</code> section 6 scans <code>~/.zshrc</code>, <code>~/.zshrc.local</code> and the generated <code>node.sh</code> for four patterns: <code>fnm env</code>, <code>NVM_DIR</code> / <code>nvm.sh</code>, <code>vfox activate</code>, and <code>opt/node</code> / <code>brew --prefix node</code>. More than one match is reported as a conflict.</span><span class="zh"><code>./scripts/doctor.sh</code> 第 6 节会扫 <code>~/.zshrc</code>、<code>~/.zshrc.local</code> 和生成的 <code>node.sh</code>，找四类特征：<code>fnm env</code>、<code>NVM_DIR</code> / <code>nvm.sh</code>、<code>vfox activate</code>、<code>opt/node</code> / <code>brew --prefix node</code>。命中两类以上即报冲突。</span></p>
+<p><span class="en"><code>./bin/hkw doctor</code> section 6 scans <code>~/.zshrc</code>, <code>~/.zshrc.local</code> and the generated <code>node.sh</code> for four patterns: <code>fnm env</code>, <code>NVM_DIR</code> / <code>nvm.sh</code>, <code>vfox activate</code>, and <code>opt/node</code> / <code>brew --prefix node</code>. More than one match is reported as a conflict.</span><span class="zh"><code>./bin/hkw doctor</code> 第 6 节会扫 <code>~/.zshrc</code>、<code>~/.zshrc.local</code> 和生成的 <code>node.sh</code>，找四类特征：<code>fnm env</code>、<code>NVM_DIR</code> / <code>nvm.sh</code>、<code>vfox activate</code>、<code>opt/node</code> / <code>brew --prefix node</code>。命中两类以上即报冲突。</span></p>
 <div class="ask"><span class="lb">fix</span>
-<span class="en">Pick one with <code>./scripts/node-mgr.sh &lt;choice&gt;</code>, then remove the other loader from where it lives: your own lines in <code>~/.zshrc.local</code>, or the template block in <code>~/.zshrc</code>. Open a new tab and re-run <code>./scripts/doctor.sh</code>; section 6 should say no conflict.</span><span class="zh">先用 <code>./scripts/node-mgr.sh &lt;选项&gt;</code> 定一套，再从它所在的位置删掉另一套：你自己写在 <code>~/.zshrc.local</code> 的行，或 <code>~/.zshrc</code> 里的模板块。新开 tab 后重跑 <code>./scripts/doctor.sh</code>，第 6 节应显示无冲突。</span>
+<span class="en">Pick one with <code>./scripts/node-mgr.sh &lt;choice&gt;</code>, then remove the other loader from where it lives: your own lines in <code>~/.zshrc.local</code>, or the template block in <code>~/.zshrc</code>. Open a new tab and re-run <code>./bin/hkw doctor</code>; section 6 should say no conflict.</span><span class="zh">先用 <code>./scripts/node-mgr.sh &lt;选项&gt;</code> 定一套，再从它所在的位置删掉另一套：你自己写在 <code>~/.zshrc.local</code> 的行，或 <code>~/.zshrc</code> 里的模板块。新开 tab 后重跑 <code>./bin/hkw doctor</code>，第 6 节应显示无冲突。</span>
 </div>
 
 <div class="pager mt-12 flex justify-between border-t border-ash-100/10 pt-6 text-sm text-ash-400"><a href="../guide/terminals.html">← <span class="en">Terminal coverage</span><span class="zh">终端覆盖</span></a><a href="../guide/semantic.html"><span class="en">Semantic</span><span class="zh">语义层</span> →</a></div>
@@ -208,7 +208,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

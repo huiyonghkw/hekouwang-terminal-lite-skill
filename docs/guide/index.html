@@ -125,7 +125,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <p><span class="en">If you juggle terminals, themes, and CLI tools that each keep their own colors, <b>Hekouwang Terminal</b> turns one palette into a coherent look — and stays safe to install and remove.</span><span class="zh">如果你在终端、主题、CLI 工具之间来回折腾，而它们各自一套颜色，<b>会勇禾口王·终端工作台</b>把一份色板做成统一观感 —— 而且敢装也敢卸。</span></p>
 <div class="pillgrid">
   <a class="pill" href="../guide/install.html"><div class="t"><span class="en">Install</span><span class="zh">安装</span></div><div class="d"><span class="en">install / migrate / dry-run / China mirrors</span><span class="zh">安装、迁移、预演、国内镜像</span></div></a>
-  <a class="pill" href="../guide/theme.html"><div class="t"><span class="en">Themes</span><span class="zh">换肤</span></div><div class="d"><span class="en">theme.sh, pin vs --auto</span><span class="zh">theme.sh、钉住与跟随系统</span></div></a>
+  <a class="pill" href="../guide/theme.html"><div class="t"><span class="en">Themes</span><span class="zh">换肤</span></div><div class="d"><span class="en">hkw theme list / preview / plan / apply / rollback</span><span class="zh">hkw theme 列表、预览、计划、应用与回滚</span></div></a>
   <a class="pill" href="../guide/terminals.html"><div class="t"><span class="en">Terminal coverage</span><span class="zh">终端覆盖</span></div><div class="d"><span class="en">iTerm2 · Ghostty · Warp · cmux · Tabby · Terminal.app</span><span class="zh">iTerm2 · Ghostty · Warp · cmux · Tabby · 自带终端</span></div></a>
   <a class="pill" href="../guide/node.html"><div class="t"><span class="en">Node</span><span class="zh">Node</span></div><div class="d"><span class="en">fnm / nvm / brew / vfox — pick one</span><span class="zh">四选一，只留一套</span></div></a>
   <a class="pill" href="../guide/semantic.html"><div class="t"><span class="en">Semantic</span><span class="zh">语义层</span></div><div class="d"><span class="en">Cmd-click path:line / SHA / port</span><span class="zh">Cmd-click 路径:行号 / SHA / 端口</span></div></a>
@@ -135,7 +135,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 </div>
 <p class="muted"><span class="en">Manual editions: <a href="../manual.zh-CN.md">简体中文</a> · <a href="../manual.md">English</a>. The A4 cheat sheet and its PDF ship in the <a href="../pricing.html">paid pack</a>.</span><span class="zh">手册版本：<a href="../manual.zh-CN.md">简体中文</a> · <a href="../manual.md">English</a>。A4 速查卡与 PDF 在<a href="../pricing.html">付费包</a>内。</span></p>
 <div class="ask"><span class="lb">split</span>
-<span class="en"><b>Lite</b> = a complete iTerm2 (3 community schemes, blur, Triggers, semantic Cmd-click, CLI set, doctor) + a basic Skill. <b>Paid</b> = that palette walks out to <b>Ghostty · Warp · cmux · Tabby · Terminal.app</b> + tool chain + the full Skill. Free path is fully documented; paid is “what / why buy”, not a cookbook. See <a href="../guide/terminals.html">Terminal coverage</a>.</span><span class="zh"><b>Lite 版</b>＝配好的 iTerm2（3 套社区配色、毛玻璃、Triggers、语义 Cmd-click、CLI、体检）+ 基础 Skill。<b>专业版</b>＝让这份色板走到 <b>Ghostty · Warp · cmux · Tabby · 自带终端</b> + 工具链 + 完整 Skill。本站把免费用法写全；付费只写「是什么 / 为什么买」。见<a href="../guide/terminals.html">终端覆盖</a>。</span>
+<span class="en"><b>Hekouwang Terminal</b> is one macOS theme generation and configuration product. <b>Lite</b> configures iTerm2 with 3 community schemes, blur, Triggers, semantic Cmd-click, CLI tools and doctor. <b>Pro</b> extends the same palette to <b>Ghostty · Warp · cmux · Tabby · Terminal.app</b> and the tool chain, with optical, scene and workspace enhancements. Both run through <code>./bin/hkw</code>; the Agent Skill is optional. See <a href="../guide/terminals.html">Terminal coverage</a>.</span><span class="zh"><b>Hekouwang Terminal</b> 是一个 macOS 终端主题生成与配置管理产品。<b>Lite</b> 配好 iTerm2（3 套社区配色、毛玻璃、Triggers、语义 Cmd-click、CLI、体检）；<b>Pro</b> 让同一色板走到 <b>Ghostty · Warp · cmux · Tabby · 自带终端</b> 和工具链，并增加光学、场景与工作区增强。两者都直接用 <code>./bin/hkw</code>，Agent Skill 只是可选入口。见<a href="../guide/terminals.html">终端覆盖</a>。</span>
 </div>
 
 <h2><span class="en">How many places does one re-skin touch?</span><span class="zh">换一次肤，要改几处</span></h2>
@@ -149,7 +149,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <tr>
   <td><span class="en">Terminal colors: 1 edit here, then once per app</span><span class="zh">终端配色：这里改 1 次，其余 App 再各改一次</span></td>
   <td><span class="en">Terminal colors: that one app only</span><span class="zh">终端配色：只改这一个 App</span></td>
-  <td><span class="en">Terminal colors: one command</span><span class="zh">终端配色：<code>theme.sh</code> 一条命令</span></td>
+  <td><span class="en">Terminal colors: one command</span><span class="zh">终端配色：<code>hkw theme apply</code> 一条命令</span></td>
 </tr>
 <tr>
   <td><span class="en">Tool chain (cat / ls / git diff): hand-edit each</span><span class="zh">工具链（cat / ls / git diff）：逐一手改</span></td>
@@ -159,7 +159,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <tr>
   <td><span class="en">Second machine: do it all again</span><span class="zh">换第二台机器：重来一遍</span></td>
   <td><span class="en">Second machine: do it all again</span><span class="zh">换第二台机器：重来一遍</span></td>
-  <td><span class="en">Second machine: <code>sync.sh --state-export</code> → one JSON; <code>--state-import</code> restores the pinned state</span><span class="zh">换第二台机器：<code>sync.sh --state-export</code> 一个 JSON，<code>--state-import</code> 还原钉住状态</span></td>
+  <td><span class="en">Second machine: <code>hkw sync --state-export</code> → one JSON; <code>--state-import</code> restores the pinned state</span><span class="zh">换第二台机器：<code>hkw sync --state-export</code> 一个 JSON，<code>--state-import</code> 还原钉住状态</span></td>
 </tr>
 <tr>
   <td><span class="en">How it fails: hand edits drift</span><span class="zh">失效方式：手改漂移</span></td>
@@ -186,7 +186,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

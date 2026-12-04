@@ -1,7 +1,7 @@
 <h1 align="center">会勇禾口王·终端工作台</h1>
 
 <p align="center">
-  <sub>人类深手册 · 转化看 <a href="../README.md">README.md</a> · Agent 看仓库根 <code>SKILL.md</code></sub>
+  <sub>完整用户手册 · 产品概览看 <a href="../README.md">README.md</a> · 可选 Agent 入口见仓库根 <code>SKILL.md</code></sub>
 </p>
 
 <p align="center">
@@ -23,6 +23,10 @@
   <img src="https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E7%89%88-%E9%85%8D%E5%A5%BD%E7%9A%84%20iTerm2%20%C2%B7%20MIT-06a88c">
   <img src="https://img.shields.io/badge/license-MIT-00d4aa">
 </p>
+
+> 核心工作流统一使用仓库内的 `./bin/hkw`，普通用户无需 Agent。如果你自行把 `bin/hkw`
+> 放入 `PATH`，也可以直接运行 `hkw`；项目没有 Homebrew 包，也不会自动全局安装。
+> `setup-cli` 不属于这套 CLI 契约，仍通过 `scripts/setup-cli.sh` 使用。
 
 ---
 
@@ -64,7 +68,7 @@
 卖的是那 463 套解决不了的事：**它们只管 Ghostty**。Ghostty 不知道你 iTerm2 用的是哪套，
 更不管 `cat`、`ls`、`git diff`、`tmux`。你换一套配色，得挨个去改。
 
-`./scripts/theme.sh ember` 一条命令：**终端矩阵 + 整条工具链，同一份色板，一起换。**
+`./bin/hkw theme apply ember` 一条命令：**受支持的终端矩阵 + 整条工具链，同一份色板，一起换。**
 下面这对是 Ghostty，跑的是同样三条命令：
 
 <table>
@@ -104,11 +108,11 @@
 
 ## 二、跟网上那些 dotfiles 有什么不一样
 
-1. **一份色板，管到终端矩阵**〔专业〕。别家换主题只换一个终端的底色。这里 `./scripts/theme.sh` 一条命令按矩阵同步：iTerm2 / Ghostty / Terminal.app 全量 7 套，Warp / Tabby 5/7，cmux 仅侧栏；并带上 `cat`（bat）、`Ctrl+T`（fzf）、`ls`（eza）、`git diff`（delta）、tmux、VS Code——因为它们的配色是**同一份色板生成的**，不是各写一遍。手写多套色板一定会漂，这点我用实测数据交过学费：曾经手工维护的 Warp 主题，注释写着「与 iTerm2 完全一致」，实际 16 个色槽错了 8 个。
+1. **一份色板，管到终端矩阵**〔专业〕。别家换主题只换一个终端的底色。这里 `./bin/hkw theme apply <主题>` 一条命令按矩阵同步：iTerm2 / Ghostty / Terminal.app 全量 7 套，Warp / Tabby 5/7，cmux 仅侧栏；并带上 `cat`（bat）、`Ctrl+T`（fzf）、`ls`（eza）、`git diff`（delta）、tmux、VS Code——因为它们的配色是**同一份色板生成的**，不是各写一遍。手写多套色板一定会漂，这点我用实测数据交过学费：曾经手工维护的 Warp 主题，注释写着「与 iTerm2 完全一致」，实际 16 个色槽错了 8 个。
 2. **为 AI 工作流准备的那几处细节**〔Lite 版就有〕。 `Shift+Enter` 换行不提交（写多行 prompt）；`ERROR/WARN/SUCCESS` 在输出里自动标色；**Cmd-click** `path:line` / Git SHA / `localhost:port`；`Password:` 提示自动弹密码管理器；跟随系统深浅色自动换肤〔付费〕。
-3. **敢装，也敢卸**〔Lite 版就有〕。 `install.sh --dry-run` 先告诉你要改哪些文件、写哪些系统设置、什么绝对不碰；已经有自己的 `.zshrc`？`migrate.sh` 把你的 alias/PATH 搬进 `~/.zshrc.local` 再套模板，而不是盖掉；后悔了 `uninstall.sh` 从备份还原、把 GUI 设置恢复出厂默认。
-4. **体检能自己修**〔Lite 版就有〕。 `doctor.sh --status` 一眼看钉住状态；`--fix` 逐项确认后自动修，`--profile` 只做 shell 语法检查，不执行你的配置。
-5. **它是一个 Claude Code Skill**。Lite 版带一个基础 Skill，覆盖免费工作流；专业版带完整版。把付费 Skill 装进 `~/.claude/skills/` 之后，你说「白天投屏看不清，换个亮色」「这终端怎么开这么慢」，AI 自己去挑脚本、配参数、跑完、把结果解释给你听——**你描述要什么结果，不用记它怎么做到**。
+3. **敢装，也敢卸**〔Lite 版就有〕。 `hkw install --dry-run` 先告诉你要改哪些文件、写哪些系统设置、什么绝对不碰；已经有自己的 `.zshrc`？`hkw migrate` 把你的 alias/PATH 搬进 `~/.zshrc.local` 再套模板，而不是盖掉；后悔了 `hkw uninstall` 从备份还原、把 GUI 设置恢复出厂默认。
+4. **体检能自己修**〔Lite 版就有〕。 `hkw doctor --status` 一眼看钉住状态；`--fix` 逐项确认后自动修，`--profile` 只做 shell 语法检查，不执行你的配置。
+5. **AI 是可选放大器，不是使用前提**。日常安装、换肤、体检和回滚都直接通过 `./bin/hkw` 完成。如果你另外安装 Agent Skill，也可以说「白天投屏看不清，换个亮色」「这终端怎么开这么慢」，让 AI 调用同一套产品能力并解释结果。
 
 装完你会得到：
 
@@ -122,17 +126,11 @@
 
 ## 三、免费版 / 专业版
 
-两条轴：
+Lite 和 Pro 是同一个产品的两种本地版本。主要差异是**色板走多远**：Lite 配好 iTerm2；Pro 把同一色板扩展到受支持的终端矩阵、`cat`、`git diff`、tmux、VS Code，并增加光学校准、场景和工作区。
 
-1. **色板走多远** —— 免费版让你的 iTerm2 好看；专业版让这份色板**走出 iTerm2**：
-   Ghostty、Warp、macOS 自带终端、`cat`、`git diff`、tmux、VS Code 全都跟着一起变。
-2. **谁在开车** —— 免费版你自己敲 `./scripts/theme.sh parchment`、`./scripts/doctor.sh --fix`；
-   专业版把这套装进 `~/.claude/skills/`，你说「给我换个亮色主题」「我终端怎么开得这么慢」，
-   **AI 自己挑脚本、配参数、跑完、解释结果**。
+两个版本都使用同一个本地 CLI：`./bin/hkw theme apply <主题>`、`./bin/hkw doctor --fix` 以及本手册中的其他命令，**无需 Agent**。可选 Skill 能用自然语言驱动任一版本，但它是放大器，不是版本边界。
 
-Lite 版不是演示版：3 套配色、毛玻璃、日志自动标色、`Shift+Enter` 换行、
-现代 CLI 全家桶、能自动修的体检、敢让你随时反悔的一键卸载，全都在。
-**脚本一个不少、参数一个不改**，第二条轴买的不是功能，是「不用记命令」。
+Lite 版不是演示版：3 套配色、毛玻璃、日志自动标色、`Shift+Enter` 换行、现代 CLI 全家桶、能自动修的体检、敢让你随时反悔的一键卸载，全都在。
 
 | | Lite 版（MIT · 免费） | 专业版（平台） |
 |---|---|---|
@@ -145,7 +143,7 @@ Lite 版不是演示版：3 套配色、毛玻璃、日志自动标色、`Shift+
 | **`Shift+Enter` 换行**（AI CLI 写多行 prompt） | ✅ | ✅ |
 | 现代 CLI 全家桶 · 体检 `--status`/`--fix`/`--profile` · `.zshrc` 迁移 · 一键卸载 | ✅ | ✅ |
 | 主题生成器（自己写色板就出完整 iTerm2 主题） | ✅ | ✅ |
-| **Claude Code Skill**：Lite 版带基础 Skill，覆盖免费工作流；专业版带完整版，装进 `~/.claude/skills/` 后直接跟 AI 说「给我换个亮色主题」「我终端怎么开得这么慢」，它自己把整套跑完 | 基础版 | 完整版 |
+| **可选 Agent Skill**：用自然语言调用同一套本地产品能力；直接使用 CLI 时不需要 | Lite 协议 | Pro 协议 + 专业能力说明 |
 | **品牌主题** | — | Ember 暖烬 · Voltage 霓虹电压 · **Parchment 暖纸** · **Ledger 账簿** |
 | **亮色主题**（白天 / 投屏 / 录课 / 户外） | — | ✅ 两套 |
 | **多终端同步**：Ghostty · Warp · cmux · Tabby · macOS 自带终端 | — | ✅ 按矩阵一条命令（非每端 7/7） |
@@ -158,15 +156,10 @@ Lite 版不是演示版：3 套配色、毛玻璃、日志自动标色、`Shift+
 | **A4 可打印《终端速查卡》**（PDF） | — | ✅ |
 | 更新与答疑 | GitHub Issues | ✅ 一年内更新 + 群内答疑 |
 
-**为什么这么分**：3 套社区配色本来就是别人的开源作品，收费站不住脚；毛玻璃和 Triggers
-是让终端值得被截图的东西，藏起来只会让免费版当不成广告。**付费卖的是我自己做的那三件事**——
-从品牌 token 推导的四套主题、「一份色板管住整条工具链」的那套生成器，
-以及**把这套东西教会 AI 的那份 Skill**（写清楚每条工作流、每个坑、每个判据，
-让它不用你解释就知道该跑哪个脚本、带什么参数、结果怎么读）。
-配色能换、代码能重写，这三样都是拿时间换出来的。
+**为什么这么分**：3 套社区配色来自开源社区；Pro 增加从品牌 token 推导的四套主题、「一份色板管住整条工具链」的生成器、光学校准、场景和工作区。可选 Pro Skill 会向 Agent 说明这些扩展能力，但两个版本都以本地 CLI 为主要入口。
 
 **想要专业版** → **[huiyonghkw.github.io/hekouwang-terminal-lite-skill](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/)**
-（定价与平台购买入口）。SkillPay **¥14.9/季度**（约 ¥59.6/年，不自动续费）· [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) **¥2.99/次**（v0.1.0 已上线）；试用 0。购买只走平台，不以微信发 zip 为主路径。
+（定价与平台购买入口）。SkillPay **¥14.9/季度**（约 ¥59.6/年，不自动续费）对应本地 Pro；[SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) **¥2.99/次**（v0.1.0 已上线）对应同一产品的云端主题生成 / 光学处方，不是 Pro 本地全集；试用 0。购买只走平台，不以微信发 zip 为主路径。
 
 **技术上怎么分的**（摆在明面上，不搞解锁码）：
 
@@ -192,13 +185,13 @@ Lite 版不是演示版：3 套配色、毛玻璃、日志自动标色、`Shift+
 
 ```bash
 cd ~/hekouwang-terminal-lite-skill
-./scripts/unlock.sh ~/Downloads/hekouwang-terminal-skill-paid-*.zip
+./bin/hkw pro install ~/Downloads/hekouwang-terminal-skill-paid-*.zip
+./bin/hkw theme apply ember
+# 需要撤销 Pro 升级时：
+./bin/hkw pro rollback
 ```
 
-一条命令：校验完整性 → 解压 → 重新生成全部主题 → 重新部署（顺带给 bat 建缓存）。
-想先看它要做什么：加 `--dry-run`。只装不切主题：加 `--no-apply`。
-
-zip 是主要交付方式，解压覆盖到 lite 目录。拿到私有仓访问权的用户走 git pull 更新（拉完重新生成并部署主题），详见 README.paid.md。
+`pro install` 会校验并安装 Pro overlay、重新生成主题，无需手工解压覆盖 Lite 或运行生成器。ZIP 仍是 SkillPay 的主要交付方式；拿到私有仓访问权的维护者按 README.paid.md 的独立说明更新。
 
 > 第一次切到某套主题时会停几秒给 bat 建缓存，属正常 —— 这步不能省，
 > bat 认不出主题时不报错，而是静默用它自己的默认配色（表现为「只有 `cat` 的颜色不对」）。
@@ -222,32 +215,30 @@ zip 是主要交付方式，解压覆盖到 lite 目录。拿到私有仓访问�
 
 | 你的情况 | 用哪个 |
 |---|---|
-| 新 Mac，或从来没配过 `~/.zshrc` | `./scripts/install.sh` |
-| **已经在用自己的 `.zshrc`**（有攒下来的 alias / PATH / 公司环境变量） | 先 `./scripts/migrate.sh` |
+| 新 Mac，或从来没配过 `~/.zshrc` | `./bin/hkw install` |
+| **已经在用自己的 `.zshrc`**（有攒下来的 alias / PATH / 公司环境变量） | 先 `./bin/hkw migrate` |
 
-`install.sh` 是拿模板**覆盖** `~/.zshrc` 的（会先备份）。你要是已经用了几年，直接覆盖等于一次性全丢——虽然能从 `.bak` 捞回来，但得自己一行行挑。`migrate.sh` 就是干这件事的：把你自己的东西挑出来搬进 `~/.zshrc.local`（模板会自动加载它），再套模板。
+`hkw install` 是拿模板**覆盖** `~/.zshrc` 的（会先备份）。你要是已经用了几年，直接覆盖等于一次性全丢——虽然能从 `.bak` 捞回来，但得自己一行行挑。`hkw migrate` 就是干这件事的：把你自己的东西挑出来搬进 `~/.zshrc.local`（模板会自动加载它），再套模板。
 
 ```bash
-./scripts/migrate.sh            # 先看报告：哪些会搬走、哪些会丢、为什么
-./scripts/migrate.sh --apply    # 确认没问题再执行
+./bin/hkw migrate            # 先看报告：哪些会搬走、哪些会丢、为什么
+./bin/hkw migrate --apply    # 确认没问题再执行
 ```
 
 ### 三、开装
 
 ```bash
-# 情况 A：拿到的是压缩包
-unzip hekouwang-terminal-skill-paid-*.zip -d ~/hekouwang-terminal-lite-skill
-cd ~/hekouwang-terminal-lite-skill && ./scripts/install.sh
-
-# 情况 B：从 GitHub 拉
 git clone https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
-cd hekouwang-terminal-lite-skill && ./scripts/install.sh
+cd hekouwang-terminal-lite-skill
+./bin/hkw install
 ```
+
+如果已购买 Pro，再按上一节运行 `./bin/hkw pro install <专业版.zip>`。
 
 **不放心？先干跑一遍**，它会把「要装什么、要写哪些文件、要改哪些系统设置、什么绝对不碰」原样列给你，一个字节都不动：
 
 ```bash
-./scripts/install.sh --dry-run
+./bin/hkw install --dry-run
 ```
 
 ### 四、国内网络：命令前加 `CN=1`
@@ -255,22 +246,22 @@ cd hekouwang-terminal-lite-skill && ./scripts/install.sh
 国内又没开科学上网的话，直接装大概率卡在下载（报 `portable-ruby`、`SSL_ERROR_SYSCALL` 之类）。**把启动命令换成这句**：Homebrew 走清华 TUNA，oh-my-zsh 仓库走 Gitee；安装脚本本身仍从官方上游获取，不经过第三方代理：
 
 ```bash
-CN=1 ./scripts/install.sh
+CN=1 ./bin/hkw install
 ```
 
 ### 五、跑的时候它在干嘛？
 
 > Homebrew → iTerm2 + 字体 → CLI 工具 → oh-my-zsh → 主题与配色（**全生态同色属专业档**） → bat 主题 → 挂进 git/tmux → 编辑器主题 → `.zshrc` → Shell Integration → 系统设置 → 导入历史 → **自动写好 GUI 三项设置** → 自检报告
 
-跑完看到 `✅ 全部完成！` 就成了。最后会自动跑一遍 `doctor.sh`，**全绿就代表装好了**：
+跑完看到 `✅ 全部完成！` 就成了。最后会自动跑一遍 `hkw doctor`，**全绿就代表装好了**：
 
 <p align="center">
-  <img src="images/doctor-status.webp" width="62%" alt="doctor.sh --status 仪表盘">
+  <img src="images/doctor-status.webp" width="62%" alt="hkw doctor --status 仪表盘">
 </p>
 
 > ⚠️ 这张图拍的是**专业档**的机器，所以第 5 节「全生态同色」那八行是绿的。
 > **Lite 版这一节不会全绿，也不是装坏了**——多终端与全生态同色属付费包，
-> `doctor.sh` 明确不把它当故障（缺了不报警）。Lite 版的判据是第 1～4、6～8 节绿。
+> `hkw doctor` 明确不把它当故障（缺了不报警）。Lite 版的判据是第 1～4、6～8 节绿。
 
 **关掉自带终端，打开 iTerm2**，新界面就生效了。
 
@@ -308,21 +299,23 @@ CN=1 ./scripts/install.sh
 
 ---
 
-## 七、换肤：一条命令，终端矩阵 + 整条工具链
+## 七、换肤：一条命令覆盖受支持的终端矩阵与工具链
 
 ```bash
-./scripts/theme.sh                 # 主题画廊：每套一行，带真彩色 16 色条、标出当前用的哪套
-./scripts/theme.sh tokyo-night     # 切主题
-./scripts/theme.sh --preview ember   # 不换肤，先看这套长什么样（整块「假终端」）
-./scripts/theme.sh --gallery            # 九套挨个渲一遍
-./scripts/theme.sh --audit              # 逐套体检：对比度地板 / 明暗分档 / 暗字槽
+./bin/hkw theme list                 # 主题画廊：已安装主题与当前主题
+./bin/hkw theme preview ember        # 不换肤，先看整块「假终端」
+./bin/hkw theme plan ember           # 查看受管改动，不写盘
+./bin/hkw theme apply ember          # 切主题
+./bin/hkw theme rollback             # 恢复上一份快照
 ```
 
-`--preview` 出的是一整块预览：提示符、`eza` 文件列表、`git diff`、语法高亮、
+画廊批量渲染与生成期审计等核心 `hkw theme` 契约之外的高级参数，维护者可查 `./scripts/theme.sh --help`。
+
+`theme preview` 出的是一整块预览：提示符、`eza` 文件列表、`git diff`、语法高亮、
 ERROR/WARN 自动标色全在一张图里。它用 24 位真彩色画，**跟你当前用的是哪套主题无关** ——
 所以挑主题不用先换一遍，截图也不用换七次肤。
 
-`--audit` 查的是眼睛查不出的东西：正文槽是否到 4.5:1、强调槽是否到 6:1、暗字槽（提示符右栏与自动补全）是否到 3:1，以及 `normal` 与 `bright` 到底有没有分开。社区色板在生成时就按这套约束归一化，只改明度，不动色相。
+高级审计查的是眼睛查不出的东西：正文槽是否到 4.5:1、强调槽是否到 6:1、暗字槽（提示符右栏与自动补全）是否到 3:1，以及 `normal` 与 `bright` 到底有没有分开。社区色板在生成时就按这套约束归一化，只改明度，不动色相。
 
 切一次，下面这些**同时**变成同一套色：
 
@@ -330,7 +323,7 @@ ERROR/WARN 自动标色全在一张图里。它用 24 位真彩色画，**跟你
 |---|---|
 | **iTerm2** | Dynamic Profile（保存即生效，无需重启）+ 字体 |
 | **Ghostty** | 主题文件 + `theme=` 行 + 字体（含 `font-style`） |
-| **Warp** | 同名同色主题，`./scripts/theme.sh` 直接切（改 `~/.warp/settings.toml`，Warp 里没变就重启它） |
+| **Warp** | 同名同色主题，`./bin/hkw theme apply <主题>` 直接切（改 `~/.warp/settings.toml`，Warp 里没变就重启它） |
 | **macOS 自带终端** | 生成 Profile 写进 `com.apple.Terminal` 并设为默认，含 16 色 + 字体 + 透明度 |
 | **bat** | `cat` 的语法高亮 |
 | **fzf** | `Ctrl+T` 弹窗配色 |
@@ -353,14 +346,14 @@ MapleMono-NF-CN-Regular|Maple Mono NF CN||SIL OFL-1.1，免费可商用，自带
 JetBrainsMono-Regular|JetBrains Mono||Apache-2.0，兜底
 ```
 
-**本套装不分发任何字体文件。** Operator Mono 这类商业字体（约 $199）你自己买过、装在本机上，这里就自动用上；没有的人自动落到 Maple Mono NF CN。想换别的字体，在表最上面加一行，重跑 `./scripts/theme.sh` 即可。
+**本套装不分发任何字体文件。** Operator Mono 这类商业字体（约 $199）你自己买过、装在本机上，这里就自动用上；没有的人自动落到 Maple Mono NF CN。想换别的字体，在表最上面加一行，重跑 `./bin/hkw theme apply <主题>` 即可。
 
-> 为什么要探测而不是写死一个名字：字体名写错时 iTerm2 和 Ghostty 都是**静默回退到系统字体**，不报错。`./scripts/doctor.sh` 第 2 节会告诉你最终用的是哪套、以及 Profile 里写的名字能不能被解析到。
+> 为什么要探测而不是写死一个名字：字体名写错时 iTerm2 和 Ghostty 都是**静默回退到系统字体**，不报错。`./bin/hkw doctor` 第 2 节会告诉你最终用的是哪套、以及 Profile 里写的名字能不能被解析到。
 > 另：两个 App 取名口径不同——iTerm2 要 PostScript 名（`OperatorMono-Book`），Ghostty 要 family 名（`Operator Mono`）+ `font-style`。表里两列都存着，别互相抄。
 
 ### 跟随系统深浅色自动切 <sub>（专业版 · 默认关）</sub>
 
-跟随系统**默认关闭**，只在专业版提供；免费版没有这个命令。手动 `./scripts/theme.sh <主题>` 会钉住该主题；若当时开着跟随，会自动关掉，避免「配了黑色被系统浅色顶回白色」。开启方式、配对参数与原理见专业版 SKILL 与 `./scripts/theme.sh --help`。
+跟随系统**默认关闭**，只在专业版提供；免费版没有这个能力。用 `./bin/hkw theme auto` 开启默认明暗配对，`./bin/hkw theme auto <暗色> <亮色>` 自定义配对，`./bin/hkw theme auto off` 关闭。手动 `./bin/hkw theme apply <主题>` 会钉住该主题并自动关闭跟随，避免「配了黑色被系统浅色顶回白色」。
 
 ### 加自己的主题
 
@@ -384,8 +377,8 @@ PALETTES = {
 `--audit` 新增：diff 明度（新增 vs 删除）、红绿色盲分离度、语法角色、语义表面、中性梯、签名 accent、Cursor Guide。
 
 ```bash
-./scripts/theme.sh ember --p3     # 切 Display P3 广色域
-./scripts/theme.sh ember          # 回 sRGB
+./bin/hkw theme apply ember --p3  # 切 Display P3 广色域
+./bin/hkw theme apply ember       # 回 sRGB
 ```
 
 P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
@@ -399,9 +392,9 @@ P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
 ### 项目工作区：一眼分清哪个 tab 在跑什么
 
 ```bash
-./scripts/workspace.sh add ~/code/我的项目      # 登记
-./scripts/workspace.sh                          # 看已登记的
-./scripts/workspace.sh remove 我的项目          # 取消
+./bin/hkw workspace add ~/code/我的项目      # 登记
+./bin/hkw workspace list                     # 看已登记的
+./bin/hkw workspace rm 我的项目              # 取消
 ```
 
 登记之后，`cd` 进那个目录，**标签页自己变色**，窗口右上角还印着项目名。
@@ -410,15 +403,15 @@ P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
 换肤时这些变体自动跟着重出，不用重新登记。每个变体只覆盖 3 个标识键，其余全继承主题。
 
 > 原理是 iTerm2 的 Automatic Profile Switching。⚠️ 需要两个前提：
-> ① 装了 Shell Integration（`install.sh` 会装，APS 靠它上报路径）；
-> ② iTerm2 的自动切换总开关已开——`./scripts/workspace.sh` 会替你检查并给出开启命令。
+> ① 装了 Shell Integration（`hkw install` 会装，APS 靠它上报路径）；
+> ② iTerm2 的自动切换总开关已开——`./bin/hkw workspace` 会替你检查并给出开启命令。
 
 
 ### 色板推导器：给一个色，算出一整套
 
 ```bash
-./scripts/palette.sh --from "#e08a5f" --name 我的主题 --preset 编辑
-./scripts/palette.sh --from "#1a73e8" --name 财经白 --light --preset 数据
+./bin/hkw palette --from "#e08a5f" --name 我的主题 --preset 编辑
+./bin/hkw palette --from "#1a73e8" --name 财经白 --light --preset 数据
 ```
 
 它不是调色工具，是把**四套品牌主题背后那套方法**固化成了代码：色相取自你的品牌色，
@@ -434,10 +427,10 @@ P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
 ### 体检 + 自动修
 
 ```bash
-./scripts/doctor.sh              # 纯只读；第 0 节＝状态机仪表盘
-./scripts/doctor.sh --status     # 只看仪表盘：主题 / 跟随 / Node / 语义 / Ghostty 重载
-./scripts/doctor.sh --fix        # 逐项问你要不要修（每项先说清楚要跑什么命令）
-./scripts/doctor.sh --profile    # 只做 shell 语法检查，不执行配置
+./bin/hkw doctor              # 纯只读；第 0 节＝状态机仪表盘
+./bin/hkw doctor --status     # 只看仪表盘：主题 / 跟随 / Node / 语义 / Ghostty 重载
+./bin/hkw doctor --fix        # 逐项问你要不要修（每项先说清楚要跑什么命令）
+./bin/hkw doctor --profile    # 只做 shell 语法检查，不执行配置
 ```
 
 体检覆盖：CLI 工具是否齐、字体**是否真的能被解析到**（写错名字时 iTerm2 会静默回退，肉眼看不出来）、Dynamic Profile 是否合法与 Guid 是否冲突、GUI 设置、**全生态配色是否真的一致**、`.zshrc` 加载顺序、Node 管理器冲突。`--profile` 只运行 `zsh -n` 做静态语法检查；默认体检和 profiling 都不执行 shell 启动配置。
@@ -447,26 +440,26 @@ P3 只覆盖 **iTerm2 + Ghostty**。Warp / VS Code / Terminal.app 仍是 sRGB。
 ### 更新
 
 ```bash
-./scripts/update.sh --check   # 有没有新版本？这次更了什么？（不动任何东西）
-./scripts/update.sh           # 拉更新 → 重新生成主题 → 重新部署当前主题
+./bin/hkw update --check   # 有没有新版本？这次更了什么？（不动任何东西）
+./bin/hkw update           # 拉更新 → 重新生成主题 → 重新部署当前主题
 ```
 
 ### 换机迁移
 
 ```bash
-./scripts/sync.sh             # 这台机器的配置和仓库还一致吗（只读）
-./scripts/sync.sh --pull      # 重新部署生成文件；保留自定义 starship.toml
-./scripts/sync.sh --export    # 打个包带去第二台机器
+./bin/hkw sync             # 这台机器的配置和仓库还一致吗（只读）
+./bin/hkw sync --pull      # 重新部署生成文件；保留自定义 starship.toml
+./bin/hkw sync --export    # 打个包带去第二台机器
 ```
 
 ### 卸载
 
 ```bash
-./scripts/uninstall.sh --dry-run   # 先看它打算删什么
-./scripts/uninstall.sh             # 逐项确认后还原
+./bin/hkw uninstall --dry-run   # 先看它打算删什么
+./bin/hkw uninstall             # 逐项确认后还原
 ```
 
-**`uninstall.sh` 的四条底线**（和 `install.sh` 是一对）：
+**`hkw uninstall` 的四条底线**（和 `hkw install` 是一对）：
 
 1. 只删本套装自己装的东西。Homebrew 本体、oh-my-zsh、你的 `~/.zshrc.local`、你自己的 git/ssh 配置，一律不碰（除非你显式勾）。
 2. `~/.zshrc` 从备份**还原**，不是删掉了事；找不到备份就明说，不假装成功。
@@ -509,9 +502,9 @@ Triggers 解决「愿不愿意看」；语义层解决「少操作几步」—�
 四击（quad-click）按 Smart Selection 选中整段。Semantic History 设为 `best editor`。
 
 ```bash
-./scripts/theme.sh <当前主题>    # 升级后重部署
+./bin/hkw theme apply <当前主题>    # 升级后重部署
 # 然后 Cmd+T 新开 tab —— Smart Selection 只对新会话生效
-./scripts/doctor.sh --status     # semantic 行应显示产品规则 + SH=best editor
+./bin/hkw doctor --status     # semantic 行应显示产品规则 + SH=best editor
 ```
 
 文档站深链（可分享）：[语义交互层](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/semantic.html)
@@ -524,7 +517,7 @@ Triggers 解决「愿不愿意看」；语义层解决「少操作几步」—�
 
 ### Ghostty / Warp / cmux / Tabby / 自带终端的差异
 
-上图两侧是同一台机器上的 iTerm2 与 Ghostty，跑的是同一条 `./scripts/theme.sh`。配色、字体、毛玻璃、光标形态逐项对齐——唯一差别在标题栏，那是两个 App 自己的外壳。
+上图两侧是同一台机器上的 iTerm2 与 Ghostty，跑的是同一条 `./bin/hkw theme apply <主题>`。配色、字体、毛玻璃、光标形态逐项对齐——唯一差别在标题栏，那是两个 App 自己的外壳。
 
 三点结构差异值得记（完整踩坑见 `references/terminals.md`〔付费〕）：
 
@@ -552,7 +545,7 @@ open -e ~/.zshrc.local
 
 **原因**：国内网络连不上 GitHub 的下载源，跟这套配置本身无关。三选一，从上往下试：
 
-1. **重跑时加 `CN=1`**（推荐）：`CN=1 ./scripts/install.sh`
+1. **重跑时加 `CN=1`**（推荐）：`CN=1 ./bin/hkw install`
 2. **只想手动修 Homebrew**：
    ```bash
    export HOMEBREW_API_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
@@ -567,8 +560,8 @@ open -e ~/.zshrc.local
 <details>
 <summary><b><code>ls</code> 的图标变成 <code>?</code> 方块 / 字体不对</b></summary>
 
-图标字体没装上，国内网络常见。重跑 `CN=1 ./scripts/install.sh` 即可补上。
-跑 `./scripts/doctor.sh` 第 2 节会告诉你 Profile 里写的字体名能不能被解析到——**装了不等于上屏**，字体名写错时 iTerm2 是静默回退的。
+图标字体没装上，国内网络常见。重跑 `CN=1 ./bin/hkw install` 即可补上。
+跑 `./bin/hkw doctor` 第 2 节会告诉你 Profile 里写的字体名能不能被解析到——**装了不等于上屏**，字体名写错时 iTerm2 是静默回退的。
 </details>
 
 <details>
@@ -577,11 +570,11 @@ open -e ~/.zshrc.local
 语义交互层随 Profile 交付，但有四条常见漏点：
 
 1. **换肤后没新开 tab** —— Smart Selection 只对新会话生效，按 `Cmd+T`
-2. **升级后没重部署** —— `./scripts/theme.sh <当前主题>`，再新开 tab
-3. **Cmd-click 被关了** —— `./scripts/doctor.sh` 会查 `CommandSelection`；或跑 `./scripts/setup-gui.sh`（需在 iTerm2 外执行）
+2. **升级后没重部署** —— `./bin/hkw theme apply <当前主题>`，再新开 tab
+3. **Cmd-click 被关了** —— `./bin/hkw doctor` 会查 `CommandSelection`；或跑 `./scripts/setup-gui.sh`（需在 iTerm2 外执行）
 4. **本机没装编辑器** —— Semantic History = `best editor`，至少装 VS Code / Cursor 之一
 
-先看 `./scripts/doctor.sh --status` 的 `semantic` 行。详解：[语义交互层](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/semantic.html)
+先看 `./bin/hkw doctor --status` 的 `semantic` 行。详解：[语义交互层](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/semantic.html)
 </details>
 
 <details>
@@ -617,7 +610,7 @@ bat --color=always ~/.zshrc | head -40   # ✅ 或者强制开色
 在 Ghostty 窗口里按   Cmd + Shift + ,
 ```
 
-还不变就 `Cmd + Q` 完全退出 Ghostty 再打开。`./scripts/theme.sh` 换肤后也会提示这一句。
+还不变就 `Cmd + Q` 完全退出 Ghostty 再打开。`./bin/hkw theme apply <主题>` 换肤后也会提示这一句。
 </details>
 
 <details>
@@ -632,9 +625,9 @@ bat --color=always ~/.zshrc | head -40   # ✅ 或者强制开色
 全线默认英文。优先级：`--lang zh` > `HKW_LANG=zh` > `~/.config/hekouwang-terminal/lang` > 英文。
 
 ```bash
-./scripts/install.sh --lang zh      # 切中文并记住
-HKW_LANG=zh ./scripts/theme.sh      # 只让这一条命令说中文
-./scripts/doctor.sh --lang en       # 切回英文
+./bin/hkw install --lang zh      # 切中文并记住
+HKW_LANG=zh ./bin/hkw theme list      # 只让这一条命令说中文
+./bin/hkw doctor --lang en       # 切回英文
 ```
 
 `.zshrc` 模板也分两种语言（`config/zshrc.template` / `.zh`），
@@ -644,17 +637,17 @@ HKW_LANG=zh ./scripts/theme.sh      # 只让这一条命令说中文
 <details>
 <summary><b>我原来的终端配置会丢吗</b></summary>
 
-不会。`install.sh` 覆盖 `~/.zshrc` 前会备份进 `~/.hekouwang-terminal-backups/`。
-但更好的做法是先跑 `./scripts/migrate.sh`——它把你的 alias/PATH/环境变量搬进 `~/.zshrc.local` 而不是覆盖掉。
+不会。`hkw install` 覆盖 `~/.zshrc` 前会备份进 `~/.hekouwang-terminal-backups/`。
+但更好的做法是先跑 `./bin/hkw migrate`——它把你的 alias/PATH/环境变量搬进 `~/.zshrc.local` 而不是覆盖掉。
 </details>
 
 ---
 
 ## 十三、参考
 
-### 作为 Claude Code Skill 使用
+### 可选：作为 Claude Code Skill 使用
 
-专业版包里带 `SKILL.md`（中文 Agent 短协议；打包时并入 `edition/SKILL.paid-section.md`），把这个目录变成 Claude Code Skill：
+你可以跳过本节，始终直接使用 `./bin/hkw`。专业版包另带 `SKILL.md`（中文 Agent 短协议；打包时并入 `edition/SKILL.paid-section.md`），把这个目录变成 Claude Code Skill：
 
 ```bash
 cp -r hekouwang-terminal-skill ~/.claude/skills/hekouwang-terminal-skill

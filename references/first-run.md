@@ -1,16 +1,16 @@
 # First run, and a doctor you can read
 
-Free build: nothing to configure. `install.sh` already did it; this page is how to read it.
+Lite: nothing to configure and no Agent required. `./bin/hkw install` already did it; this page is how to read the result.
 
 ## The first window is already finished
 
-`install.sh` deploys the theme and ecosystem colors (step 7, via `theme.sh`), writes `~/.zshrc` (step 10), then runs `doctor.sh` itself (step 15). Open a new iTerm2 window: prompt, palette, icons and `ls` colors are live.
+`./bin/hkw install` deploys the theme and ecosystem colors, writes `~/.zshrc`, then runs doctor itself. Open a new iTerm2 window: prompt, palette, icons and `ls` colors are live.
 
 Pitfall: a window opened before install keeps the old shell. Open a new one; never re-run install over an existing `~/.zshrc`.
 
 ## Read `--status` as a key/value dashboard
 
-Read-only; run it when something looks off: `./scripts/doctor.sh --status`
+Read-only; run it when something looks off: `./bin/hkw doctor --status`
 
 ```
 theme      ember (pinned)
@@ -29,10 +29,10 @@ Pitfall: `--status` exits after the dashboard, so `--status --profile` silently 
 
 ## `--profile` checks shell syntax without execution
 
-Run `./scripts/doctor.sh --profile` for a static `zsh -n` syntax check of `~/.zshrc`. It does not source the file, run plugins, measure runtime, or execute side-effecting lines.
+Run `./bin/hkw doctor --profile` for a static `zsh -n` syntax check of `~/.zshrc`. It does not source the file, run plugins, measure runtime, or execute side-effecting lines.
 
 ## Acceptance in three commands
 
-- `./scripts/doctor.sh --status` — no `— (not deployed)` left.
-- `./scripts/doctor.sh --profile` — shell syntax passes without executing the configuration.
-- `./scripts/theme.sh --preview ember` — a full fake terminal renders. Pitfall: the name must be a `--list` slug, and preview never switches the theme.
+- `./bin/hkw doctor --status` — no `— (not deployed)` left.
+- `./bin/hkw doctor --profile` — shell syntax passes without executing the configuration.
+- `./bin/hkw theme preview ember` — a full fake terminal renders. Pitfall: the name must be a `theme list` slug, and preview never switches the theme.

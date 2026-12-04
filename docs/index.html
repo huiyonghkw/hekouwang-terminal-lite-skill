@@ -8,8 +8,8 @@ if(q!=='zh'&&q!=='en')q=null;var s=q;if(!s)try{s=localStorage.getItem(K)}catch(e
 if(s!=='zh'&&s!=='en')s=/^zh/i.test(navigator.language||'')?'zh':'en';
 document.documentElement.classList.toggle('lang-zh',s==='zh');
 document.documentElement.lang=s==='zh'?'zh-CN':'en';
-var titles={zh:'会勇禾口王·终端工作台 —— AI 时代的终端，值得重新配一次',en:'Hekouwang Terminal — your terminal, rebuilt for AI'};
-var descriptions={zh:'免费版配好的 iTerm2；专业版：ERROR 自动标红、场景一条命令、换机拷目录就还原。',en:'Free: a complete iTerm2 setup. Pro: ERROR auto-highlights, one-command scenes, copy-folder restore.'};
+var titles={zh:'会勇禾口王·终端工作台 —— 一份色板，统一终端和命令行工具链',en:'Hekouwang Terminal — one palette for your terminal and CLI tools'};
+var descriptions={zh:'macOS 终端主题生成与配置管理工具：Lite 配好 iTerm2，Pro 让多个终端与 CLI 工具链共享一份色板。',en:'A macOS terminal theme generator and configuration manager: Lite configures iTerm2; Pro unifies terminals and CLI tools around one palette.'};
 document.title=titles[s];
 document.addEventListener('DOMContentLoaded',function(){
   function meta(lang){document.title=titles[lang];var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',descriptions[lang])}
@@ -21,16 +21,16 @@ document.addEventListener('DOMContentLoaded',function(){
 if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>会勇禾口王·终端工作台 —— AI 时代的终端，值得重新配一次</title>
-<meta name="description" content="免费版配好的 iTerm2；专业版：ERROR 自动标红、场景一条命令、换机拷目录就还原。">
+<title>会勇禾口王·终端工作台 —— 一份色板，统一终端和命令行工具链</title>
+<meta name="description" content="macOS 终端主题生成与配置管理工具：Lite 配好 iTerm2，Pro 让多个终端与 CLI 工具链共享一份色板。">
 <link rel="canonical" href="https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/">
 <link rel="alternate" type="application/atom+xml" title="更新日志" href="feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="会勇禾口王·终端工作台">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/">
-<meta property="og:title" content="会勇禾口王·终端工作台 —— AI 时代的终端，值得重新配一次">
-<meta property="og:description" content="日志自动分色、录屏一条命令、换机拷目录。AI 还能直接调用这份 Skill。">
+<meta property="og:title" content="会勇禾口王·终端工作台 —— 一份色板，统一终端和命令行工具链">
+<meta property="og:description" content="macOS 终端主题生成与配置管理工具：一份色板统一多个终端与 CLI 工具链，预览、审计与回滚保障每次改动。">
 <meta property="og:image" content="https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
@@ -39,7 +39,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <meta name="theme-color" content="#070605">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/tw.css">
-<link rel="stylesheet" href="assets/site.css?v=3.3.6">
+<link rel="stylesheet" href="assets/site.css?v=3.4.0">
 <link rel="stylesheet" href="assets/t-live.css">
 <script type="application/ld+json">
 {
@@ -47,7 +47,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
   "@type": "Product",
   "name": "会勇禾口王·终端工作台",
   "alternateName": "Hekouwang Terminal",
-  "description": "AI 时代的终端工作台：ERROR 自动标红、场景一条命令、换机拷目录就还原。AI 能直接调用。",
+  "description": "Hekouwang Terminal 是 macOS 终端主题生成与配置管理工具：一份色板统一多个终端与 CLI 工具链，可选 Agent Skill 也能调用。",
   "image": "https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/images/og-cover.png",
   "brand": { "@type": "Brand", "name": "会勇禾口王·终端工作台", "alternateName": "Hekouwang Terminal" },
   "offers": [
@@ -114,14 +114,14 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
     <div class="ambient-orb ambient-orb--b" aria-hidden="true"></div>
 
     <div class="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 pt-24 pb-8 text-center md:px-8 md:pt-28 md:pb-12">
-      <p class="inline-block rounded-full border border-ember-500/30 bg-ember-500/10 px-3 py-1 font-mono text-[0.7rem] tracking-wide text-ember-300 uppercase"><span class="en">Claude Code · Cursor · AI agents</span><span class="zh">Claude Code · Cursor · AI 编程</span></p>
+      <p class="inline-block rounded-full border border-ember-500/30 bg-ember-500/10 px-3 py-1 font-mono text-[0.7rem] tracking-wide text-ember-300 uppercase"><span class="en">macOS · terminals + CLI tool chain</span><span class="zh">macOS · 终端 + CLI 工具链</span></p>
       <h1 class="hero-headline mt-5 font-display text-[clamp(2.4rem,6.5vw,4.8rem)] font-extrabold leading-[1.05] tracking-tight text-ash-100">
-        <span class="en">Your terminal,<br>rebuilt for AI.</span>
-        <span class="zh">AI 时代的终端<br>值得重新配一次</span>
+        <span class="en">One palette.<br>Every terminal and CLI tool.</span>
+        <span class="zh">一份色板<br>统一终端和命令行工具链</span>
       </h1>
       <p class="mt-6 max-w-2xl text-[clamp(1.05rem,2vw,1.3rem)] leading-relaxed text-ash-300">
-        <span class="en">Four Agent tabs look identical? ERROR drowned in logs? Settings lost on new machine? This Skill fixes all three — and the AI can run it too.</span>
-        <span class="zh">四个 Agent 标签长得一样？ERROR 淹没在日志里？换台电脑又要从头配？这份 Skill 一并解决——而且 AI 能直接调用。</span>
+        <span class="en">Hekouwang Terminal generates and manages terminal themes on macOS. Run <code>./bin/hkw</code> directly — no Agent required. Previews, visual audits and rollback keep every change under control.</span>
+        <span class="zh">Hekouwang Terminal 是 macOS 终端主题生成与配置管理工具。直接运行 <code>./bin/hkw</code>，无需 Agent；预览、视觉审计与回滚让每次改动可控。</span>
       </p>
       <div class="mt-10 flex flex-wrap justify-center gap-4">
         <a href="guide/install.html" class="btn-mag btn-mag--solid inline-flex items-center rounded-full bg-ash-100 px-7 py-3.5 text-[0.95rem] font-semibold text-ink-950 hover:bg-white">
@@ -148,18 +148,28 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <span class="tl-p">❯</span><span class="tl-cur">▍</span>
 <span class="tl-err">[ERROR] exit 1</span>   <span class="tl-warn">[WARN] retry 2/5</span>   <span class="tl-ok">[SUCCESS] done</span></pre>
       </div>
-      <div class="t-live-dots" data-tlive-switcher data-auto aria-label="Theme preview">
-        <button class="t-dot" data-theme="catppuccin-mocha" data-display="Catppuccin Mocha" aria-label="切换到 Catppuccin Mocha"></button>
-        <button class="t-dot" data-theme="tokyo-night" data-display="Tokyo Night" aria-label="切换到 Tokyo Night"></button>
-        <button class="t-dot" data-theme="gruvbox-dark" data-display="Gruvbox Dark" aria-label="切换到 Gruvbox Dark"></button>
-        <button class="t-dot is-active" data-theme="ember" data-display="Ember 暖烬" aria-label="切换到 Ember 暖烬"></button>
-        <button class="t-dot" data-theme="voltage" data-display="Voltage 霓虹电压" aria-label="切换到 Voltage 霓虹电压 · 专业版"></button>
-        <button class="t-dot" data-theme="parchment" data-display="Parchment 暖纸" aria-label="切换到 Parchment 暖纸 · 专业版"></button>
-        <button class="t-dot" data-theme="ledger" data-display="Ledger 账簿" aria-label="切换到 Ledger 账簿 · 专业版"></button>
+      <div class="t-live-dots" data-tlive-switcher data-auto role="group" aria-label="主题预览 / Theme preview">
+        <span class="t-live-now">
+          <i data-tlive-swatch aria-hidden="true"></i>
+          <span data-tlive-current>Ember 暖烬</span>
+          <small data-tlive-tier>PRO</small>
+        </span>
+        <div class="t-live-dot-list">
+          <button type="button" class="t-dot" data-theme="catppuccin-mocha" data-display="Catppuccin Mocha" data-tier="FREE" aria-label="切换到 Catppuccin Mocha" aria-pressed="false"></button>
+          <button type="button" class="t-dot" data-theme="tokyo-night" data-display="Tokyo Night" data-tier="FREE" aria-label="切换到 Tokyo Night" aria-pressed="false"></button>
+          <button type="button" class="t-dot" data-theme="gruvbox-dark" data-display="Gruvbox Dark" data-tier="FREE" aria-label="切换到 Gruvbox Dark" aria-pressed="false"></button>
+          <button type="button" class="t-dot is-active" data-theme="ember" data-display="Ember 暖烬" data-tier="PRO" aria-label="切换到 Ember 暖烬" aria-pressed="true"></button>
+          <button type="button" class="t-dot" data-theme="voltage" data-display="Voltage 霓虹电压" data-tier="PRO" aria-label="切换到 Voltage 霓虹电压 · 专业版" aria-pressed="false"></button>
+          <button type="button" class="t-dot" data-theme="parchment" data-display="Parchment 暖纸" data-tier="PRO" aria-label="切换到 Parchment 暖纸 · 专业版" aria-pressed="false"></button>
+          <button type="button" class="t-dot" data-theme="ledger" data-display="Ledger 账簿" data-tier="PRO" aria-label="切换到 Ledger 账簿 · 专业版" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="t-live-auto" data-tlive-toggle aria-pressed="true" aria-label="暂停或继续自动巡展 / Pause or resume theme tour" title="暂停 / 继续 · Pause / resume">
+          <span class="t-live-auto-icon" aria-hidden="true"></span>
+        </button>
       </div>
       <figcaption class="mt-3 text-center font-mono text-[0.68rem] tracking-wide text-ash-500">
-        <span class="en">7 factory themes · 3 free · 4 pro — click a dot or let it dress itself</span>
-        <span class="zh">7 套出厂主题 · 3 免费 · 4 专业 —— 点圆点或等它自己换装</span>
+        <span class="en">7 themes · 3 free · 4 Pro · pick a swatch to preview</span>
+        <span class="zh">7 套主题 · 3 免费 · 4 专业 · 点圆点试穿</span>
       </figcaption>
     </figure>
   </section>
@@ -257,7 +267,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
           aria-label="scene.sh: daily, focus, present, record, remote">
         </video>
       </figure>
-      <p class="mt-4 text-center font-mono text-xs text-ash-500">scene.sh apply daily | focus | present | record | remote</p>
+      <p class="mt-4 text-center font-mono text-xs text-ash-500">./bin/hkw scene apply daily | focus | present | record | remote</p>
     </div>
   </section>
 
@@ -281,7 +291,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
           <span class="ml-3 font-mono text-[0.65rem] text-ash-500">zsh</span>
         </div>
 <pre class="sc bg-ink-900/50 px-5 py-5 text-[0.82rem] leading-relaxed"><span class="c"># 登记一次</span>
-<span class="p">$</span> <span class="o">./scripts/workspace.sh</span> add ~/code/某项目
+<span class="p">$</span> <span class="o">./bin/hkw workspace</span> add ~/code/某项目
 
 <span class="c"># 之后 cd 进去：tab 自动变色 + 印上项目名</span>
 <span class="p">$</span> <span class="o">cd</span> ~/code/某项目</pre>
@@ -289,7 +299,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <figure class="mx-auto mt-10 max-w-3xl overflow-hidden rounded-lg border border-ash-100/10 shadow-panel">
         <img src="images/40-workspace.webp" alt="三个项目三个标签色点：每个 tab 按所在项目自动变色并印上项目名" class="block w-full" loading="lazy">
       </figure>
-      <p class="mt-6 text-center font-mono text-xs text-ember-400"><span class="en">workspace.sh · Pro build</span><span class="zh">workspace.sh · 专业版</span></p>
+      <p class="mt-6 text-center font-mono text-xs text-ember-400"><span class="en">hkw workspace · Pro build</span><span class="zh">workspace.sh · 专业版</span></p>
     </div>
   </section>
 
@@ -306,17 +316,17 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
   <a class="pill" href="pricing.html#stories">
     <div class="t"><span class="en">Screen recording / presenting / recording a course</span><span class="zh">录屏 / 投屏 / 录课</span> <span class="tag tag-paid"><span class="en">Pro</span><span class="zh">专业版</span></span></div>
     <div class="d"><span class="en">Window, font size, hidden paths — switched as one frame.</span><span class="zh">窗口、字号、藏路径，一次调好整个画面。</span></div>
-    <div class="d"><code>./scripts/scene.sh apply record|present</code></div>
+    <div class="d"><code>./bin/hkw scene apply record|present</code></div>
   </a>
   <a class="pill" href="#workspace">
     <div class="t"><span class="en">Several projects open at once</span><span class="zh">同时开好几个项目</span> <span class="tag tag-paid"><span class="en">Pro</span><span class="zh">专业版</span></span></div>
     <div class="d"><span class="en">Register once; <code>cd</code> in and the tab colors itself.</span><span class="zh">登记一次，<code>cd</code> 进项目 tab 自动变色。</span></div>
-    <div class="d"><code>./scripts/workspace.sh add &lt;path&gt;</code></div>
+    <div class="d"><code>./bin/hkw workspace add &lt;path&gt;</code></div>
   </a>
   <a class="pill" href="guide/semantic.html">
     <div class="t"><span class="en">Heavy AI use (Claude Code / Cursor, many sessions)</span><span class="zh">AI 重度用户（Claude Code / Cursor 多会话）</span></div>
-    <div class="d"><span class="en">The Skill picks scripts; Cmd-click opens path:line.</span><span class="zh">Skill 替你挑脚本；Cmd-click 直达路径:行号。</span></div>
-    <div class="d"><span class="en">Semantic layer · free</span><span class="zh">语义层 · 免费版可用</span></div>
+    <div class="d"><span class="en">Cmd-click opens path:line; the optional Skill can also drive the CLI.</span><span class="zh">Cmd-click 直达路径:行号；也可选装 Skill，让 AI 调用同一套 CLI。</span></div>
+    <div class="d"><span class="en">Semantic layer · Lite included</span><span class="zh">语义层 · Lite 可用</span></div>
   </a>
 </div>
 <p class="muted"><span class="en">Scene engine and project workspaces are Pro. The free build still has doctor, theme switching, and the semantic layer.</span><span class="zh">场景引擎与项目工作区为专业版能力；免费版可用体检、换肤、语义层。</span></p>
@@ -345,10 +355,10 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
         </div>
 <pre class="sc bg-ink-900/50 px-5 py-5 text-[0.82rem] leading-relaxed"><span class="p">$</span> <span class="o">git clone</span> https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
 <span class="p">$</span> <span class="o">cd</span> hekouwang-terminal-lite-skill
-<span class="p">$</span> <span class="o">./scripts/install.sh</span> --dry-run   <span class="c"># 先预演</span>
-<span class="p">$</span> <span class="o">./scripts/install.sh</span></pre>
+<span class="p">$</span> <span class="o">./bin/hkw install</span> --dry-run   <span class="c"># 先预演</span>
+<span class="p">$</span> <span class="o">./bin/hkw install</span></pre>
       </div>
-      <p class="mt-4 font-mono text-xs text-ash-500"><span class="en">New machine? <code>./scripts/sync.sh --state-export</code> exports pinned state; <code>--state-import</code> restores it in one go.</span><span class="zh">换机？<code>./scripts/sync.sh --state-export</code> 导出钉住状态，新机 <code>--state-import</code> 一条还原</span></p>
+      <p class="mt-4 font-mono text-xs text-ash-500"><span class="en">New machine? <code>./bin/hkw sync --state-export</code> exports pinned state; <code>--state-import</code> restores it in one go.</span><span class="zh">换机？<code>./bin/hkw sync --state-export</code> 导出钉住状态，新机 <code>--state-import</code> 一条还原</span></p>
       <p class="mt-5 text-sm text-ash-500"><span class="en">macOS only · No fonts shipped · Detects what you have</span><span class="zh">仅 macOS · 不分发字体 · 探测本机字体</span></p>
     </div>
   </section>
@@ -366,10 +376,10 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
         </div>
       </div>
       <div class="footer-col"><span class="footer-k">TYPEFACE 字体</span><span>HKW Sans SC</span></div>
-      <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
+      <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-12</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -379,7 +389,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
   </div>
 </footer>
 
-<script defer src="assets/t-live.js"></script>
+<script defer src="assets/t-live.js?v=2.0.0"></script>
 <script src="assets/site.js?v=3.0.5"></script>
 </body>
 </html>

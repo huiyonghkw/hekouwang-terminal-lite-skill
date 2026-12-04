@@ -30,7 +30,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
     {
       "@type": "Question",
       "name": "升级会不会覆盖我现有的配置？",
-      "acceptedAnswer": { "@type": "Answer", "text": "不会。unlock.sh 把付费包解压覆盖进 lite 目录，先快照备份、失败自动回滚；~/.zshrc 先备份进 ~/.hekouwang-terminal-backups/，自定义 alias / PATH 由 migrate.sh 搬进 ~/.zshrc.local——接管而不是覆盖。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "不会。在 Lite 目录运行 ./bin/hkw pro install <专业版.zip>，安装前会快照备份、失败自动回滚；~/.zshrc 先备份进 ~/.hekouwang-terminal-backups/，自定义 alias / PATH 由 ./bin/hkw migrate 搬进 ~/.zshrc.local——接管而不是覆盖。" }
     },
     {
       "@type": "Question",
@@ -40,7 +40,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
     {
       "@type": "Question",
       "name": "SkillHub 按次怎么算？",
-      "acceptedAnswer": { "@type": "Answer", "text": "¥2.99/次，无免费次数，约 20 次 ≈ SkillPay 一年。只是偶尔要主题生成 / 光学处方时适合按次走。" }
+      "acceptedAnswer": { "@type": "Answer", "text": "¥2.99/次，无免费次数，约 20 次 ≈ SkillPay 一年。SkillHub 是同一产品的云端使用方式；只是偶尔要主题生成 / 光学处方时适合按次走，不是 Pro 本地全集。" }
     },
     {
       "@type": "Question",
@@ -120,20 +120,20 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
     <div class="relative mx-auto max-w-6xl px-5 md:px-8">
       <p class="font-mono text-xs tracking-[0.16em] text-ember-400 uppercase"><span class="en">pricing</span><span class="zh">定价</span></p>
       <h1 class="mt-3 max-w-2xl font-display text-4xl font-extrabold tracking-tight text-ash-100 md:text-5xl">
-        <span class="en">Free is complete.<br>Pro is the workbench.</span>
-        <span class="zh">免费版完整可用。<br>专业版才是工作台。</span>
+        <span class="en">One product.<br>Two local editions, plus cloud use.</span>
+        <span class="zh">一个产品。<br>两种本地版本，另有云端使用方式。</span>
       </h1>
       <p class="mt-5 max-w-xl text-ash-300 leading-relaxed">
-        <span class="en">Buy only on platforms. No WeChat zip as the main 3.0 path.</span>
-        <span class="zh">购买只走平台。3.0 不以微信发 zip 为主路径。</span>
+        <span class="en">Lite and Pro are local editions of Hekouwang Terminal. SkillHub provides cloud generation per call, not a third brand or the full local Pro edition. Buy only on platforms.</span>
+        <span class="zh">Lite 和 Pro 是 Hekouwang Terminal 的两种本地版本；SkillHub 提供同一产品的云端按次生成，不是第三个品牌，也不是 Pro 本地全集。购买只走平台。</span>
       </p>
-      <p class="mt-4 font-mono text-xs text-ash-500"><span class="zh">先免费装？跑 <code>./scripts/doctor.sh --status</code>，标 paid 的就是你缺的</span><span class="en">Install free first? Run <code>./scripts/doctor.sh --status</code> — whatever reads paid-only is what you are missing.</span></p>
+      <p class="mt-4 font-mono text-xs text-ash-500"><span class="zh">先免费装？跑 <code>./bin/hkw doctor --status</code>，标 Pro 的就是你缺的</span><span class="en">Install Lite first? Run <code>./bin/hkw doctor --status</code> — whatever reads Pro is what you are missing.</span></p>
 
       <div id="plans" class="mt-12 grid gap-4 lg:grid-cols-3">
         <div class="flex flex-col border border-ash-100/10 bg-ink-850/60 p-6 md:p-7">
           <p class="font-mono text-[0.65rem] tracking-[0.14em] text-ash-400 uppercase"><span class="en">Free · Lite</span><span class="zh">免费版 · Lite</span></p>
           <p class="mt-4 font-display text-4xl font-bold text-ash-100">¥0 <span class="text-base font-medium text-ash-500"><span class="en">forever</span><span class="zh">永久</span></span></p>
-          <p class="mt-3 flex-1 text-sm text-ash-400"><span class="en">Configured iTerm2 + basic Skill. MIT.</span><span class="zh">配好的 iTerm2 + 基础 Skill。MIT。</span></p>
+          <p class="mt-3 flex-1 text-sm text-ash-400"><span class="en">Configured iTerm2 with 3 community themes. Optional Agent Skill. MIT.</span><span class="zh">配好的 iTerm2 与 3 套社区主题，Agent Skill 可选。MIT。</span></p>
           <a href="guide/install.html" class="mt-8 inline-flex rounded-full bg-ash-100 px-4 py-2.5 text-center text-sm font-semibold text-ink-950 hover:bg-white"><span class="en">Install free →</span><span class="zh">安装免费版 →</span></a>
         </div>
         <div class="relative flex flex-col border border-ember-500/40 bg-gradient-to-b from-ember-500/15 to-ink-850/80 p-6 shadow-glow md:p-7">
@@ -146,7 +146,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
         <div class="flex flex-col border border-ash-100/10 bg-ink-850/60 p-6 md:p-7">
           <p class="font-mono text-[0.65rem] tracking-[0.14em] text-ash-400 uppercase">SkillHub</p>
           <p class="mt-4 font-display text-4xl font-bold text-ash-100">¥2.99 <span class="text-base font-medium text-ash-500"><span class="en">/ call</span><span class="zh">/ 次</span></span></p>
-          <p class="mt-3 flex-1 text-sm text-ash-400"><span class="en">Theme gen / optical Rx. ~20 calls ≈ one SkillPay year.</span><span class="zh">主题生成 / 光学处方。约 20 次 ≈ SkillPay 一年。</span></p>
+          <p class="mt-3 flex-1 text-sm text-ash-400"><span class="en">Cloud theme generation / optical Rx for the same product. Not the full local Pro edition.</span><span class="zh">同一产品的云端主题生成 / 光学处方，不是 Pro 本地全集。</span></p>
           <a href="https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex rounded-full border border-ember-400/35 bg-ember-500/10 px-4 py-2.5 text-center text-sm font-semibold text-ember-300 hover:bg-ember-500/20"><span class="en">Buy on SkillHub →</span><span class="zh">SkillHub 按次购买 →</span></a>
         </div>
       </div>
@@ -189,12 +189,12 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
             <tr>
               <td class="font-medium text-ash-100"><span class="en">Optical calibration</span><span class="zh">光学校准</span></td>
               <td class="n">—</td>
-              <td class="v"><span class="en">4 fonts × 3 densities · font.sh</span><span class="zh">4 字体档 × 3 密度 · font.sh</span></td>
+              <td class="v"><span class="en">4 fonts × 3 densities · hkw font</span><span class="zh">4 字体档 × 3 密度 · hkw font</span></td>
             </tr>
             <tr>
               <td class="font-medium text-ash-100"><span class="en">Scene engine</span><span class="zh">场景引擎</span></td>
               <td class="n">—</td>
-              <td class="v"><span class="en">5 scenes + privacy · scene.sh</span><span class="zh">5 场景 + 隐私 · scene.sh</span></td>
+              <td class="v"><span class="en">5 scenes + privacy · hkw scene</span><span class="zh">5 场景 + 隐私 · hkw scene</span></td>
             </tr>
             <tr>
               <td class="font-medium text-ash-100"><span class="en">Project workspaces</span><span class="zh">项目工作区</span></td>
@@ -209,12 +209,12 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
             <tr>
               <td class="font-medium text-ash-100"><span class="en">Follow system light/dark</span><span class="zh">跟随系统深浅色</span></td>
               <td class="n">—</td>
-              <td class="v">theme.sh --auto</td>
+              <td class="v"><span class="en">Pro capability</span><span class="zh">Pro 能力</span></td>
             </tr>
             <tr>
-              <td class="font-medium text-ash-100">Agent Skill</td>
-              <td class="y"><span class="en">compact protocol</span><span class="zh">精简协议</span></td>
-              <td class="v"><span class="en">full protocol + paid-section</span><span class="zh">完整协议 + paid-section</span></td>
+              <td class="font-medium text-ash-100"><span class="en">Optional Agent Skill</span><span class="zh">可选 Agent Skill</span></td>
+              <td class="y"><span class="en">Lite protocol; not required</span><span class="zh">Lite 协议；非必需</span></td>
+              <td class="v"><span class="en">Pro protocol + paid capability guidance; not required</span><span class="zh">Pro 协议 + 专业能力说明；非必需</span></td>
             </tr>
             <tr>
               <td class="font-medium text-ash-100"><span class="en">Reference docs</span><span class="zh">参考文档</span></td>
@@ -234,7 +234,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <dl class="mt-8 space-y-8">
         <div>
           <dt class="font-semibold text-ash-100"><span class="en">Will upgrading overwrite my existing config?</span><span class="zh">升级会不会覆盖我现有的配置？</span></dt>
-          <dd class="mt-2 text-sm leading-relaxed text-ash-400"><span class="en">No. <code>unlock.sh</code> unpacks the paid zip over the lite directory with a snapshot first — if a step fails it rolls back automatically. <code>~/.zshrc</code> is backed up to <code>~/.hekouwang-terminal-backups/</code>, and your own aliases / PATH are moved into <code>~/.zshrc.local</code> by <code>migrate.sh</code>. It takes over instead of overwriting.</span><span class="zh">不会。<code>unlock.sh</code> 把付费包解压覆盖进 lite 目录，先快照备份、失败自动回滚；<code>~/.zshrc</code> 先备份进 <code>~/.hekouwang-terminal-backups/</code>，自定义 alias / PATH 由 <code>migrate.sh</code> 搬进 <code>~/.zshrc.local</code>——接管而不是覆盖。</span></dd>
+          <dd class="mt-2 text-sm leading-relaxed text-ash-400"><span class="en">No. Run <code>./bin/hkw pro install &lt;pro.zip&gt;</code> in the Lite directory. It snapshots first and rolls back automatically on failure. <code>~/.zshrc</code> is backed up to <code>~/.hekouwang-terminal-backups/</code>, and <code>./bin/hkw migrate</code> moves your aliases / PATH into <code>~/.zshrc.local</code>. Use <code>./bin/hkw pro rollback</code> to undo a Pro upgrade.</span><span class="zh">不会。在 Lite 目录运行 <code>./bin/hkw pro install &lt;专业版.zip&gt;</code>，安装前先快照、失败自动回滚；<code>~/.zshrc</code> 先备份进 <code>~/.hekouwang-terminal-backups/</code>，自定义 alias / PATH 由 <code>./bin/hkw migrate</code> 搬进 <code>~/.zshrc.local</code>。需要撤销 Pro 升级时运行 <code>./bin/hkw pro rollback</code>。</span></dd>
         </div>
         <div>
           <dt class="font-semibold text-ash-100"><span class="en">What happens when the license expires?</span><span class="zh">到期后会怎样？</span></dt>
@@ -242,7 +242,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
         </div>
         <div>
           <dt class="font-semibold text-ash-100"><span class="en">How does SkillHub per-call billing work?</span><span class="zh">SkillHub 按次怎么算？</span></dt>
-          <dd class="mt-2 text-sm leading-relaxed text-ash-400"><span class="en">¥2.99 per call, no free calls. Roughly 20 calls ≈ one year of SkillPay. Use it when you only need theme generation / optical prescriptions occasionally.</span><span class="zh">¥2.99/次，无免费次数，约 20 次 ≈ SkillPay 一年。只是偶尔要主题生成 / 光学处方时适合按次走。</span></dd>
+          <dd class="mt-2 text-sm leading-relaxed text-ash-400"><span class="en">¥2.99 per call, no free calls. Roughly 20 calls ≈ one year of SkillPay. SkillHub is the same product's cloud usage mode for occasional theme generation / optical prescriptions, not the full local Pro edition.</span><span class="zh">¥2.99/次，无免费次数，约 20 次 ≈ SkillPay 一年。SkillHub 是同一产品的云端使用方式，适合偶尔生成主题 / 光学处方，不是 Pro 本地全集。</span></dd>
         </div>
         <div>
           <dt class="font-semibold text-ash-100"><span class="en">Trial or refunds?</span><span class="zh">有试用或退款吗？</span></dt>
@@ -271,17 +271,17 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
         <article class="border border-ash-100/10 bg-ink-850/40 p-6">
           <p class="font-display text-lg font-semibold text-ash-100"><span class="en">Ready to record?</span><span class="zh">录屏准备好了吗？</span></p>
           <p class="mt-2 text-sm text-ash-500"><span class="en">Manual window / font / path tweaks.</span><span class="zh">手动调窗口、字号、藏路径。</span></p>
-          <p class="mt-4 font-mono text-sm text-ember-300"><code>scene.sh apply record</code></p>
+          <p class="mt-4 font-mono text-sm text-ember-300"><code>./bin/hkw scene apply record</code></p>
         </article>
         <article class="border border-ash-100/10 bg-ink-850/40 p-6">
           <p class="font-display text-lg font-semibold text-ash-100"><span class="en">Ghostty still default-ugly?</span><span class="zh">换终端还要重配色？</span></p>
           <p class="mt-2 text-sm text-ash-500"><span class="en">Each app has its own theme file.</span><span class="zh">每个 App 各抄一份主题。</span></p>
-          <p class="mt-4 font-mono text-sm text-ember-300"><code>theme.sh</code></p>
+          <p class="mt-4 font-mono text-sm text-ember-300"><code>./bin/hkw theme apply ember</code></p>
         </article>
         <article class="border border-ash-100/10 bg-ink-850/40 p-6">
           <p class="font-display text-lg font-semibold text-ash-100"><span class="en">Which tab is which Agent?</span><span class="zh">哪个 tab 是哪个 Agent？</span></p>
           <p class="mt-2 text-sm text-ash-500"><span class="en">Identical tabs, no project cue.</span><span class="zh">标签长得一样，看不出项目。</span></p>
-          <p class="mt-4 font-mono text-sm text-ember-300"><code>workspace.sh</code></p>
+          <p class="mt-4 font-mono text-sm text-ember-300"><code>./bin/hkw workspace</code></p>
         </article>
       </div>
     </div>
@@ -330,7 +330,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

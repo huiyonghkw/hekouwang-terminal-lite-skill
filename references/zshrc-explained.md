@@ -158,7 +158,7 @@ alias gr="git merge "
 export HOMEBREW_AUTO_UPDATE_SECS=3600   # auto-update at most hourly (default: before every install)
 ```
 
-| Mirrors | Use `CN=1 ./scripts/install.sh` when needed. Mirror variables apply only to that install process and are never written into persistent shell configuration |
+| Mirrors | Use `CN=1 ./bin/hkw install` when needed. Mirror variables apply only to that install process and are never written into persistent shell configuration |
 
 ## Block 9 · Starship prompt
 
@@ -170,7 +170,7 @@ eval "$(starship init zsh)"
 |---|---|
 | What | A cross-shell prompt written in Rust, reading `~/.config/starship.toml`. This one is a two-line pure style: directory blue / git branch grey / duration yellow / `❯` purple (red on error, a green `❮` in vim mode) |
 | Relation to omz themes | Once starship takes the prompt, `ZSH_THEME` does nothing |
-| Config file | See `config/starship.toml` in this skill; `git_status` is deliberately `disabled = true` to keep it minimal |
+| Config file | See `config/starship.toml` in Hekouwang Terminal; `git_status` is deliberately `disabled = true` to keep it minimal |
 | Worth it | ★★★★★ Simpler than powerlevel10k and works across bash/zsh/fish |
 
 ## Block 10 · Language runtimes and tool PATHs
@@ -233,7 +233,7 @@ alias cat="bat --paging=never"   # highlighting + line numbers, no pager (keeps 
 export BAT_THEME="hekouwang-ember"
 ```
 
-> In this skill you never set `BAT_THEME` by hand: `install.sh` installs every theme and runs
+> In Hekouwang Terminal you never set `BAT_THEME` by hand: `./bin/hkw install` installs every theme and runs
 > `bat cache --build` once, and the ecosystem colors sourced by `.zshrc` set the variable, so
 > it follows every theme switch. ⚠️ bat indexes themes by the `name` field inside the file
 > rather than the filename, and **when it cannot find one it silently falls back to its own

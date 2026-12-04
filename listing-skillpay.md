@@ -8,17 +8,17 @@
 
 会勇禾口王 · 终端工作台
 
-## 商品描述（417 字，平台上限 500）
+## 商品描述（平台上限 500 字）
 
 ```text
-会勇禾口王·终端工作台是 macOS 终端观感与效率方案：把 iTerm2、Ghostty、Warp、Tabby、VS Code、bat、fzf、eza、delta、tmux 收束到同一色板，换一次主题全链一起变。专业版含 4 套品牌主题（含 2 亮色）、共 7 套；iTerm2、Ghostty、Terminal.app 覆盖 7/7，Warp、Tabby 5/7。支持多终端与全生态同色、光学校准、5 个场景、项目工作区、色板推导与跟随系统深浅色；换肤可 --plan 预览、--rollback 回滚，doctor 可体检。安装：先装免费版 Lite（3.0.5+），解压覆盖后运行 config/themes/_generate.py，再执行 ./scripts/theme.sh ember。¥14.9/季度，不自动续费，约 ¥59.6/年。适合多终端、投屏、录屏用户；不含后端、密钥与许可证校验，卸载可逐项确认并还原配置。
+会勇禾口王·终端工作台（Hekouwang Terminal）是 macOS 终端主题生成与配置管理工具：把 iTerm2、Ghostty、Warp、Tabby、VS Code、bat、fzf、eza、delta、tmux 收束到同一色板，换一次主题全链一起变。专业版含 4 套品牌主题（含 2 亮色）、共 7 套；iTerm2、Ghostty、Terminal.app 覆盖 7/7，Warp、Tabby 5/7。支持多终端与全生态同色、光学校准、5 个场景、项目工作区、色板推导与跟随系统深浅色；换肤可预览计划、回滚，doctor 可体检。安装：先装含 ./bin/hkw 的当前免费版 Lite，在 Lite 目录运行 ./bin/hkw pro install <专业版.zip>，再用 ./bin/hkw theme apply ember 换肤。¥14.9/季度，不自动续费，约 ¥59.6/年。适合多终端、投屏、录屏用户；不含后端、密钥与许可证校验，卸载可逐项确认并还原配置。
 ```
 
 ## 补充商品介绍（最多 4 条，3 文字 + 1 图片）
 
 平台弹窗规则：最多 4 条；文字每条 500 字；图片支持 PNG / JPG / WebP，单张不超过 5 MB。
 
-### 材料 1 · 文字（357 字）
+### 材料 1 · 文字（每条上限 500 字）
 
 ```text
 会勇禾口王·终端工作台解决的是一件事：让 iTerm2、Ghostty、Terminal.app、Warp、Tabby 与 VS Code、bat、fzf、eza、delta、tmux 共用同一份色板。免费版自带 3 套社区主题；专业版再加 ember、voltage、parchment、ledger 4 套品牌主题，合计 7 套。iTerm2、Ghostty、Terminal.app 覆盖 7/7，Warp、Tabby 覆盖 5/7。换一次主题，整条命令行工具链一起变，不会出现终端深色、编辑器旧配色、git diff 另一种绿的割裂感。换肤前可用 --plan 预览改动清单，不满意可 --rollback 回滚到上一份快照；doctor --status 逐项体检主题、字体、Node 管理器与生态配色。
@@ -32,16 +32,16 @@
 
 备选：`materials/skillpay/02-pricing-2880x2000.png`（三档价格同屏，611 KB）。只能占用一个图片位，优先首屏。
 
-### 材料 3 · 文字（242 字）
+### 材料 3 · 文字
 
 ```text
 专业版把「同一字号」升级成「跨终端同一观感」：按字体字格、中文两格宽与 compact / comfortable / present 三档密度，为 iTerm2、Ghostty 分别计算字号、行高与留白。5 个场景一键切换：日常、专注、投屏、录屏、远程；投屏与录屏会去掉透明与模糊、放大字号、隐藏家目录路径、关闭闪烁光标。项目工作区在 cd 进入目录时自动换色并印出项目名，几个 Agent 标签同时跑也不会认错。还能跟随 macOS 深浅色自动切换。所有改动先计划后执行，可回滚。
 ```
 
-### 材料 4 · 文字（273 字）
+### 材料 4 · 文字
 
 ```text
-安装：先装免费版 Lite 3.0.5 或更新版本，再把专业版压缩包解压覆盖到 Lite 目录，运行 config/themes/_generate.py 重新生成主题，最后执行 ./scripts/theme.sh ember。授权为按季度订阅，¥14.9/季度，不自动续费，约 ¥59.6/年；授权期内可获取版本更新与 GitHub Issues 答疑。包内不含后端服务、密钥或本地许可证校验。卸载为交互式逐项确认，可还原 .zshrc、starship.toml 与 Ghostty 配置。不适合只想要一张静态配色、或不需要终端工具链的人。
+安装：先装含 ./bin/hkw 的当前免费版 Lite，在 Lite 目录运行 ./bin/hkw pro install <专业版.zip>；命令会校验、安装并重新生成主题，无需手工 overlay 或运行生成器。随后可用 ./bin/hkw theme apply ember 换肤，升级出现问题时用 ./bin/hkw pro rollback 回滚。授权为按季度订阅，¥14.9/季度，不自动续费，约 ¥59.6/年；授权期内可获取版本更新与 GitHub Issues 答疑。包内不含后端服务、密钥或本地许可证校验。卸载为交互式逐项确认，可还原 .zshrc、starship.toml 与 Ghostty 配置。不适合只想要一张静态配色、或不需要终端工具链的人。
 ```
 
 ## 售卖设定

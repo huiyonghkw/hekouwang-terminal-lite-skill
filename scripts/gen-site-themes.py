@@ -143,7 +143,7 @@ def card(name: str, idx: int, prof: dict, names: dict) -> str:
     )
     lines += [
         '  </div>',
-        f'  <div class="tfoot"><code>./scripts/theme.sh {html.escape(name)}</code>{foot_tag}</div>',
+        f'  <div class="tfoot"><code>./bin/hkw theme apply {html.escape(name)}</code>{foot_tag}</div>',
         '</article>',
     ]
     return "\n".join(lines)

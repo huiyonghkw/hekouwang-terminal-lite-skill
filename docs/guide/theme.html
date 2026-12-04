@@ -125,32 +125,29 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <div class="fig" style="margin:18px 0 28px">
   <div class="hd"><span class="no">FIG</span><span class="tag tag-free">free</span></div>
   <img src="../images/theme-fzf-pick.webp?v=7" alt="theme.sh --list current theme gallery" loading="lazy" style="max-width:100%">
-  <div class="cap"><span class="en"><b>./scripts/theme.sh --list</b> — factory gallery with current ids (<code>ember</code> / <code>voltage</code> / <code>parchment</code> / <code>ledger</code>). With <code>fzf</code>, <code>--pick</code> adds a live ANSI card.</span><span class="zh"><b>./scripts/theme.sh --list</b> — 当前 id 的出厂画廊（<code>ember</code> / <code>voltage</code> / <code>parchment</code> / <code>ledger</code>）。有 <code>fzf</code> 时 <code>--pick</code> 可加右侧 ANSI 预览。</span></div>
+  <div class="cap"><span class="en"><b>./bin/hkw theme list</b> — factory gallery with current ids (<code>ember</code> / <code>voltage</code> / <code>parchment</code> / <code>ledger</code>). Use <b>theme preview</b> for a live ANSI card.</span><span class="zh"><b>./bin/hkw theme list</b> — 当前 id 的出厂画廊（<code>ember</code> / <code>voltage</code> / <code>parchment</code> / <code>ledger</code>）。用 <b>theme preview</b> 查看 ANSI 预览。</span></div>
 </div>
 
-<div class="h2sub mt-2 font-mono text-xs tracking-wide text-ash-500">./scripts/theme.sh · --auto off by default</div>
-<h2><span class="en">Fuzzy pick + live preview</span><span class="zh">模糊选 + 实时预览</span></h2>
+<div class="h2sub mt-2 font-mono text-xs tracking-wide text-ash-500">./bin/hkw theme · preview before apply</div>
+<h2><span class="en">List, preview, plan, apply</span><span class="zh">列表、预览、计划、应用</span></h2>
 <div class="term term-chrome my-5 overflow-hidden rounded-sm"><div class="dots flex items-center gap-1.5 border-b border-ash-100/5 px-4 py-2.5"><i></i><i></i><i></i><span>theme</span></div>
-<pre class="sc"><span class="p">$</span> <span class="o">./scripts/theme.sh</span>                 <span class="cm"># <span class="en">fzf + ANSI preview pane</span><span class="zh">fzf + 右侧 ANSI 预览</span></span>
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --pick          <span class="cm"># <span class="en">same, explicit</span><span class="zh">同上，显式入口</span></span>
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --list          <span class="cm"># <span class="en">gallery only (no fzf)</span><span class="zh">只要画廊（不进 fzf）</span></span>
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> tokyo-night     <span class="cm"># <span class="en">switch by name</span><span class="zh">按名切换</span></span>
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --plan tokyo-night
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --rollback
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --history
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --preview tokyo-night
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --gallery</pre></div>
-<p><span class="en">In the picker: <b>Enter</b> applies · <b>Ctrl+/</b> toggles the preview · <b>Esc</b> cancels. The preview is true-color ANSI — independent of your current theme — so what you see is what you get after the switch.</span><span class="zh">选肤时：<b>Enter</b>切换 · <b>Ctrl+/</b>显隐预览 · <b>Esc</b>取消。预览是真彩色 ANSI，与当前主题无关 —— 看到的就是切过去之后的样子。</span></p>
+<pre class="sc"><span class="p">$</span> <span class="o">./bin/hkw theme list</span>          <span class="cm"># <span class="en">gallery only</span><span class="zh">查看主题画廊</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw theme preview</span> tokyo-night
+<span class="p">$</span> <span class="o">./bin/hkw theme plan</span> tokyo-night
+<span class="p">$</span> <span class="o">./bin/hkw theme apply</span> tokyo-night     <span class="cm"># <span class="en">switch by name</span><span class="zh">按名切换</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw theme rollback</span></pre></div>
+<p><span class="en">The preview is true-color ANSI — independent of your current theme — so you can inspect the result before applying it. <code>plan</code> writes nothing; <code>apply</code> performs the managed switch; <code>rollback</code> restores a snapshot.</span><span class="zh">预览使用真彩色 ANSI，与当前主题无关，可以先看效果再应用。<code>plan</code> 不写盘；<code>apply</code> 执行受管换肤；<code>rollback</code> 从快照恢复。</span></p>
 <p><span class="en">Lite build ships three community schemes: <code>catppuccin-mocha</code>, <code>tokyo-night</code>, <code>gruvbox-dark</code>. Brand themes (Ember / Voltage / Parchment / Ledger) are in the paid pack — they still show up in the picker when you have the Pro build.</span><span class="zh">Lite 版自带三套社区主题：<code>catppuccin-mocha</code>、<code>tokyo-night</code>、<code>gruvbox-dark</code>。品牌主题（Ember / Voltage / Parchment / Ledger）在付费包 —— 装了专业档后也会出现在选肤列表里。</span></p>
 <div class="ask"><span class="lb">safe</span><span class="en">A real switch snapshots only paths managed by Hekouwang Terminal. If a required step fails, it restores that snapshot automatically. Lite covers iTerm2; the Pro build extends the same transaction across its supported terminals and tools.</span><span class="zh">正式切换只快照会勇禾口王·终端工作台明确管理的路径；必要步骤失败就自动恢复。免费版覆盖 iTerm2，专业版把同一套事务扩展到支持的终端与工具。</span></div>
 <h2><span class="en">Follow system appearance</span><span class="zh">跟随系统深浅色</span></h2>
 <p><span class="en"><b>Off by default.</b> Turn on only when you want it:</span><span class="zh"><b>默认关闭。</b>想开时再跑：</span></p>
 <div class="term term-chrome my-5 overflow-hidden rounded-sm"><div class="dots flex items-center gap-1.5 border-b border-ash-100/5 px-4 py-2.5"><i></i><i></i><i></i><span>auto</span></div>
-<pre class="sc"><span class="p">$</span> <span class="o">./scripts/theme.sh</span> --auto
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --auto tokyo-night parchment   <span class="cm"># <span class="en">custom dark/light pair</span><span class="zh">自定暗/亮配对</span></span>
-<span class="p">$</span> <span class="o">./scripts/theme.sh</span> --auto off</pre></div>
+<pre class="sc"><span class="p">$</span> <span class="o">./bin/hkw theme auto</span>                 <span class="cm"># <span class="en">default dark/light pair</span><span class="zh">默认明暗配对</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw theme auto</span> ember parchment  <span class="cm"># <span class="en">custom pair</span><span class="zh">自定义配对</span></span>
+<span class="p">$</span> <span class="o">./bin/hkw theme auto</span> off              <span class="cm"># <span class="en">stop following</span><span class="zh">关闭跟随</span></span></pre></div>
+<p><span class="en">Follow-system is Pro-only; check <code>./bin/hkw capabilities --json</code> for <code>follow_system</code> before using it.</span><span class="zh">跟随系统仅 Pro 提供；使用前先看 <code>./bin/hkw capabilities --json</code> 中的 <code>follow_system</code>。</span></p>
 <div class="ask"><span class="lb">pin</span>
-<span class="en">A manual <code>./scripts/theme.sh &lt;name&gt;</code> (or Enter in the picker) <b>pins</b> that theme. If follow-system was on, it turns following off — so a dark pick is not overwritten when macOS is in light mode.</span><span class="zh">手动 <code>./scripts/theme.sh &lt;名字&gt;</code>（或在选肤里按 Enter）会<strong>钉住</strong>该主题。若当时开着跟随，会自动关掉 —— 避免配了黑色却被系统浅色顶回白色。</span>
+<span class="en">A manual <code>./bin/hkw theme apply &lt;name&gt;</code> <b>pins</b> that theme. If follow-system was on, it turns following off — so a dark pick is not overwritten when macOS is in light mode.</span><span class="zh">手动 <code>./bin/hkw theme apply &lt;名字&gt;</code> 会<strong>钉住</strong>该主题。若当时开着跟随，会自动关掉 —— 避免配了黑色却被系统浅色顶回白色。</span>
 </div>
 
 <p><span class="en">How far that palette travels — iTerm2 only vs Ghostty / Warp / cmux / Tabby / Terminal.app — is on <a href="../guide/terminals.html">Terminal coverage</a>.</span><span class="zh">这份色板能走到多远 —— 只 iTerm2，还是 Ghostty / Warp / cmux / Tabby / 自带终端 —— 见<a href="../guide/terminals.html">终端覆盖</a>。</span></p>
@@ -172,7 +169,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

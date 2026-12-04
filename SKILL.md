@@ -1,6 +1,6 @@
 ---
 name: hekouwang-terminal-lite-skill
-description: "会勇禾口王·终端工作台（免费版）/ Hekouwang Terminal Lite：安装或迁移 macOS 终端与 .zshrc，iTerm2 社区主题换肤、体检、卸载；含 node-mgr、setup-cli（须 --config）、unlock（叠加专业版 zip）。用户要配终端配色、提示符、字体或接管 .zshrc 时用。安装可联网：官方脚本先下载到临时文件并打印 SHA-256，仅 HKW_ASSUME_YES=1 执行；CN=1 走清华/Gitee 镜像。Agent 推荐写操作先 --dry-run/--plan；用户明确执行时可直接写盘（theme/sync/update/doctor --fix 等）。会改 defaults、iTerm2、Ghostty 基础配置、starship、git include；可选装 VS Code/Cursor 主题扩展。多终端批量同色、光学、场景、工作区、色板推导、跟随系统在专业版 hekouwang-terminal-skill。不用于与终端配色无关的普通编码。"
+description: "Hekouwang Terminal Lite 的 hkw CLI Agent 适配器：在 macOS 上只读探测后安装、迁移、换肤、体检、同步、更新或卸载终端配置，也可用 pro install 叠加专业版 zip。写操作须用户明确要求；已有自定义 .zshrc 先 migrate 报告；setup-cli 仅作显式 --config 的例外入口。不用于与终端配置无关的普通编码。"
 allowed-tools:
   - Bash
   - Read
@@ -8,7 +8,7 @@ allowed-tools:
   - Glob
   - Grep
 metadata:
-  version: 3.0.18
+  version: 3.1.0
   displayName: 会勇禾口王·终端工作台（免费版）
   openclaw:
     requires:
@@ -20,87 +20,76 @@ metadata:
         - git
 ---
 
-# 会勇禾口王·终端工作台（免费版）
+# Hekouwang Terminal Lite · Agent 适配器
 
-> **定位**：免费版 Agent 操作协议。人类看 [`README.md`](README.md)；深手册看 [`docs/manual.zh-CN.md`](docs/manual.zh-CN.md)。
-> **英文名**：Hekouwang Terminal Lite · Skill 名：`hekouwang-terminal-lite-skill`
-> **专业版**：`hekouwang-terminal-skill`（另一名字，装一个不会覆盖另一个）。
+> 本文件是统一 `hkw` CLI 的薄 AI 适配器，不是产品本体。人类可以独立使用同一 CLI；产品说明见 [`README.md`](README.md)，完整手册见 [`docs/manual.zh-CN.md`](docs/manual.zh-CN.md)。
+> Skill 名：`hekouwang-terminal-lite-skill`。专业版是另一 Skill：`hekouwang-terminal-skill`。
 
-`<skill>` = 本文件所在目录。
+`<skill>` = 本文件所在目录的绝对路径。Agent 的操作入口是 `"<skill>/bin/hkw"`；不要先调用各普通脚本，也不要假设当前工作目录。
 
-## Agent 协议
-
-1. 先 `./scripts/doctor.sh --status`（只读）；已有自定义 `.zshrc` 先 `./scripts/migrate.sh`，禁止直接 `./scripts/install.sh`。默认 doctor 不执行 shell 启动配置；`--profile` 也只做 `zsh -n` 静态语法检查，不执行配置。
-2. **推荐**换肤先 `./scripts/theme.sh --plan <name>`、安装/卸载先 `--dry-run`；用户明确要求执行时，命令本身可直接写盘（不必先跑过 plan）。
-3. 改色板只改源再生成；禁手改生成物。
-4. Node 管理器只留一个（`node-mgr.sh` 会改 shell 片段）。
-5. **本包是免费版**：不要承诺多终端批量同色、光学校准、场景、工作区、色板推导、跟随系统深浅色；那些能力在专业版里，本包没有对应命令。Lite **仍会**部署/清理 Ghostty 基础配置与可选编辑器主题扩展（见下节）。
-6. `install.sh` 默认只下载安装脚本、不执行；用户明确同意联网时才加 `HKW_ASSUME_YES=1`。`CN=1` 时改走清华 TUNA / Gitee 镜像拉取（仍先落盘并打印 SHA-256）。失败与续跑规则见下节。
-7. `setup-cli.sh` 必须带 `--config <路径>`；只改该文件的 `theme` 字段并先备份；`--apply` 才落盘。禁止扫描、猜测任何 CLI 配置目录。
-8. **装完要验收**：`./scripts/doctor.sh --status` 的关键行不再显示「未部署 / not deployed」（中文输出是 `—（尚未部署）`）；`./scripts/theme.sh --preview <主题>` 能渲染完整终端。别在只有安装退出码为 0 时就报告完成。
-
-## 写操作与外部影响
-
-装、卸、同步、修复会改动下列位置。用户要执行时，先说明范围再动手。
-
-- **联网**：官方安装脚本先下载到临时文件并打印 SHA-256，仅 `HKW_ASSUME_YES=1` 时执行；Homebrew / oh-my-zsh 失败中止，Shell Integration 未执行时保留文件并继续后续步骤。`CN=1` 启用国内镜像（清华 brew 瓶、Gitee oh-my-zsh），不改变「先下载再确认」闸门。
-- **brew**：装 iTerm2、字体与命令行包，实际装上的记入 `~/.config/hekouwang-terminal/installed-brew.txt`，卸载只按这份清单来。
-- **系统与配置**：`defaults` 的 `ApplePressAndHoldEnabled`、iTerm2 偏好、`~/.config/ghostty/config`（Lite 基础配置，不是多终端批量同色）、`~/.config/starship.toml`、`~/.gitconfig` 的 `include.path`；非本工具生成的文件先备份。Ghostty 的 `ssh-terminfo` 会在首次 SSH 登录时向远端 `~/.terminfo` 写 `xterm-ghostty`。
-- **可选**：`HKW_ATUIN_IMPORT=1` 把已有 shell 历史导入 atuin（默认不导入）；检测到 VS Code / Cursor 时安装本工具主题扩展，并替换同名的旧版本目录。
-- **`unlock.sh`**：可选把专业版 overlay zip 解压覆盖进本树；本包不附带专业版能力文件。
-- **`uninstall.sh`**：交互模式逐项确认；`--yes` 只走默认档（不卸 brew 包、不删 `~/.oh-my-zsh`）。按备份还原 `~/.zshrc` 与 starship / Ghostty 配置，删主题、编辑器扩展、终端 Profile 和运行时。
-- **`update.sh`**：git 安装下 fetch/pull（本地改动先 stash）并重跑生成器与 `theme.sh`；非 git 安装跳过。无单独的 `--dry-run` / `--plan` 开关。
-- **`sync.sh`**：`--export` 打整仓包；`--state-export` / `--state-import` 导出或还原本机钉住状态；`--pull` 按仓库重新部署，但不同的本机 Starship 配置会保留。`--state-import` 会覆盖本机当前状态。
-- **`doctor.sh --fix`**：按组逐项询问后执行修复，会改真实环境；不带 `--fix` 时默认只读，`--profile` 也只做静态语法检查。
-- **`setup-cli.sh`**：见协议第 7 条；只有 `--config` 指定的文件会被读写。
-- **`theme.sh`**：用户给出主题名并执行时直接部署 iTerm2 Profile；`--plan` / `--preview` / `--rollback` 为推荐/辅助路径，不是每次写入的硬前置。
-
-## 免费版有什么
-
-- iTerm2：3 套社区主题、毛玻璃、Triggers、语义 Cmd-click、Shift+Enter
-- Ghostty 基础配置模板（非多终端批量同色）
-- 安装 / 迁移 / 卸载 / doctor / sync / update / node-mgr / setup-gui / setup-cli
-- `./scripts/theme.sh`：iTerm2 换肤 / 画廊 / 预览 / audit / P3
-- `./scripts/unlock.sh`：可选叠加专业版 zip
-
-专业版能力缺席时，生成器仍出完整 iTerm2 主题，多终端批量行显示跳过——不报错、不留半成品。
-
-专业版文件不在本树；`scripts/theme.sh` / `scripts/doctor.sh` 里对专业版引擎的引用是存在性检测，缺失时静默跳过。
-
-## 脚本
-
-| 脚本 | 用途 |
-|---|---|
-| `scripts/doctor.sh` | `--status` / `--parity` / `--profile` / `--fix` |
-| `scripts/install.sh` / `scripts/migrate.sh` / `scripts/uninstall.sh` | 装 / 接管 / 卸（推荐先 dry-run） |
-| `scripts/theme.sh` | iTerm2 换肤；`--plan` / `--preview` / `--gallery` / `--audit` / `--rollback` / `--p3` |
-| `scripts/node-mgr.sh` / `scripts/setup-gui.sh` / `scripts/setup-cli.sh` | Node；GUI；AI CLI diff（`--config <设置文件>` 显式传入） |
-| `scripts/sync.sh` / `scripts/update.sh` / `scripts/unlock.sh` | 换机状态导出/导入；更新；可选装专业版 zip |
-
-## 常用命令
+## 先探测，再选择能力
 
 ```bash
-./scripts/install.sh --dry-run && HKW_ASSUME_YES=1 ./scripts/install.sh
-./scripts/migrate.sh && ./scripts/migrate.sh --apply
-./scripts/theme.sh --plan tokyo-night && ./scripts/theme.sh tokyo-night
-./scripts/setup-cli.sh --config <设置文件路径> --check
-./scripts/doctor.sh --status
-./scripts/uninstall.sh --dry-run
+"<skill>/bin/hkw" --version
+"<skill>/bin/hkw" capabilities --json
+"<skill>/bin/hkw" doctor --json
 ```
 
-## 需要细节时读哪里
+1. 先读 `capabilities --json`，按实际输出判断 Lite / Pro、可用命令和终端覆盖。不要靠猜测文件是否存在推断档位，不承诺输出中没有的能力。
+2. 用 `doctor --json` 获取机器可读的 status；文本模式及其他原 doctor 检查另运行 `doctor --status`、`doctor --parity` 或 `doctor --profile`，不要把它们追加到 JSON 命令后。默认体检不执行 shell 启动配置，`--profile` 也只做 `zsh -n` 静态语法检查。
+3. 已有自定义 `~/.zshrc` 时，先运行 `"<skill>/bin/hkw" migrate` 出报告；未获明确写入许可，不得直接安装或 `migrate --apply`。
+4. 本版未由 `hkw` 封装的能力不要编造命令，也不要退回普通脚本绕过 CLI；唯一明确例外是下文的 `setup-cli.sh --config`。
 
-| 问题 | 文件 |
+## CLI 操作表
+
+| 目的 | 命令 |
 |---|---|
-| 装完怎么读 `--status`、怎么验收 | [references/first-run.md](references/first-run.md) |
-| `~/.zshrc` 每一段做什么 | [references/zshrc-explained.md](references/zshrc-explained.md) |
-| iTerm2 图形界面逐项设置 | [references/iterm2-gui-settings.md](references/iterm2-gui-settings.md) |
-| 日常技巧 / 快捷键 | [references/tips.md](references/tips.md) / [references/shortcuts.md](references/shortcuts.md) |
-| AI CLI 的 diff 配色 | [references/cli-themes.md](references/cli-themes.md) |
-| CLI 中英文词条 | [references/i18n.md](references/i18n.md) |
+| 主题发现与只读预览 | `"<skill>/bin/hkw" theme list`；`theme preview NAME` |
+| 换肤预演、执行、回滚 | `theme plan NAME`；`theme apply NAME`；`theme rollback` |
+| 安装预演与执行 | `install --dry-run`；`install` |
+| 迁移报告与执行 | `migrate`；`migrate --apply` |
+| 只读更新检查与执行 | `update --check`；`update` |
+| 同步 | `sync ...`（原 sync 参数） |
+| 场景、字体 | `scene ...`、`font ...`，仅在 capabilities 报告时 |
+| 卸载预演与执行 | `uninstall --dry-run`；`uninstall` |
+| 安装 / 回滚专业版 overlay | `pro install ZIP`；`pro rollback` |
 
-ClawHub 包不重复携带完整手册、README 与 `.zshrc` 详解；这些文档提供在线版本，其余操作参考随包。主仓 `references/` 里的光学校准、场景、色板推导、多终端等文档属于专业版或跨档背景，本包不作为能力承诺。
+以上命令均接在 `"<skill>/bin/hkw"` 后。`scene`、`font` 等专业能力缺席不是 Lite 故障，不要改用脚本强行开启。
 
-## 语言与文档层
+## 写入许可与外部影响
 
-站点 / README 默认中文。CLI 默认英文；`--lang zh` 可切。Agent 只读本协议；不要把 README 营销段复述成能力承诺。
+- **明确授权**：`theme apply/rollback`、实际 `install`、`migrate --apply`、实际 `update`、会写入的 `sync`、`uninstall`、`doctor --fix`、`scene/font` 的应用操作、`pro install/rollback` 都是写操作，须用户明确要求。推荐先 `plan` / `--dry-run` / 报告模式，但用户已明确要求执行时，不把预演当作额外硬前置。`doctor --fix` 按组逐项询问，不属于只读体检。
+- **联网安装**：Homebrew、oh-my-zsh、iTerm2 Shell Integration 等官方脚本必须先下载到临时文件并打印 SHA-256；只有用户明确同意联网执行时才设置 `HKW_ASSUME_YES=1`。禁止 `curl ... | bash`。`CN=1` 只切换清华 TUNA / Gitee 等镜像，不跳过下载、校验和确认闸门。Homebrew / oh-my-zsh 失败会中止；Shell Integration 未执行时保留下载文件。
+- **本机与远端改动**：安装、修复、换肤、同步和卸载可能改真实 `$HOME`、Homebrew 包、macOS `defaults`（含 `ApplePressAndHoldEnabled` 与 iTerm2 偏好）、launchd、终端 Profile、Ghostty / starship 配置、`~/.gitconfig` 的 `include.path` 和编辑器扩展。非本工具生成的配置须先备份。Ghostty 的 `ssh-terminfo` 还可能在首次 SSH 登录时写远端 `~/.terminfo`。
+- **可选数据与软件**：`HKW_ATUIN_IMPORT=1` 才导入已有 shell 历史，默认不导入；VS Code / Cursor 主题扩展可能替换同名旧版本。Homebrew 实际安装项记入 `installed-brew.txt`，卸载只按该清单处理。
+- **update**：实际更新在 git 安装下会 fetch/pull、stash 本地改动并重新部署；没有通用 `--dry-run` / `--plan`，只用 `update --check` 做只读检查。
+- **sync**：导出会写归档或状态文件；`--state-import` 会覆盖本机状态，`--pull` 会重新部署。执行前说明源、目标和覆盖范围。
+- **uninstall**：先推荐 `uninstall --dry-run`。交互模式逐项确认；`--yes` 只采用默认档，不卸 Homebrew 包、不删 `~/.oh-my-zsh`。卸载会按备份还原 `.zshrc`、starship / Ghostty 配置，并删除本工具主题、编辑器扩展、终端 Profile 和运行时；不能只删文件而不还原。
+- **个人配置**：个人 alias / PATH 放 `~/.zshrc.local`，私密内容不进 git；Node 版本管理器只保留一个，不并行改入多个管理器。
+
+### `setup-cli` 例外
+
+统一 CLI 本版不封装 `setup-cli`。仅在此明确例外中直接调用：
+
+```bash
+"<skill>/scripts/setup-cli.sh" --config CONFIG --check
+"<skill>/scripts/setup-cli.sh" --config CONFIG --apply
+```
+
+必须显式传 `--config`；只处理该文件的 `theme` 字段并先备份，`--apply` 才落盘且须用户明确要求。禁止扫描、猜测 CLI 配置目录。
+
+## 最终验收
+
+不能只看退出码。执行后再次运行 `doctor --json`，检查目标配置和部署项确实已部署、没有漂移或「未部署 / not deployed」；换肤还用 `theme preview NAME` 检查完整渲染。部分失败或未覆盖的终端必须如实报告。
+
+## 排错索引
+
+| 问题 | 参考 |
+|---|---|
+| 安装、状态字段与验收 | [references/first-run.md](references/first-run.md) |
+| `.zshrc` 接管与配置分段 | [references/zshrc-explained.md](references/zshrc-explained.md) |
+| iTerm2 图形设置 | [references/iterm2-gui-settings.md](references/iterm2-gui-settings.md) |
+| AI CLI diff 配色 | [references/cli-themes.md](references/cli-themes.md) |
+| CLI 语言与输出 | [references/i18n.md](references/i18n.md) |
+
+CLI 默认英文，可用 `--lang zh` 或 `HKW_LANG=zh`。ClawHub 瘦身包不重复携带完整手册和部分文档，使用其在线版本；文档中提到的专业能力不构成本 Lite 包的能力承诺。

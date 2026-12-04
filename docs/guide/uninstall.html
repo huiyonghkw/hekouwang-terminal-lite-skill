@@ -123,12 +123,12 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
   <img src="../images/uninstall-dry-run.webp" width="1400" height="1100" loading="lazy" decoding="async"
        style="max-width:100%;border:1px solid var(--border);border-radius:12px"
        alt="uninstall.sh --dry-run">
-  <figcaption class="muted" style="margin-top:8px"><span class="en"><code>uninstall.sh --dry-run</code>: every line is prefixed <code>[dry-run]</code>.</span><span class="zh"><code>uninstall.sh --dry-run</code>：每行都带 <code>[dry-run]</code>。</span></figcaption>
+  <figcaption class="muted" style="margin-top:8px"><span class="en"><code>./bin/hkw uninstall --dry-run</code>: every line is prefixed <code>[dry-run]</code>.</span><span class="zh"><code>./bin/hkw uninstall --dry-run</code>：每行都带 <code>[dry-run]</code>。</span></figcaption>
 </figure>
 
 <div class="term term-chrome my-5 overflow-hidden rounded-sm"><div class="dots flex items-center gap-1.5 border-b border-ash-100/5 px-4 py-2.5"><i></i><i></i><i></i><span>uninstall</span></div>
-<pre class="sc"><span class="p">$</span> <span class="o">./scripts/uninstall.sh</span> --dry-run
-<span class="p">$</span> <span class="o">./scripts/uninstall.sh</span></pre></div>
+<pre class="sc"><span class="p">$</span> <span class="o">./bin/hkw uninstall</span> --dry-run
+<span class="p">$</span> <span class="o">./bin/hkw uninstall</span></pre></div>
 <p><span class="en">Restores <code>~/.zshrc</code> from the latest file under <code>~/.hekouwang-terminal-backups/</code>. GUI settings return via <code>defaults delete</code> where applicable.</span><span class="zh">从 <code>~/.hekouwang-terminal-backups/</code> 最新备份还原 <code>~/.zshrc</code>。GUI 在适用处用 <code>defaults delete</code> 回到默认。</span></p>
 <p><span class="en">See also <a href="../guide/doctor.html">Doctor</a> for status and parity checks before you remove anything.</span><span class="zh">卸之前可先看<a href="../guide/doctor.html">体检</a>的状态与 parity。</span></p>
 
@@ -152,7 +152,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

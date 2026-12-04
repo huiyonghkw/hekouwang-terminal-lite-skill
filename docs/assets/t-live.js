@@ -1,10 +1,9 @@
 /* t-live.js — 「活终端」换装逻辑。
-   三件事：圆点 switcher、data-auto 自动演示、画廊色卡试穿。
+   圆点 switcher、擦除转场、自动巡展与画廊色卡试穿。
    纯渐进增强：任何一步失败都静默降级，不影响页面其余功能。 */
 (function () {
   'use strict';
 
-  /* 主题名 → 圆点/标题短显示名（与 HTML data-display 一致） */
   var DISPLAY = {
     'catppuccin-mocha': 'Catppuccin Mocha',
     'tokyo-night': 'Tokyo Night',
@@ -14,23 +13,83 @@
     'parchment': 'Parchment 暖纸',
     'ledger': 'Ledger 账簿'
   };
+  var DEMO_INTERVAL = 4200;
+  var WIPE_DURATION = 900;
 
-  /* 自动演示序列：初始即 ember，进视口后 voltage → parchment → ember，然后停 */
-  var DEMO_SEQ = ['voltage', 'parchment', 'ember'];
-  var DEMO_INTERVAL = 1400;
+  function motionReduced() {
+    try {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clearWipe(live) {
+    if (live.__tlWipeTimer) window.clearTimeout(live.__tlWipeTimer);
+    live.__tlWipeTimer = null;
+    live.classList.remove('is-wiping', 'is-wiping-active');
+    for (var i = live.children.length - 1; i >= 0; i--) {
+      if (live.children[i].classList.contains('t-live--previous')) {
+        live.removeChild(live.children[i]);
+      }
+    }
+  }
 
   function applyTlive(live, name, display) {
     if (!live) return;
-    live.setAttribute('data-tlive', name);
+    var previousName = live.getAttribute('data-tlive');
     var title = live.querySelector('.tl-title');
+    if (previousName === name) {
+      if (title) title.textContent = 'zsh — ' + display;
+      return;
+    }
+
+    clearWipe(live);
+    var previous = null;
+    if (previousName && !motionReduced() && window.CSS &&
+        typeof window.CSS.supports === 'function' &&
+        window.CSS.supports('clip-path', 'inset(0 0 0 0)')) {
+      previous = document.createElement('div');
+      previous.className = 't-live t-live--previous';
+      previous.setAttribute('data-tlive', previousName);
+      previous.setAttribute('aria-hidden', 'true');
+      previous.innerHTML = live.innerHTML;
+    }
+
+    live.setAttribute('data-tlive', name);
     if (title) title.textContent = 'zsh — ' + display;
+    if (!previous) return;
+
+    live.classList.add('is-wiping');
+    live.appendChild(previous);
+    void live.offsetWidth;
+    live.classList.add('is-wiping-active');
+    live.__tlWipeTimer = window.setTimeout(function () {
+      clearWipe(live);
+    }, WIPE_DURATION + 80);
   }
 
   function markActive(sw, name) {
     if (!sw) return;
     var dots = sw.querySelectorAll('.t-dot');
+    var active = null;
     for (var i = 0; i < dots.length; i++) {
-      dots[i].classList.toggle('is-active', dots[i].getAttribute('data-theme') === name);
+      var selected = dots[i].getAttribute('data-theme') === name;
+      dots[i].classList.toggle('is-active', selected);
+      dots[i].setAttribute('aria-pressed', String(selected));
+      if (selected) active = dots[i];
+    }
+    if (!active) return;
+
+    var current = sw.querySelector('[data-tlive-current]');
+    var tier = sw.querySelector('[data-tlive-tier]');
+    var swatch = sw.querySelector('[data-tlive-swatch]');
+    if (current) current.textContent = active.getAttribute('data-display') || DISPLAY[name];
+    if (tier) tier.textContent = active.getAttribute('data-tier') || '';
+    if (swatch) {
+      try {
+        swatch.style.backgroundColor = window.getComputedStyle(active).backgroundColor;
+      } catch (e) { /* 保留默认色 */ }
     }
   }
 
@@ -47,14 +106,46 @@
     markActive(sw, name);
   }
 
-  function stopAuto(sw) {
-    if (sw && typeof sw.__tlStop === 'function') {
-      sw.__tlStop();
-      sw.__tlStop = null;
-    }
+  function clearAutoTimer(sw) {
+    if (sw.__tlTimer) window.clearTimeout(sw.__tlTimer);
+    sw.__tlTimer = null;
   }
 
-  /* 1) 圆点 switcher —— document 级委托，支持页面上任意个 switcher */
+  function autoCanRun(sw) {
+    return sw.__tlWanted && sw.__tlInView && !sw.__tlHovered &&
+      !sw.__tlFocused && !document.hidden && !motionReduced();
+  }
+
+  function syncAuto(sw) {
+    clearAutoTimer(sw);
+    sw.classList.toggle('is-auto', !!sw.__tlWanted);
+    var toggle = sw.querySelector('[data-tlive-toggle]');
+    if (toggle) toggle.setAttribute('aria-pressed', String(!!sw.__tlWanted));
+    if (!autoCanRun(sw)) return;
+
+    sw.__tlTimer = window.setTimeout(function tick() {
+      if (!autoCanRun(sw)) return;
+      var live = liveOf(sw);
+      var current = live ? live.getAttribute('data-tlive') : null;
+      var dots = sw.querySelectorAll('.t-dot');
+      var index = -1;
+      for (var i = 0; i < dots.length; i++) {
+        if (dots[i].getAttribute('data-theme') === current) index = i;
+      }
+      if (dots.length) {
+        var next = dots[(index + 1 + dots.length) % dots.length];
+        switchTo(sw, next.getAttribute('data-theme'));
+      }
+      syncAuto(sw);
+    }, DEMO_INTERVAL);
+  }
+
+  function stopAuto(sw) {
+    if (!sw || !sw.hasAttribute('data-auto')) return;
+    sw.__tlWanted = false;
+    syncAuto(sw);
+  }
+
   document.addEventListener('click', function (ev) {
     try {
       var target = ev.target;
@@ -63,52 +154,84 @@
       if (!dot) return;
       var sw = dot.closest('[data-tlive-switcher]');
       if (!sw) return;
-      stopAuto(sw); /* 用户点过就取消自动演示 */
+      stopAuto(sw);
       switchTo(sw, dot.getAttribute('data-theme'));
     } catch (e) { /* 静默降级 */ }
   });
-
-  /* 2) 自动演示：带 data-auto 的 switcher 首次进视口后按 DEMO_SEQ 播一遍 */
-  function runDemo(sw) {
-    var i = 0;
-    var timer = null;
-    function tick() {
-      if (i >= DEMO_SEQ.length) return;
-      switchTo(sw, DEMO_SEQ[i]);
-      i += 1;
-      timer = window.setTimeout(tick, DEMO_INTERVAL);
-    }
-    tick();
-    return function stop() {
-      if (timer) window.clearTimeout(timer);
-      timer = null;
-    };
-  }
 
   function initAuto() {
     try {
       var sws = document.querySelectorAll('[data-tlive-switcher][data-auto]');
       if (!sws.length) return;
-      var reduced = false;
-      try {
-        reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      } catch (e) { /* matchMedia 不可用视为未开启 */ }
-      if (reduced || typeof window.IntersectionObserver !== 'function') return;
-      var io = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          var sw = entries[i].target;
-          if (entries[i].isIntersecting && !sw.__tlStarted) {
-            sw.__tlStarted = true;
-            io.unobserve(sw);
-            sw.__tlStop = runDemo(sw);
+      var reduced = motionReduced();
+      var io = null;
+
+      if (!reduced && typeof window.IntersectionObserver === 'function') {
+        io = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            var sw = entries[i].target;
+            sw.__tlInView = entries[i].isIntersecting;
+            syncAuto(sw);
           }
-        }
-      }, { threshold: 0.35 });
-      for (var j = 0; j < sws.length; j++) io.observe(sws[j]);
+        }, { threshold: 0.35 });
+      }
+
+      for (var j = 0; j < sws.length; j++) {
+        (function (sw) {
+          var live = liveOf(sw);
+          if (live) markActive(sw, live.getAttribute('data-tlive'));
+          if (reduced) return;
+          sw.classList.add('is-enhanced');
+
+          sw.__tlWanted = true;
+          sw.__tlInView = !io;
+          sw.__tlHovered = false;
+          sw.__tlFocused = false;
+          var region = sw.parentElement || sw;
+          var toggle = sw.querySelector('[data-tlive-toggle]');
+
+          region.addEventListener('mouseenter', function () {
+            sw.__tlHovered = true;
+            syncAuto(sw);
+          });
+          region.addEventListener('mouseleave', function () {
+            sw.__tlHovered = false;
+            syncAuto(sw);
+          });
+          sw.addEventListener('focusin', function (ev) {
+            try {
+              sw.__tlFocused = ev.target.matches(':focus-visible');
+            } catch (e) {
+              sw.__tlFocused = true;
+            }
+            syncAuto(sw);
+          });
+          sw.addEventListener('focusout', function () {
+            window.setTimeout(function () {
+              try {
+                sw.__tlFocused = sw.contains(document.activeElement) &&
+                  document.activeElement.matches(':focus-visible');
+              } catch (e) {
+                sw.__tlFocused = sw.contains(document.activeElement);
+              }
+              syncAuto(sw);
+            }, 0);
+          });
+          if (toggle) {
+            toggle.addEventListener('click', function () {
+              sw.__tlWanted = !sw.__tlWanted;
+              sw.__tlFocused = false;
+              syncAuto(sw);
+            });
+          }
+          document.addEventListener('visibilitychange', function () { syncAuto(sw); });
+          if (io) io.observe(sw);
+          else syncAuto(sw);
+        })(sws[j]);
+      }
     } catch (e) { /* 静默降级 */ }
   }
 
-  /* 3) 画廊试穿：点 article.tcard（id 即主题名）→ 页面 .t-live 实时换装 */
   document.addEventListener('click', function (ev) {
     try {
       var target = ev.target;

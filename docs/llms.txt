@@ -1,10 +1,10 @@
 # 会勇禾口王·终端工作台 / Hekouwang Terminal
 
-> 一份色板穿透 macOS 终端与命令行工具链：iTerm2、Ghostty、bat、fzf、eza、git diff、tmux、VS Code 用同一套颜色。本身是一个 Claude Code Agent Skill，AI 能直接调用。免费版（MIT）配好一个完整的 iTerm2；专业版把这份色板走到更多终端、工具链与场景。
+> Hekouwang Terminal 是 macOS 终端主题生成与配置管理工具：一份色板统一 iTerm2、Ghostty、bat、fzf、eza、git diff、tmux、VS Code。普通用户直接使用 `./bin/hkw`，Agent Skill 是可选 AI 入口。免费版（MIT）配好一个完整的 iTerm2；专业版把这份色板走到更多终端、工具链与场景。
 
 ## 分档与覆盖
 
-- [免费版 Lite（MIT）](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/pricing.html)：3 套社区主题（tokyo-night / gruvbox-dark / catppuccin-mocha），配好的 iTerm2 + 基础 Skill
+- [免费版 Lite（MIT）](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/pricing.html)：3 套社区主题（tokyo-night / gruvbox-dark / catppuccin-mocha），配好的 iTerm2 + 可选 Agent 入口
 - [专业版](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/pricing.html)：7 套主题 + 多终端 + 工具链同色 + 光学校准 + 场景引擎 + 项目工作区
 - 终端覆盖矩阵：iTerm2 / Ghostty / Terminal.app 7/7；Warp / Tabby 5/7；cmux 侧栏
 - 定价：SkillPay ¥14.9/季度（约 ¥59.6/年，不自动续费）· [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) ¥2.99/次（无免费次数，v0.1.0 已上线）

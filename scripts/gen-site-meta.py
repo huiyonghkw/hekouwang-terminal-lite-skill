@@ -9,7 +9,8 @@
            `## [x.y.z] · 标题` 小节 + `- ` 列表项），生成 docs/feed.xml
            （Atom 1.0）。<id> 用站点根；<updated> 取全部条目日期的最新值；
            每条目 <link> 指向 changelog.html#版本号。条目日期取标题里的
-           （YYYY-MM-DD），没写日期的条目按运行当天计。
+           （YYYY-MM-DD）；早期未写日期的条目固定按官网现有 feed 的
+           2026-12-02 计，避免重新生成时篡改历史时间。新条目必须写日期。
   badge    读 VERSION，把 14 个 HTML（docs 下除 速查卡.html 的全部页面）
            页脚 <!-- BEGIN:GENERATED:VERSION --> … <!-- END:GENERATED:VERSION -->
            标记间内容重写为「会勇禾口王·终端工作台 vX.Y.Z」。标记缺失时自动
@@ -52,6 +53,7 @@ SITEMAP_EXCLUDE = {"404.html", "速查卡.html"}
 
 SEC_RE = re.compile(r"^## \[([0-9][^\]]*)\]\s*·\s*(.+?)\s*$")
 DATE_RE = re.compile(r"(20\d{2}-\d{2}-\d{2})")
+LEGACY_ENTRY_DATE = "2026-12-02"
 
 
 # ── feed ─────────────────────────────────────────────────────────────────────
@@ -70,7 +72,7 @@ def changelog_entries() -> list[dict]:
             cur = {
                 "version": m.group(1),
                 "title": title,
-                "date": dm.group(1) if dm else date.today().isoformat(),
+                "date": dm.group(1) if dm else LEGACY_ENTRY_DATE,
                 "items": [],
             }
         elif cur and line.startswith("- "):

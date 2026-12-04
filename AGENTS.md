@@ -4,13 +4,15 @@
 
 ## 1. 项目概览
 
-“会勇禾口王·终端工作台”（Hekouwang Terminal）是仅面向 macOS 的终端配置产品与 Agent Skill，不是常规 Web 应用或 Python 包。它从色板生成 iTerm2 等终端及命令行工具的配置，并提供安装、迁移、换肤、回滚、体检、同步、更新和卸载脚本。
+“会勇禾口王·终端工作台”（Hekouwang Terminal）是仅面向 macOS 的终端主题生成与配置管理工具，不是常规 Web 应用或 Python 包。核心是一份色板统一多个终端与 CLI 工具链；视觉审计、字体、预览与回滚是质量保障，场景与工作区是增强，AI 是可选放大器。普通用户直接使用 `./bin/hkw`，无需 Agent。
 
-仓库实际包含三条产品线，不能混称或混发：
+对外是**一个产品、两个本地版本、多个交付渠道与一种云端使用方式**；技术 slug、包边界和独立版本线不能混称或混发：
 
-- **Lite / 免费版**：主仓本身，slug 为 `hekouwang-terminal-lite-skill`，MIT。提供 3 套社区主题及 iTerm2 配置。根 `SKILL.md` 是当前 Lite 协议，`SKILL.lite.md` 是 Lite 导出母版，两者都不能删。
-- **Pro / 专业版**：`edition/` 中的增量文件，slug 为 `hekouwang-terminal-skill`，专有许可。通过 overlay zip 叠加到 Lite，增加品牌主题、多终端与工具链生成、字体光学校准、场景、工作区等能力。
-- **按次生成**：`services/terminal-402/`，slug 为 `hekouwang-terminal-generate-paid`，独立版本线。它是 SkillHub Pay Skill 客户端及 402 计量服务，不是 Pro 全集。
+- **Lite / 免费本地版**：主仓本身，slug 为 `hekouwang-terminal-lite-skill`，MIT。提供 3 套社区主题及 iTerm2 配置。根 `SKILL.md` 是当前 Lite 可选 Agent 协议，`SKILL.lite.md` 是 Lite 导出母版，两者都不能删。
+- **Pro / 专业本地版**：`edition/` 中的增量文件，slug 为 `hekouwang-terminal-skill`，专有许可。通过 overlay zip 叠加到 Lite，增加品牌主题、多终端与工具链生成、字体光学校准、场景、工作区等能力。
+- **云端按次生成**：`services/terminal-402/`，slug 为 `hekouwang-terminal-generate-paid`，独立版本线。它是同一产品的云端使用方式及 SkillHub Pay Skill 客户端与 402 计量服务，不是第三个用户品牌，也不是 Pro 本地全集。
+
+Agent Skill 只是可选 AI 入口。ClawHub / OpenCoder / SkillPay / SkillHub 是交付渠道，不得把渠道名当成独立产品品牌。
 
 ## 2. 技术栈与关键配置
 
@@ -28,7 +30,7 @@
 
 | 文件 | 作用与边界 |
 |---|---|
-| `VERSION` | Lite / Pro 技能版本真源；按次客户端不共用此版本线 |
+| `VERSION` | Lite / Pro 本地产品版本真源；按次客户端不共用此版本线 |
 | `SKILL.md`、`SKILL.lite.md` | Lite Agent 协议与导出母版，含 Skill frontmatter 和版本号 |
 | `config/themes/palettes/community.py` | Lite 社区色板真源 |
 | `config/zshrc.template*`、`config/ghostty.config`、`config/starship.toml`、`config/keymap.json`、`config/node/` | 安装时部署的 shell、终端、提示符、键位与 Node 管理器模板 |
@@ -42,7 +44,8 @@
 
 | 路径 | 职责 |
 |---|---|
-| `scripts/` | 面向用户和维护者的 Bash 入口：安装、迁移、换肤、体检、同步、更新、卸载、站点生成与打包 |
+| `bin/hkw` | 用户统一 CLI 入口；仓库内用 `./bin/hkw`，用户自行放入 `PATH` 后可用 `hkw`。没有 Homebrew 包或全局自动安装 |
+| `scripts/` | CLI 底层实现、契约外高级工具与维护者入口：安装、迁移、换肤、体检、同步、更新、卸载、站点生成与打包；`setup-cli.sh` 不属于 `hkw` 契约 |
 | `lib/` | 共享 shell / Python 基础层：事务快照与回滚、备份、主题别名、部署一致性检查、链接和中英文词条 |
 | `config/themes/palettes/` | 色板真源。Lite 跟踪 `community.py`；品牌色板和推导器属于 `edition/` |
 | `config/themes/_generate.py` | 核心生成器；从色板生成 iTerm2 Dynamic Profile，Pro 模块存在时再生成多终端和工具链产物 |
@@ -60,9 +63,22 @@
 
 `scripts/dev-overlay-from-edition.sh` 会把 `edition/` 叠回主仓工作区供本机 Pro 调试，并写 `.hkw-edition-overlay` 标记。叠入的 Pro 路径由 `.gitignore` 排除；看到这些文件不代表它们是 Lite 源码。**修改 Pro 真源应改 `edition/`，不要把叠回副本提交到主仓。** 纯 Lite 导出不依赖这些本地文件，缺 Pro 模块时生成器应只生成 iTerm2 并正常降级。
 
-版本真源是根 `VERSION`。升技能版本时同步根 `VERSION`、`SKILL.md`、`SKILL.lite.md`、`edition/VERSION` 和 `edition/SKILL.md`；按次客户端版本独立维护。
+版本真源是根 `VERSION`。升本地产品版本时同步根 `VERSION`、`SKILL.md`、`SKILL.lite.md`、`edition/VERSION` 和 `edition/SKILL.md`；按次客户端版本独立维护。
 
 ## 4. 运行与生成架构
+
+### 用户 CLI 契约
+
+本地仓库入口是 `./bin/hkw`；安装后只有用户自行把 `bin/hkw` 放入 `PATH`，才能直接使用 `hkw`。不得声称已有 Homebrew 或全局自动安装。公开命令为：
+
+- `./bin/hkw --version`
+- `./bin/hkw capabilities [--json]`
+- `./bin/hkw doctor [--json]`，并保留原 doctor 参数
+- `./bin/hkw theme list|preview|plan|apply|rollback`
+- `./bin/hkw scene|font|workspace|palette|import|sync|install|migrate|update|uninstall`
+- `./bin/hkw theme auto ...`（Pro 跟随系统）与 `./bin/hkw pro install <zip>` / `./bin/hkw pro rollback`
+
+`setup-cli` 不在 CLI 契约中，仍用 `scripts/setup-cli.sh`。面向普通用户的安装、换肤、维护和 Pro 购买文档应优先写 `hkw`；底层脚本只用于维护、实现或契约外高级能力，不再把 Agent Skill 写成使用前提。
 
 ### 主产品
 
@@ -98,22 +114,22 @@ python3 config/themes/_audit.py --gate
 ./scripts/theme.sh --audit
 
 # 安全的本机状态检查
-./scripts/doctor.sh --status
-./scripts/doctor.sh --parity
+./bin/hkw doctor --status
+./bin/hkw doctor --parity
 
 # 安装 / 换肤 / 卸载先预演；实际写命令仅在用户明确要求时执行
-./scripts/install.sh --dry-run
-./scripts/theme.sh --plan tokyo-night
-./scripts/uninstall.sh --dry-run
+./bin/hkw install --dry-run
+./bin/hkw theme plan tokyo-night
+./bin/hkw uninstall --dry-run
 
 # 已有自定义 .zshrc 时先出迁移报告
-./scripts/migrate.sh
+./bin/hkw migrate
 
 # 发布前综合静态检查
 ./scripts/release.sh --check
 ```
 
-默认 `doctor.sh` 不执行 shell 启动配置；`--profile` 也只做 `zsh -n` 静态语法检查。只读巡检优先用 `--status`。`doctor.sh --fix` 会执行修复，不属于只读命令。`update.sh` 会 fetch / pull、stash 本地改动并重新部署主题；只读更新检查用 `update.sh --check`。
+默认 `hkw doctor` 不执行 shell 启动配置；`--profile` 也只做 `zsh -n` 静态语法检查。只读巡检优先用 `--status`。`hkw doctor --fix` 会执行修复，不属于只读命令。`hkw update` 会 fetch / pull、stash 本地改动并重新部署主题；只读更新检查用 `hkw update --check`。
 
 ### 静态站点
 
@@ -161,6 +177,8 @@ curl -sS http://127.0.0.1:8080/readyz
 for t in tests/test-*.sh; do "$t" || exit; done
 
 # 也可逐项定位
+tests/test-cli.sh          # bin/hkw 命令分派、帮助、JSON 与 Pro CLI 契约
+tests/test-pro-install.sh  # Pro 安装、自动验收、失败回滚与显式回滚
 tests/test-visual.sh       # 视觉门禁正 / 反例 + 预览金标
 tests/test-p3.sh           # P3 开启及完整退回 sRGB
 tests/test-parity.sh       # 源色板与部署结果一致 / 漂移
@@ -188,6 +206,7 @@ tests/test-transaction.sh  # 文件与目录快照回滚
 - 保留各脚本已有的 `set -e` / `set -u` 风格和显式退出码处理。特别是在没有 `set -e` 的脚本里，不能用管道或后续成功命令吞掉门禁失败。
 - 外部输出走 `lib/i18n/{en,zh}/<脚本名>.sh` 的词条 key；Python 词条在 `lib/i18n.py`。新增或改 key 时双向同步 en / zh，`release.sh --check` 会校验差集和英文表漏翻。
 - CLI 默认英文，`--lang zh` / `HKW_LANG=zh` 可切中文；站点与 README 默认中文。文档通常维护英文原文和 `.zh-CN.md` 镜像，不要只改一种语言。
+- 公开文档统一产品口径：一个 Hekouwang Terminal，Lite / Pro 是本地版本，按次生成是云端使用方式，Skill 是可选入口，渠道不是独立品牌。核心卖点是一份色板统一多个终端与 CLI 工具链；不要把 Lite / Pro 写成基础 / 完整 Skill，也不要声称 GUI、Homebrew 或全局自动安装已存在。
 - 色值只改 `palettes/*.py` 等真源，再跑生成器；不要手改生成的主题 JSON、Ghostty / Warp / ecosystem 文件。
 - 主题旧名映射须同时修改 `config/themes/palettes/__init__.py` 与 `lib/aliases.sh`。公开链接以 `lib/links.sh` 为真源。
 - Python 主产品只使用标准库，不自行引入格式化器、类型检查器或新依赖。ShellCheck 注释是现有线索，但仓库没有独立 ShellCheck 门禁；最低语法检查是 `bash -n`，由 `release.sh --check` 批量执行。
@@ -223,7 +242,7 @@ tests/test-transaction.sh  # 文件与目录快照回滚
 ## 9. 安全与高风险操作
 
 - 安装、迁移、换肤、同步导入、更新、卸载和 `doctor --fix` 都可能修改真实 `$HOME`、macOS `defaults`、launchd、Homebrew 包、Git 配置或编辑器扩展。没有用户明确要求时不要执行写操作，先用 `--dry-run` / `--plan` / 报告模式。
-- `install.sh` 会备份后覆盖 `~/.zshrc`；已有自定义配置必须先 `migrate.sh`。卸载也应先 dry-run，不能只删文件而不还原备份。
+- `hkw install`（底层 `install.sh`）会备份后覆盖 `~/.zshrc`；已有自定义配置必须先 `hkw migrate`。卸载也应先 dry-run，不能只删文件而不还原备份。
 - Homebrew、oh-my-zsh、iTerm2 Shell Integration 的官方安装脚本必须先下载到临时文件并打印 SHA-256；只有用户明确同意联网执行时才使用 `HKW_ASSUME_YES=1`。不要改成 `curl ... | bash`。
 - `setup-cli.sh` 只处理通过 `--config` 显式传入的文件，只改 `theme` 字段并备份；不要添加隐式配置目录扫描。
 - 不在主仓提交 `edition/`、`roadmap/`、`services/*/` 或本地 overlay，不给它们加公开 remote。公开主仓不能夹带 Pro 源码、品牌金标、个人导入主题、真实 IP、家目录或密钥。

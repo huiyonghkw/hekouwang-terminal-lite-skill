@@ -123,11 +123,11 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <p class="lead mt-3 text-lg text-ash-300"><span class="en">Click paths, SHAs, and ports — not just prettier highlights.</span><span class="zh">点路径、SHA、端口 —— 不只是更好看的高亮。</span></p>
 
 <div class="h2sub mt-2 font-mono text-xs tracking-wide text-ash-500">v1 · Cmd-click · Smart Selection · Semantic History</div>
-<p><span class="en">Triggers already color <code>ERROR</code> / <code>WARN</code> / <code>SUCCESS</code>. The semantic layer adds the next step: <b>open or act on</b> the string under the cursor. It ships with every iTerm2 profile from this skill (free and paid) — same delivery path as Triggers.</span><span class="zh">Triggers 已经给 <code>ERROR</code> / <code>WARN</code> / <code>SUCCESS</code> 上色。语义层补的是下一步：对光标下的字符串<strong>点开或执行动作</strong>。随本技能每一份 iTerm2 Profile 交付（Lite 版与专业版都有）—— 和 Triggers 同一条交付路径。</span></p>
+<p><span class="en">Triggers already color <code>ERROR</code> / <code>WARN</code> / <code>SUCCESS</code>. The semantic layer adds the next step: <b>open or act on</b> the string under the cursor. It ships with every iTerm2 profile from Hekouwang Terminal (Lite and Pro) — same delivery path as Triggers.</span><span class="zh">Triggers 已经给 <code>ERROR</code> / <code>WARN</code> / <code>SUCCESS</code> 上色。语义层补的是下一步：对光标下的字符串<strong>点开或执行动作</strong>。随 Hekouwang Terminal 的每一份 iTerm2 Profile 交付（Lite 与 Pro 都有）—— 和 Triggers 同一条交付路径。</span></p>
 
 <h2><span class="en">Try it in 30 seconds</span><span class="zh">30 秒试一遍</span></h2>
 <div class="term term-chrome my-5 overflow-hidden rounded-sm"><div class="dots flex items-center gap-1.5 border-b border-ash-100/5 px-4 py-2.5"><i></i><i></i><i></i><span>semantic</span></div>
-<pre class="sc"><span class="p">$</span> <span class="o">./scripts/theme.sh</span> <span class="cm"># <span class="en">redeploy current theme if you just upgraded</span><span class="zh">刚升级就先重部署当前主题</span></span>
+<pre class="sc"><span class="p">$</span> <span class="o">./bin/hkw theme apply</span> &lt;current-theme&gt; <span class="cm"># <span class="en">redeploy current theme if you just upgraded</span><span class="zh">刚升级就先重部署当前主题</span></span>
 <span class="cm"># <span class="en">Then Cmd+T — Smart Selection only applies to new tabs</span><span class="zh">然后 Cmd+T —— Smart Selection 只对新 tab 生效</span></span>
 <span class="p">$</span> <span class="o">echo</span> src/app.ts:42
 <span class="p">$</span> <span class="o">echo</span> a1b2c3d
@@ -155,8 +155,8 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 
 <h2><span class="en">If Cmd-click does nothing</span><span class="zh">Cmd-click 没反应时</span></h2>
 <ol>
-<li><span class="en">Open a <b>new tab</b> after <code>./scripts/theme.sh</code> (old sessions keep the old rule set).</span><span class="zh"><code>./scripts/theme.sh</code> 之后<strong>新开 tab</strong>（老会话还留着旧规则集）。</span></li>
-<li><span class="en">Check the dashboard: <code>./scripts/doctor.sh --status</code> — <code>semantic</code> should show product rules and <code>SH=best editor</code>.</span><span class="zh">先看仪表盘：<code>./scripts/doctor.sh --status</code> —— <code>semantic</code> 行应有产品规则和 <code>SH=best editor</code>。</span></li>
+<li><span class="en">Open a <b>new tab</b> after <code>./bin/hkw theme apply</code> (old sessions keep the old rule set).</span><span class="zh"><code>./bin/hkw theme apply</code> 之后<strong>新开 tab</strong>（老会话还留着旧规则集）。</span></li>
+<li><span class="en">Check the dashboard: <code>./bin/hkw doctor --status</code> — <code>semantic</code> should show product rules and <code>SH=best editor</code>.</span><span class="zh">先看仪表盘：<code>./bin/hkw doctor --status</code> —— <code>semantic</code> 行应有产品规则和 <code>SH=best editor</code>。</span></li>
 <li><span class="en">Cmd-click must be on: <code>CommandSelection=YES</code> (pinned by <code>./scripts/setup-gui.sh</code>).</span><span class="zh">Cmd-click 必须开着：<code>CommandSelection=YES</code>（<code>./scripts/setup-gui.sh</code> 会钉住）。</span></li>
 <li><span class="en">Install an editor iTerm2 recognizes (VS Code / Cursor / …) so “best editor” has somewhere to go.</span><span class="zh">装一个 iTerm2 认得出的编辑器（VS Code / Cursor …），「最佳编辑器」才有地方可去。</span></li>
 </ol>
@@ -178,7 +178,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

@@ -155,7 +155,7 @@ alias gr="git merge "
 export HOMEBREW_AUTO_UPDATE_SECS=3600   # brew 自动更新最多每小时一次（默认每次 install 前都检查）
 ```
 
-| 镜像 | 需要时使用 `CN=1 ./scripts/install.sh`。镜像变量只作用于当次安装进程，不写入持久 shell 配置 |
+| 镜像 | 需要时使用 `CN=1 ./bin/hkw install`。镜像变量只作用于当次安装进程，不写入持久 shell 配置 |
 
 ## 块 9 · Starship Prompt
 
@@ -229,7 +229,7 @@ alias cat="bat --paging=never"   # 语法高亮+行号，不进分页器（保�
 export BAT_THEME="hekouwang-ember"
 ```
 
-> 本套装里**不用手设 `BAT_THEME`**：`install.sh` 一次把全部主题装进 bat 缓存并
+> Hekouwang Terminal 里**不用手设 `BAT_THEME`**：`./bin/hkw install` 一次把全部主题装进 bat 缓存并
 > `bat cache --build`，变量由 `.zshrc` source 的那份生态配色给，所以换肤时它自动跟着变。
 > ⚠️ bat 按主题内部的 `name` 字段索引，不是按文件名；**认不出主题时静默回退自己的默认配色**，
 > 表现就是「别的都对，只有 `cat` 的颜色不对」。

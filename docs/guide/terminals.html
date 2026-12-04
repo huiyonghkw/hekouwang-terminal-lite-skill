@@ -157,7 +157,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 <tr>
   <td><b>Ghostty</b></td>
   <td class="n"><span class="en">Untouched (keeps its own themes)</span><span class="zh">不动（继续用自带主题）</span></td>
-  <td class="v"><span class="en">Same palette as iTerm2 on <code>./scripts/theme.sh</code></span><span class="zh"><code>./scripts/theme.sh</code> 时与 iTerm2 同色</span></td>
+  <td class="v"><span class="en">Same palette as iTerm2 on <code>./bin/hkw theme apply</code></span><span class="zh"><code>./bin/hkw theme apply</code> 时与 iTerm2 同色</span></td>
 </tr>
 <tr>
   <td><b>Warp</b></td>
@@ -215,7 +215,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
   </div></div>
   <div class="row v"><div class="sq">04</div><div>
     <div class="tt">cmux <span class="tag tag-paid">paid</span></div>
-    <div class="ds"><span class="en">Terminal panes render through Ghostty, so palette sync follows Ghostty. Hekouwang Terminal also pins <code>sidebarAppearance.matchTerminalBackground</code> so the left sidebar does not stay a grey block. Reload cmux after <code>./scripts/theme.sh</code> if the sidebar looks stale.</span><span class="zh">终端区走 Ghostty 渲染，配色跟 Ghostty 同步。会勇禾口王·终端工作台还会钉 <code>sidebarAppearance.matchTerminalBackground</code>，避免左侧灰块跟终端割裂。侧栏没跟上就重启 cmux。</span></div>
+    <div class="ds"><span class="en">Terminal panes render through Ghostty, so palette sync follows Ghostty. Hekouwang Terminal also pins <code>sidebarAppearance.matchTerminalBackground</code> so the left sidebar does not stay a grey block. Reload cmux after <code>./bin/hkw theme apply</code> if the sidebar looks stale.</span><span class="zh">终端区走 Ghostty 渲染，配色跟 Ghostty 同步。会勇禾口王·终端工作台还会钉 <code>sidebarAppearance.matchTerminalBackground</code>，避免左侧灰块跟终端割裂。侧栏没跟上就重启 cmux。</span></div>
   </div></div>
   <div class="row v"><div class="sq">05</div><div>
     <div class="tt">Tabby <span class="tag tag-paid">paid</span></div>
@@ -232,8 +232,8 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
 </div>
 
 <h2><span class="en">How it feels day to day</span><span class="zh">日常怎么用</span></h2>
-<p><span class="en">On the Pro build, <code>./scripts/theme.sh</code> (picker or by name) is one command across the terminal matrix you have installed, plus the tool chain. Lite still uses the same command — it only touches iTerm2. Fuzzy pick + ANSI preview work the same either way; see <a href="../guide/theme.html">Themes &amp; auto</a>.</span><span class="zh">专业档里，<code>./scripts/theme.sh</code>（选肤或按名）一条命令覆盖你已装的终端矩阵 + 工具链（覆盖见本页表，非每端 7/7）。Lite 版命令相同 —— 只动 iTerm2。模糊选 + ANSI 预览两边一样；见<a href="../guide/theme.html">换肤与跟随</a>。</span></p>
-<p><span class="en"><code>./scripts/doctor.sh --status</code> surfaces Ghostty “config newer than process” so you know to reload. Details: <a href="../guide/doctor.html">Doctor</a>.</span><span class="zh"><code>./scripts/doctor.sh --status</code> 会标出 Ghostty「配置比进程新」，提醒你去重载。明细见<a href="../guide/doctor.html">体检</a>。</span></p>
+<p><span class="en">On Pro, <code>./bin/hkw theme apply &lt;theme&gt;</code> covers your installed terminal matrix plus the tool chain in one command. Lite uses the same command but only touches iTerm2. Use <code>theme list</code> and <code>theme preview</code> first; see <a href="../guide/theme.html">Themes &amp; auto</a>.</span><span class="zh">Pro 中，<code>./bin/hkw theme apply &lt;主题&gt;</code> 一条命令覆盖你已装的终端矩阵 + 工具链（覆盖见本页表，非每端 7/7）。Lite 使用同一命令，但只动 iTerm2。先用 <code>theme list</code> 和 <code>theme preview</code> 查看；见<a href="../guide/theme.html">换肤与跟随</a>。</span></p>
+<p><span class="en"><code>./bin/hkw doctor --status</code> surfaces Ghostty “config newer than process” so you know to reload. Details: <a href="../guide/doctor.html">Doctor</a>.</span><span class="zh"><code>./bin/hkw doctor --status</code> 会标出 Ghostty「配置比进程新」，提醒你去重载。明细见<a href="../guide/doctor.html">体检</a>。</span></p>
 
 <p><a class="btn btn-primary" href="../pricing.html"><span class="en">Pro build →</span><span class="zh">专业版 →</span></a>
 <a class="btn" href="../themes/index.html"><span class="en">Theme gallery →</span><span class="zh">主题画廊 →</span></a></p>
@@ -255,7 +255,7 @@ if(q)try{localStorage.setItem(K,q)}catch(e){}}catch(e){}})();
       <div class="footer-col"><span class="footer-k">UPDATED 更新</span><span>2026-11</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.0.18</span><!-- END:GENERATED:VERSION --></span>
+      <span>© 2026 会勇禾口王 · MIT · <!-- BEGIN:GENERATED:VERSION --><span class="ver-badge">v3.1.0</span><!-- END:GENERATED:VERSION --></span>
       <div class="footer-links">
         <a href="https://skillpay.alipay.com/public/huiyonghkw" target="_blank" rel="noopener noreferrer"><span class="zh">AI 商店</span><span class="en">AI Store</span></a>
         <a href="https://github.com/huiyonghkw/hekouwang-terminal-lite-skill" target="_blank" rel="noopener noreferrer">GitHub</a>

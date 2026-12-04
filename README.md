@@ -1,13 +1,13 @@
 <h1 align="center">会勇禾口王·终端工作台</h1>
 
 <p align="center">
-  <sub>转化页 · 深手册见 <a href="docs/manual.zh-CN.md">docs/manual.zh-CN.md</a> · Agent 见 <code>SKILL.md</code> / <code>SKILL.lite.md</code></sub>
+  <sub>产品说明 · 深手册见 <a href="docs/manual.zh-CN.md">docs/manual.zh-CN.md</a> · 可选 AI 入口见 <code>SKILL.md</code> / <code>SKILL.lite.md</code></sub>
 </p>
 
 <p align="center">
-  <b>一份色板，穿透终端和整条命令行工具链。</b><br>
-  macOS 终端工作台：7 套出厂主题（3 套社区免费 · 4 套品牌在专业档），外加 Ghostty 自带 463 套导入器。<br>
-  装前可预演，换肤可回滚，卸载能还原。英文名 <b>Hekouwang Terminal</b>。
+  <b>一份色板，统一多个终端和整条命令行工具链。</b><br>
+  <b>Hekouwang Terminal</b> 是 macOS 终端主题生成与配置管理工具：7 套出厂主题（Lite 3 套社区主题 · Pro 增加 4 套品牌主题），外加 Ghostty 自带 463 套导入器。<br>
+  普通用户直接运行 <code>./bin/hkw</code>，无需 Agent；视觉审计、字体校准、预览与回滚保障每次改动。
 </p>
 
 <p align="center">
@@ -25,8 +25,10 @@
 ```bash
 git clone https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
 cd hekouwang-terminal-lite-skill
-./scripts/install.sh --dry-run   # 预演：改哪些文件、写哪些设置；确认后去掉 --dry-run 再跑
+./bin/hkw install --dry-run   # 预演：改哪些文件、写哪些设置；确认后去掉 --dry-run 再跑
 ```
+
+本地仓库统一入口是 `./bin/hkw`。如果你自行把 `bin/hkw` 放入 `PATH`，之后也可用 `hkw`；项目不提供 Homebrew 安装，也不会自动全局安装命令。
 
 <p align="center">
   <img src="docs/images/cmp-iterm2-free.png" width="49%" alt="免费档：eza、bat、git diff 各用一套配色，也都不跟终端底色搭">
@@ -64,11 +66,11 @@ Triggers 随 Profile 交付 4 条规则：`ERROR` / `WARN` / `SUCCESS` 分别标
 
 ## 二、它不是又一个 dotfiles
 
-1. **可测量，不靠眼缘** —— 对比度、diff 明度差、色盲分离都是生成期约束，不是事后调色。`./scripts/theme.sh --audit` 随时可复跑。
-2. **换肤可回滚** —— `--plan` 先列出会改哪些文件，一个字节都不写；写入失败自动还原；留 5 份快照，`--rollback` 退回上一步。
+1. **可测量，不靠眼缘** —— 对比度、diff 明度差、色盲分离都是生成期约束，不是事后调色。视觉审计随时可复跑。
+2. **换肤可回滚** —— `./bin/hkw theme plan <主题>` 先列出会改哪些文件，一个字节都不写；写入失败自动还原；快照全部保留，`./bin/hkw theme rollback` 退回上一步。
 3. **一份色板 fan-out** —— 换肤不动 `.zshrc`：所有工具固定读 `current/`，换主题只是换这个目录的内容。
-4. **字体光学校准**〔付费〕 —— 读字体表算字格偏差，验中文字符（U+4E00）是不是正好两格宽。不是「装个 Nerd Font」就算完。
-5. **它本身是一个 Agent Skill** —— 你说「换成亮色」「终端怎么这么慢」，Agent 自己挑脚本、执行、解释结果。免费版带基础 Skill，专业版带完整版。
+4. **字体光学校准**〔Pro〕 —— 读字体表算字格偏差，验中文字符（U+4E00）是不是正好两格宽。不是「装个 Nerd Font」就算完。
+5. **AI 是可选放大器** —— 日常工作直接用 `./bin/hkw` 即可完成；安装 Agent Skill 后，也可以说「换成亮色」「终端怎么这么慢」，让 Agent 调用同一套能力并解释结果。
 
 一份色板走出去，长这样（除 iTerm2 外均为专业档）：
 
@@ -112,7 +114,7 @@ config/themes/palettes/brand.py        一份色板：16 个 ANSI 槽 + 语义�
 
 ### 审计门槛
 
-`./scripts/theme.sh --audit` 跑的是写进生成器的约束，不是人工看一眼：
+视觉审计跑的是写进生成器的约束，不是人工看一眼：
 
 | 检查 | 门槛 |
 |---|---|
@@ -127,21 +129,21 @@ config/themes/palettes/brand.py        一份色板：16 个 ANSI 槽 + 语义�
   <img src="docs/images/doctor-status.webp" width="82%" alt="doctor.sh --status：theme / auto / node / optical / scene / semantic">
 </p>
 
-> `./scripts/doctor.sh --status` 一眼看钉住了什么。完整体检跑 `./scripts/doctor.sh`；Lite 缺的付费件会标成专业档，不是装坏了。
+> `./bin/hkw doctor --status` 一眼看钉住了什么。完整体检跑 `./bin/hkw doctor`；Lite 缺的 Pro 能力会标成专业档，不是装坏了。
 
-## 四、免费版给什么
+## 四、Lite 免费版给什么
 
-免费版不是演示版：缺的只有主题数和覆盖面，脚本一个不少。
+Lite 不是演示版：它是完整的本地 iTerm2 配置版本，差异在主题数、终端与工具链覆盖面，以及场景等增强能力。
 
 - **3 套社区配色**：Catppuccin Mocha / Tokyo Night / Gruvbox Dark
-- **Minimal 外观**：无标题栏、无边框、无滚动条 + 毛玻璃，安装脚本用 `defaults write` 写好
+- **Minimal 外观**：无标题栏、无边框、无滚动条 + 毛玻璃，安装时用 `defaults write` 写好
 - **日志染色**：`ERROR` / `WARN` / `SUCCESS` / `Password:` 四条 Triggers 规则随 Profile 交付
 - **语义 Cmd-click**：`path:line`、Git SHA、`localhost:port` 点一下就开
 - **Shift+Enter 换行不提交**：给 AI 写多行 prompt 用
 - **现代 CLI 全家桶**：eza / bat / delta / fzf / zoxide / atuin / starship
-- **能自己修的体检**：`doctor.sh --status` / `--fix` / `--profile`
-- **安全装卸**：`install.sh --dry-run`、`migrate.sh` 搬旧配置、`uninstall.sh` 从备份还原
-- **基础 Skill**：安装 / 换肤 / 体检 / 同步 / 卸载，交给 Agent 执行
+- **能自己修的体检**：`./bin/hkw doctor --status` / `--fix` / `--profile`
+- **安全装卸**：`./bin/hkw install --dry-run`、`./bin/hkw migrate` 搬旧配置、`./bin/hkw uninstall` 从备份还原
+- **可选 Agent Skill**：安装 / 换肤 / 体检 / 同步 / 卸载也能交给 Agent；不装 Skill 不影响上述功能
 
 ## 五、安装
 
@@ -149,34 +151,34 @@ config/themes/palettes/brand.py        一份色板：16 个 ANSI 槽 + 语义�
 
 | 你的情况 | 用哪个 |
 |---|---|
-| 新 Mac，或没有自定义 `~/.zshrc` | `HKW_ASSUME_YES=1 ./scripts/install.sh` |
-| 已经在用自己的 `.zshrc` | 先 `./scripts/migrate.sh` |
+| 新 Mac，或没有自定义 `~/.zshrc` | `HKW_ASSUME_YES=1 ./bin/hkw install` |
+| 已经在用自己的 `.zshrc` | 先 `./bin/hkw migrate` |
 
-`install.sh` 会覆盖 `~/.zshrc`（先备份）。用了多年的配置走迁移：alias / PATH 搬进 `~/.zshrc.local`，再套模板。
+安装会覆盖 `~/.zshrc`（先备份）。用了多年的配置走迁移：alias / PATH 搬进 `~/.zshrc.local`，再套模板。
 
-装 Homebrew / oh-my-zsh 时，脚本先把官方安装脚本下载到临时文件并打印 SHA-256，**默认不执行**；确认来源后加 `HKW_ASSUME_YES=1` 才自动跑完。
+装 Homebrew / oh-my-zsh 时，安装器先把官方安装脚本下载到临时文件并打印 SHA-256，**默认不执行**；确认来源后加 `HKW_ASSUME_YES=1` 才自动跑完。这里说的是安装过程中的依赖，不代表 Hekouwang Terminal 已有 Homebrew 包。
 
 ```bash
 git clone https://github.com/huiyonghkw/hekouwang-terminal-lite-skill.git
 cd hekouwang-terminal-lite-skill
 
-./scripts/migrate.sh             # 只看报告
-./scripts/migrate.sh --apply     # 确认后再执行
+./bin/hkw migrate             # 只看报告
+./bin/hkw migrate --apply     # 确认后再执行
 
-./scripts/install.sh --dry-run   # 先看：改哪些文件、写哪些设置、什么绝对不碰
-HKW_ASSUME_YES=1 ./scripts/install.sh
+./bin/hkw install --dry-run   # 先看：改哪些文件、写哪些设置、什么绝对不碰
+HKW_ASSUME_YES=1 ./bin/hkw install
 ```
 
 国内网络卡在 `portable-ruby` / `SSL_ERROR_SYSCALL`：
 
 ```bash
-CN=1 HKW_ASSUME_YES=1 ./scripts/install.sh
+CN=1 HKW_ASSUME_YES=1 ./bin/hkw install
 ```
 
-顺序大致是：Homebrew → iTerm2 + 字体 → CLI → oh-my-zsh → 主题（全生态同色属专业档）→ `.zshrc` → GUI 三项设置 → 自检。
-脚本幂等，重跑安全；跑完会打印「全部完成」，并自动跑一遍 `doctor.sh`。
+顺序大致是：Homebrew → iTerm2 + 字体 → CLI → oh-my-zsh → 主题（全生态同色属 Pro）→ `.zshrc` → GUI 三项设置 → 自检。
+安装过程幂等，重跑安全；跑完会打印「全部完成」，并自动跑一遍 doctor。
 
-**回滚**：`~/.zshrc` 先备份进 `~/.hekouwang-terminal-backups/`；`./scripts/uninstall.sh --dry-run` 看要还原什么，再执行 `./scripts/uninstall.sh`。
+**回滚**：`~/.zshrc` 先备份进 `~/.hekouwang-terminal-backups/`；`./bin/hkw uninstall --dry-run` 看要还原什么，再执行 `./bin/hkw uninstall`。
 
 ## 六、每天用到的命令
 
@@ -194,11 +196,26 @@ CN=1 HKW_ASSUME_YES=1 ./scripts/install.sh
 
 语义层：`Cmd-click` `path:line` 打开编辑器，`Cmd-click` Git SHA 看 `git show`，`Cmd-click` `localhost:3000` 开浏览器。
 
+产品自身的日常管理也直接走 CLI：
+
+```bash
+./bin/hkw --version
+./bin/hkw capabilities          # 查看当前 Lite / Pro 能力；加 --json 输出机器可读结果
+./bin/hkw theme list
+./bin/hkw theme preview ember
+./bin/hkw theme plan ember
+./bin/hkw theme apply ember
+./bin/hkw theme rollback
+./bin/hkw doctor --status       # 加 --json 可输出机器可读结果
+```
+
 全部快捷键 → [`references/shortcuts.md`](references/shortcuts.md)
 
-## 七、专业版给什么
+## 七、Pro 本地专业版与云端按次使用
 
-| | 免费版（MIT） | 专业版 |
+Lite 和 Pro 是同一个 Hekouwang Terminal 的两种本地版本，不是「基础 Skill / 完整 Skill」两套产品。
+
+| | Lite（MIT） | Pro |
 |---|---|---|
 | 主题 | 3 套社区配色 | + 4 套品牌（2 套亮色）+ 导入器（Ghostty 自带 463 套） |
 | 终端 | iTerm2 | iTerm2 / Ghostty / Terminal.app 全量 7 套；Warp / Tabby 5/7；cmux 侧栏 |
@@ -206,27 +223,37 @@ CN=1 HKW_ASSUME_YES=1 ./scripts/install.sh
 | 光学校准 | — | 字格偏差 + 中文两格宽，三档密度 |
 | 场景 | — | 日常 / 专注 / 投屏 / 录屏 / 远程 |
 | 工作区 | — | `cd` 进项目，tab 自动换色并印项目名 |
-| 跟随系统深浅色 | — | 专业版支持 |
-| Skill | 基础版 | 完整版 |
+| 跟随系统深浅色 | — | Pro 支持 |
+| 可选 Agent Skill | Lite 协议 | Pro 协议与专业能力说明 |
 | 更新与答疑 | GitHub Issues | 一年内更新 + 群内答疑 |
 
-**专业版 3.0.6**：支付宝 [SkillPay](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=zh) 按季度订阅（¥14.9/季度，不自动续费，约 ¥59.6/年）· 腾讯 [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) 按次（¥2.99/次，v0.1.0 已上线）。购买只走平台渠道，详见 [产品主页](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=zh)。
+购买 Pro 后，在 Lite 仓库目录安装 ZIP，不需要手工 overlay 或运行生成器：
+
+```bash
+./bin/hkw pro install <专业版.zip>
+./bin/hkw theme apply ember
+# 升级需要回退时：./bin/hkw pro rollback
+```
+
+**Pro**：支付宝 [SkillPay](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=zh) 按季度订阅（¥14.9/季度，不自动续费，约 ¥59.6/年）。只需要偶尔生成主题或光学处方时，也可通过腾讯 [SkillHub](https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid) 使用同一产品的**云端按次生成**（¥2.99/次，v0.1.3 已上线）；它不是 Pro 本地全集，也不是第三个用户品牌。购买只走平台渠道，详见 [产品主页](https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/index.html?lang=zh)。
 
 ## 八、维护
 
 ```bash
-./scripts/doctor.sh            # 体检（第 0 节是状态机仪表盘）
-./scripts/doctor.sh --status   # 只看仪表盘：主题 / 跟随 / Node / 光学 / 场景 / 语义 / 视觉 / Ghostty 重载
-./scripts/doctor.sh --parity   # 源色板一致性验收（只读）
-./scripts/doctor.sh --fix      # 逐项确认后自动修，不批量执行
-./scripts/doctor.sh --profile  # 启动慢？点名是哪个插件
+./bin/hkw doctor            # 体检（第 0 节是状态机仪表盘）
+./bin/hkw doctor --status   # 只看仪表盘：主题 / 跟随 / Node / 光学 / 场景 / 语义 / 视觉 / Ghostty 重载
+./bin/hkw doctor --parity   # 源色板一致性验收（只读）
+./bin/hkw doctor --fix      # 逐项确认后自动修，不批量执行
+./bin/hkw doctor --profile  # 静态检查 shell 配置语法，不执行配置
 
-./scripts/update.sh            # 更新（git 安装）
-./scripts/sync.sh              # 换机迁移
+./bin/hkw update            # 更新（git 安装）
+./bin/hkw sync              # 换机迁移
 
-./scripts/uninstall.sh         # 从备份还原 + GUI 恢复出厂
-./scripts/uninstall.sh --dry-run
+./bin/hkw uninstall         # 从备份还原 + GUI 恢复出厂
+./bin/hkw uninstall --dry-run
 ```
+
+场景、字体、同步等也分别使用 `./bin/hkw scene`、`./bin/hkw font`、`./bin/hkw sync`。`setup-cli` 不属于 `hkw` 契约；需要显式修改指定 AI CLI 配置时，仍使用 `scripts/setup-cli.sh --config <文件>`。
 
 个人 alias / PATH 写进 `~/.zshrc.local`（模板会自动加载），别改会被覆盖的模板段。
 
