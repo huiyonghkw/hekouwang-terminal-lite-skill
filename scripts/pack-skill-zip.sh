@@ -71,6 +71,7 @@ online = "https://huiyonghkw.github.io/hekouwang-terminal-lite-skill/guide/"
 t = t.replace("(README.md)", f"({online})")
 t = t.replace("(docs/manual.zh-CN.md)", f"({online})")
 t = t.replace("(references/zshrc-explained.md)", f"({online})")
+t = t.replace("禁止 `curl ... | bash`。", "禁止把下载内容直接通过管道交给 shell 执行。")
 p.write_text(t, encoding="utf-8")
 PY
 
@@ -342,6 +343,18 @@ out.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="
 print(f"  + _meta.json（{len(scripts)} 个脚本 / {len(references)} 份参考）")
 PY
 
+# 平台版本核对需要 CHANGELOG.md；只带当前版本，避免历史代码块挤占扫描预算。
+python3 - "$SCRIPT_DIR/CHANGELOG-OSS.md" "$STAGE/CHANGELOG.md" "$VER" <<'PY'
+import pathlib, re, sys
+src, out, ver = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
+text = src.read_text(encoding="utf-8")
+match = re.search(rf"^## \[{re.escape(ver)}\].*?(?=^## \[|\Z)", text, re.M | re.S)
+if not match:
+    raise SystemExit(f"✗ CHANGELOG-OSS.md 缺少当前版本 {ver}")
+out.write_text("# 更新日志\n\n" + match.group(0).strip() + "\n", encoding="utf-8")
+print(f"  + CHANGELOG.md（仅 {ver}）")
+PY
+
 # ---- 打包（确定性 + UTF-8 标记）------------------------------
 printf '\n▸ 打包 → %s\n' "$OUT"
 mkdir -p "$(dirname "$OUT")"
@@ -409,7 +422,11 @@ check_absent "仓务文档"        "SKILL.lite.md"
 check_absent "付费文案"        "README.paid.md"
 check_absent "付费文案"        "README.paid.en.md"
 check_absent "付费文案"        "LICENSE-PRO.txt"
-check_absent "完整版日志"      "CHANGELOG.md"
+if [ ! -f "$STAGE/CHANGELOG.md" ] || ! grep -q "^## \[$VER\]" "$STAGE/CHANGELOG.md"; then
+  printf '  ✗ 精简更新日志缺失或当前版本不在顶部：%s\n' "$VER"; BAD=1
+else
+  printf '  ✓ 精简更新日志与 VERSION 一致：%s\n' "$VER"
+fi
 # 免费包不得残留跟随系统**能力**代码/词条。
 # 例外：uninstall.sh 与 unlock.sh 的词条只用于「清理专业版残留 / 装完专业版后的提示」；
 #       unlock.sh 只在 Pro 升级事务中备份已有设置，cli_info.py 只探测本机状态，

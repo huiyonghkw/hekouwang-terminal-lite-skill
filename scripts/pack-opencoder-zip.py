@@ -123,7 +123,7 @@ metadata:
 
 ## Agent 协议
 
-1. 先 `./scripts/doctor.sh --status`（只读）；已有自定义 `.zshrc` 先 `./scripts/migrate.sh`，禁止直接 `./scripts/install.sh`。全量 doctor 为测启动耗时会多次以交互式 zsh 加载 `~/.zshrc`；`--profile` 用临时 `ZDOTDIR` 做 zprof 取样。
+1. 先 `./scripts/doctor.sh --status`（只读）；已有自定义 `.zshrc` 先 `./scripts/migrate.sh`，禁止直接 `./scripts/install.sh`。默认 doctor 不执行 shell 启动配置；`--profile` 也只做 `zsh -n` 静态语法检查。
 2. 换肤先 `./scripts/theme.sh --plan <name>`；写操作须用户明确要求。
 3. 改色板只改源再生成；禁手改生成物。
 4. Node 管理器只留一个。

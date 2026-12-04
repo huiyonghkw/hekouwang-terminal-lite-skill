@@ -32,9 +32,9 @@
 
 | 渠道 | 产品 | 包 / 源 | 价格 | 本机包 | 线上状态 |
 |---|---|---|---|---|---|
-| SkillPay | 专业版 | `edition/` → `./scripts/release.sh --pack` | ¥14.9 / 季度，不自动续费 | `dist/skillpay/…-3.0.8-paid.zip` + `skillpay.md` | 在售 **v2 / 内版 3.0.7**；本机已备 3.0.8 |
-| ClawHub | 免费版 | `pack-skill-zip.sh` + `.clawhubignore` | 免费，MIT | `dist/clawhub/…-lite-skill-3.0.18.zip` | **3.0.8–3.0.17** 需复核；**3.0.18** A.I.G 0 findings，具体安全问题已修，余 SkillSpector 解析限制，待平台人工复核 |
-| OpenCoder | 免费版净化 | `pack-opencoder-zip.py`（自 ClawHub zip） | 免费，MIT | `dist/opencoder/…-3.0.8-opencoder.zip` + 材料 | **本地候选**；未提交审核 |
+| SkillPay | 专业版 | `edition/` → `./scripts/release.sh --pack` | ¥14.9 / 季度，不自动续费 | `dist/skillpay/…-3.1.0-paid.zip` + `skillpay.md` | 在售 **v2 / 内版 3.0.7**；本机已备 3.1.0，待人工上传 |
+| ClawHub | 免费版 | `pack-skill-zip.sh` + `.clawhubignore` | 免费，MIT | `dist/clawhub/…-lite-skill-3.1.0.zip` | **3.1.0 已提交，待安全扫描后公开**；当前线上 latest 仍为 3.0.18 |
+| OpenCoder | 免费版净化 | `pack-opencoder-zip.py`（自 ClawHub zip） | 免费，MIT | `dist/opencoder/…-3.1.0-opencoder.zip` + `opencoder.md` | **本地候选**；未提交审核；3.0.7 历史自测 PDF 需重生成 |
 | SkillHub | 按次 | `services/terminal-402/client/` → `pack-client-zip.sh` | ¥2.99 / 次 | 真源 `services/terminal-402/dist/0.1.3/…`；渠道 `dist/skillhub/…-0.1.3.zip` + `skillhub.md`（哈希一致） | **0.1.3 已上线** https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid |
 | GitHub / Pages | 免费版 | 主仓 `main`；Pages = `docs/` | 免费 | 不经 zip | **3.1.0 公开发布**；CHANGELOG-OSS、feed、版本角标同步 |
 
@@ -90,5 +90,5 @@
 |---|---|
 | SkillHub 商店页 | https://skillhub.cn/skills/indiv-huiyonghkw/hekouwang-terminal-generate-paid · **0.1.3 已上线** |
 | SkillHub 本机包 | `dist/skillhub/…-0.1.3.zip` + `skillhub.md`（与真源同哈希） |
-| OpenCoder 上传 zip | `dist/opencoder/hekouwang-terminal-lite-skill-3.0.8-opencoder.zip` |
+| OpenCoder 上传 zip | `dist/opencoder/hekouwang-terminal-lite-skill-3.1.0-opencoder.zip` |
 | OpenCoder 材料 | `opencoder.md`、`self-test-report.pdf`、`media/*-1600x900.png` |
