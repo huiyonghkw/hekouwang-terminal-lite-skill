@@ -15,9 +15,9 @@
 
 # ---- 代理开关（不要写死 export，代理没开时网络命令会卡死）----
 proxy_on() {
-  export https_proxy=http://127.0.0.1:10080
-  export http_proxy=http://127.0.0.1:10080
-  export all_proxy=socks5://127.0.0.1:10081
+  export https_proxy=http://127.0.0.1:20080
+  export http_proxy=http://127.0.0.1:20080
+  export all_proxy=socks5://127.0.0.1:20080
   echo "proxy on"
 }
 proxy_off() {

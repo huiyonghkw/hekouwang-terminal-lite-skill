@@ -194,16 +194,16 @@ export TERM=xterm-256color   # 强制 256 色（某些老服务器 TERM 识别�
 ## 块 11 · 代理（🔒 私有，不进 git）
 
 ```bash
-export https_proxy=http://127.0.0.1:10080
-export http_proxy=http://127.0.0.1:10080
-export all_proxy=socks5://127.0.0.1:10081
+export https_proxy=http://127.0.0.1:20080
+export http_proxy=http://127.0.0.1:20080
+export all_proxy=socks5://127.0.0.1:20080
 ```
 
 | 问题 | 写死在 .zshrc 意味着**代理没开时所有网络命令都会卡死** |
 | 更优方案 | 包成开关函数放 `~/.zshrc.local`： |
 
 ```bash
-proxy_on()  { export https_proxy=http://127.0.0.1:10080 http_proxy=http://127.0.0.1:10080 all_proxy=socks5://127.0.0.1:10081; echo "proxy on"; }
+proxy_on()  { export https_proxy=http://127.0.0.1:20080 http_proxy=http://127.0.0.1:20080 all_proxy=socks5://127.0.0.1:20080; echo "proxy on"; }
 proxy_off() { unset https_proxy http_proxy all_proxy; echo "proxy off"; }
 ```
 

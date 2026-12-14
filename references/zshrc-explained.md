@@ -197,16 +197,16 @@ export TERM=xterm-256color   # force 256 colors (a fallback for old servers that
 ## Block 11 · Proxy (🔒 private, never in git)
 
 ```bash
-export https_proxy=http://127.0.0.1:10080
-export http_proxy=http://127.0.0.1:10080
-export all_proxy=socks5://127.0.0.1:10081
+export https_proxy=http://127.0.0.1:20080
+export http_proxy=http://127.0.0.1:20080
+export all_proxy=socks5://127.0.0.1:20080
 ```
 
 | Problem | Hard-coding it means **every network command hangs whenever the proxy is not running** |
 | Better | Wrap it in toggle functions in `~/.zshrc.local`: |
 
 ```bash
-proxy_on()  { export https_proxy=http://127.0.0.1:10080 http_proxy=http://127.0.0.1:10080 all_proxy=socks5://127.0.0.1:10081; echo "proxy on"; }
+proxy_on()  { export https_proxy=http://127.0.0.1:20080 http_proxy=http://127.0.0.1:20080 all_proxy=socks5://127.0.0.1:20080; echo "proxy on"; }
 proxy_off() { unset https_proxy http_proxy all_proxy; echo "proxy off"; }
 ```
 

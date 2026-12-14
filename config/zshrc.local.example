@@ -17,9 +17,9 @@
 # ---- Proxy toggles (do not export these unconditionally: with the proxy down,
 #      every network command hangs) ----
 proxy_on() {
-  export https_proxy=http://127.0.0.1:10080
-  export http_proxy=http://127.0.0.1:10080
-  export all_proxy=socks5://127.0.0.1:10081
+  export https_proxy=http://127.0.0.1:20080
+  export http_proxy=http://127.0.0.1:20080
+  export all_proxy=socks5://127.0.0.1:20080
   echo "proxy on"
 }
 proxy_off() {
